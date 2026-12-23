@@ -1,0 +1,110 @@
+{
+  "1": [
+    {
+      "cex_cadence_days": 1,
+      "dex_cadence_days": 1,
+      "cex_vvv_units": 74527809600000000000000,
+      "dex_vvv_units": 18631952400000000000000,
+      "dex_shortfall_pct": "2.889174107403537976213297828419160592371722535318574962016001419792670",
+      "cex_outside_2pct_low_vvv": "0",
+      "cex_outside_2pct_high_vvv": "0",
+      "cex_outside_2pct_outward_display_vvv": [
+        0,
+        0
+      ]
+    },
+    {
+      "cex_cadence_days": 1,
+      "dex_cadence_days": 7,
+      "cex_vvv_units": 74527809600000000000000,
+      "dex_vvv_units": 18631952400000000000000,
+      "dex_shortfall_pct": "13.51063722117891012588286072360339218228221277889830215660482739922884",
+      "cex_outside_2pct_low_vvv": "0",
+      "cex_outside_2pct_high_vvv": "0",
+      "cex_outside_2pct_outward_display_vvv": [
+        0,
+        0
+      ]
+    },
+    {
+      "cex_cadence_days": 7,
+      "dex_cadence_days": 1,
+      "cex_vvv_units": 74527809600000000000000,
+      "dex_vvv_units": 18631952400000000000000,
+      "dex_shortfall_pct": "2.889174107403537976213297828419160592371722535318574962016001419792670",
+      "cex_outside_2pct_low_vvv": "62271.29350552440657711766221259503735404676707772528084659281728685129",
+      "cex_outside_2pct_high_vvv": "62514.38971608931854330627336762306087459461692590526946355167214062920",
+      "cex_outside_2pct_outward_display_vvv": [
+        62271,
+        62515
+      ]
+    },
+    {
+      "cex_cadence_days": 7,
+      "dex_cadence_days": 7,
+      "cex_vvv_units": 74527809600000000000000,
+      "dex_vvv_units": 18631952400000000000000,
+      "dex_shortfall_pct": "13.51063722117891012588286072360339218228221277889830215660482739922884",
+      "cex_outside_2pct_low_vvv": "62271.29350552440657711766221259503735404676707772528084659281728685129",
+      "cex_outside_2pct_high_vvv": "62514.38971608931854330627336762306087459461692590526946355167214062920",
+      "cex_outside_2pct_outward_display_vvv": [
+        62271,
+        62515
+      ]
+    }
+  ],
+  "12": [
+    {
+      "cex_cadence_days": 1,
+      "dex_cadence_days": 1,
+      "cex_vvv_units": 421265215200000000000000,
+      "dex_vvv_units": 105316303800000000000000,
+      "dex_shortfall_pct": "2.711630330028916958544122245411022779706381937358674094583147812011810",
+      "cex_outside_2pct_low_vvv": "0",
+      "cex_outside_2pct_high_vvv": "0",
+      "cex_outside_2pct_outward_display_vvv": [
+        0,
+        0
+      ]
+    },
+    {
+      "cex_cadence_days": 1,
+      "dex_cadence_days": 84,
+      "cex_vvv_units": 421265215200000000000000,
+      "dex_vvv_units": 105316303800000000000000,
+      "dex_shortfall_pct": "45.72947396984456100853095901594094531068587053322891689842628500485203",
+      "cex_outside_2pct_low_vvv": "0",
+      "cex_outside_2pct_high_vvv": "0",
+      "cex_outside_2pct_outward_display_vvv": [
+        0,
+        0
+      ]
+    },
+    {
+      "cex_cadence_days": 84,
+      "dex_cadence_days": 1,
+      "cex_vvv_units": 421265215200000000000000,
+      "dex_vvv_units": 105316303800000000000000,
+      "dex_shortfall_pct": "2.711630330028916958544122245411022779706381937358674094583147812011810",
+      "cex_outside_2pct_low_vvv": "409008.6991055244065771176622125950373540467670777252808465928172868513",
+      "cex_outside_2pct_high_vvv": "409251.7953160893185433062733676230608745946169259052694635516721406292",
+      "cex_outside_2pct_outward_display_vvv": [
+        409008,
+        409252
+      ]
+    },
+    {
+      "cex_cadence_days": 84,
+      "dex_cadence_days": 84,
+      "cex_vvv_units": 421265215200000000000000,
+      "dex_vvv_units": 105316303800000000000000,
+      "dex_shortfall_pct": "45.72947396984456100853095901594094531068587053322891689842628500485203",
+      "cex_outside_2pct_low_vvv": "409008.6991055244065771176622125950373540467670777252808465928172868513",
+      "cex_outside_2pct_high_vvv": "409251.7953160893185433062733676230608745946169259052694635516721406292",
+      "cex_outside_2pct_outward_display_vvv": [
+        409008,
+        409252
+      ]
+    }
+  ]
+}

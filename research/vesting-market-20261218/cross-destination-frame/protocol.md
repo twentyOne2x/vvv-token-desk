@@ -1,0 +1,5 @@
+# Cross-destination archive feasibility: registration
+
+Parent: private Token Desk #7, exact analysis 75bbb4b5, input Git commit 8ee3e7d505f29abb9e4693c6fda1a11e5a7ee5e2. This is intentionally a different question from refilling the original pool. We will not open any price windows or access a chain.
+
+Before computing: take *all* DEX-classified destinations in FIFO, group by transaction, permit only positive pure-stream DEX lots to a single destination from one recipient at a single time, with gross >=100 VVV and exactly one matching measured counterleg row with named asset. Compare distinct recipients on the resulting non-target destinations to the two already published recipients. Count **distinct recorded destinations**, not verified exchanges or pools; do not assume route or comparable liquidity. Keep the denominator including every such destination, no name/volume/outcome shortlist. Publish coverage counts only, without selecting specific cases for prices or mixing venues in the original sample. Address ownership, exact pool direction, and sale/payout require other evidence. If no additional addresses qualify, retain that result as is.

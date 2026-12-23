@@ -1,0 +1,334 @@
+[
+ {
+  "old": "Only one of seven rally windows (7 to 13 Sep, Binance open interest +46% and Bybit +59% against price +27%) was leverage led; in the other six price rose 40% to 88% while Binance open interest moved less (-18% to +44%) and Bybit open interest fell or lagged, so spot led them.\",",
+  "new": "MS-8 (18 Dec 2026) relabelled the rally windows on core open interest (Binance plus Bybit, one-sided, in VVV) against the Coinbase price, at a 10% threshold, each window 00:00 to 00:00 UTC. R4 (17 to 23 Aug 2026: OI +24.0%, price +42.1%) and R5 (7 to 13 Sep: OI +40.6%, price +26.3%) were leverage builds; the side of the new positions is unknown. R2 (4 to 10 May: OI +2.7%, price +56.4%) was spot led. R1, R3 and R6 change label with the threshold, venue set or start day, so they are not settled. R7 (9 to 15 Dec) shows no trend close to close (Coinbase +0.02%). So the reading that spot led every window but R5 is wrong for R4.\",",
+  "evidence": "work/market/MS-8/VERIFY.md \"Publishable as written or corrected\" (R4, R5, R2, R1/R6 unsettled, R7) and CONFIRMED block (R4 +42.11%/+24.01%, R5 +26.30%/+40.56%, R2 +56.37%/+2.70%, R7 +0.02%); work/market/MS-8/FINDINGS.md EVIDENCE 1 table and EVIDENCE 3 (settled labels D1, R2, R4, R5, C2, R7; R3 NO TREND, fragile from 7 days before); MKT-FIX/VERIFY.md problem 6",
+  "checked": "MKT-FIX final check wf_a97f1d4f-cdf #0 ok"
+ },
+ {
+  "old": "Only one of seven rally windows (7 to 13 Sep, Binance open interest +46% and Bybit +59% against price +27%) was leverage led; in the other six price rose 40% to 88% while Binance open interest moved less (-18% to +44%) and Bybit open interest fell or lagged, so spot led them.\"}",
+  "new": "MS-8 (18 Dec 2026) relabelled the rally windows on core open interest (Binance plus Bybit, one-sided, in VVV) against the Coinbase price, at a 10% threshold, each window 00:00 to 00:00 UTC. R4 (17 to 23 Aug 2026: OI +24.0%, price +42.1%) and R5 (7 to 13 Sep: OI +40.6%, price +26.3%) were leverage builds; the side of the new positions is unknown. R2 (4 to 10 May: OI +2.7%, price +56.4%) was spot led. R1, R3 and R6 change label with the threshold, venue set or start day, so they are not settled. R7 (9 to 15 Dec) shows no trend close to close (Coinbase +0.02%). So the reading that spot led every window but R5 is wrong for R4.\"}",
+  "evidence": "work/market/MS-8/VERIFY.md \"Publishable as written or corrected\" (R4, R5, R2, R1/R6 unsettled, R7) and CONFIRMED block (R4 +42.11%/+24.01%, R5 +26.30%/+40.56%, R2 +56.37%/+2.70%, R7 +0.02%); work/market/MS-8/FINDINGS.md EVIDENCE 1 table and EVIDENCE 3 (settled labels D1, R2, R4, R5, C2, R7; R3 NO TREND, fragile from 7 days before); MKT-FIX/VERIFY.md problem 6",
+  "checked": "MKT-FIX final check wf_a97f1d4f-cdf #1 ok"
+ },
+ {
+  "old": "The biggest buyers in the rallies were a few addresses whose first gas came from \\\"Coinbase: Deposit Funder 1\\\" (Coinbase managed, inferred). They pulled VVV out of Coinbase tagged hot wallets and kept it: in the Upbit listing window R3, two of them took 1,154,301 VVV, 55% of the top 25's net market buying, and in R1 and R2 such addresses took 39% and 37%, against 1.6% in control C1. Venice's own buy and burn (at most 17,327 VVV a window) did not drive any rally, and the market maker Wintermute 4 was a net seller into DEX routes in all seven rallies; the Morpho borrower is the top buyer of the last 7 days (+210,599 VVV).\",",
+  "new": "In R3, the Upbit listing window, two addresses gas-funded by \\\"Coinbase: Deposit Funder 1\\\" (Coinbase managed, inferred) took 1,154,301 VVV net from exchanges and DEX routes, 55% of the top 25's net market buying. This is most likely custody flow (inferred), not rally buying: over their whole life the 12 such addresses received 23.03m VVV from Coinbase tagged wallets and sent 19.38m (84%) back (VERIFY-32). With burn Safe 0x35fb3b67, buy and burn took 7,515 VVV in R1 and 22,830 in R7; other windows not recounted. Wintermute 4 was a net receiver from contracts in R1, R2 and R6. The Morpho borrower was the top buyer in R7 (+210,599 VVV; 6 to 15 Dec 2026, as MARKET-5 starts windows 3 days early).\",",
+  "evidence": "work/fleet/results/OWNER-VENICE-DESK-VERIFY-32/FINDINGS.md lines 3 and 11; desk.json disputed_claims M5-03, M5-04, M5-05, M5-11; work/fleet/results/OWNER-VENICE-DESK-MARKET-5/FINDINGS.md lines 3 and 19; MKT-FIX/VERIFY.md problems 5 (custody reading inferred, lifetime not in-window, R1 recount 4 + 7,511.2 VVV in VERIFY-32 desk.json M5-05) and 12 (MARKET-5 line 5: windows start 3 days early)",
+  "checked": "MKT-FIX final check wf_a97f1d4f-cdf #2 corrected"
+ },
+ {
+  "old": "The biggest buyers in the rallies were a few addresses whose first gas came from \\\"Coinbase: Deposit Funder 1\\\" (Coinbase managed, inferred). They pulled VVV out of Coinbase tagged hot wallets and kept it: in the Upbit listing window R3, two of them took 1,154,301 VVV, 55% of the top 25's net market buying, and in R1 and R2 such addresses took 39% and 37%, against 1.6% in control C1. Venice's own buy and burn (at most 17,327 VVV a window) did not drive any rally, and the market maker Wintermute 4 was a net seller into DEX routes in all seven rallies; the Morpho borrower is the top buyer of the last 7 days (+210,599 VVV).\"}",
+  "new": "In R3, the Upbit listing window, two addresses gas-funded by \\\"Coinbase: Deposit Funder 1\\\" (Coinbase managed, inferred) took 1,154,301 VVV net from exchanges and DEX routes, 55% of the top 25's net market buying. This is most likely custody flow (inferred), not rally buying: over their whole life the 12 such addresses received 23.03m VVV from Coinbase tagged wallets and sent 19.38m (84%) back (VERIFY-32). With burn Safe 0x35fb3b67, buy and burn took 7,515 VVV in R1 and 22,830 in R7; other windows not recounted. Wintermute 4 was a net receiver from contracts in R1, R2 and R6. The Morpho borrower was the top buyer in R7 (+210,599 VVV; 6 to 15 Dec 2026, as MARKET-5 starts windows 3 days early).\"}",
+  "evidence": "work/fleet/results/OWNER-VENICE-DESK-VERIFY-32/FINDINGS.md lines 3 and 11; desk.json disputed_claims M5-03, M5-04, M5-05, M5-11; work/fleet/results/OWNER-VENICE-DESK-MARKET-5/FINDINGS.md lines 3 and 19; MKT-FIX/VERIFY.md problems 5 (custody reading inferred, lifetime not in-window, R1 recount 4 + 7,511.2 VVV in VERIFY-32 desk.json M5-05) and 12 (MARKET-5 line 5: windows start 3 days early)",
+  "checked": "MKT-FIX final check wf_a97f1d4f-cdf #3 corrected"
+ },
+ {
+  "old": "while in a 38 % fall partial liquidations restore health and only a median 16 to 28 % is seized.",
+  "new": "while in a 38 % fall partial liquidations restore health and a median 16 to 28 % is seized on SIM-2's depth model. On SIM-4's calibrated depth (42 % thinner at that fall) the same fall over 1 hour or 1 day seizes 66 to 78 % (SIM-4 rerun of SIM-2, 3,000 runs), and SIM-4's model failed its own leave one out test, so the seized share is model dependent: 16 to 78 %. No independent check.",
+  "evidence": "work/fleet/results/OWNER-VENICE-DESK-SIM-4/FINDINGS.md line 13 (SIM-2 rerun on calibrated depth: 66 to 78% at a 38% fall over 1 h or 1 day) and line 3 (no model passes leave one out); work/fleet/results/OWNER-VENICE-DESK-SIM-2/FINDINGS.md line 6",
+  "checked": "MKT-FIX final check wf_a97f1d4f-cdf #4 ok"
+ },
+ {
+  "old": "k\",\"answer\":\"Pushing CEX prices down about 37.5% to liquidate the one Morpho borrower with $6.2m USDC debt costs about $1.78m one way and pays about $5.19m (ratio 2.9);",
+  "new": "k\",\"answer\":\"Pushing CEX prices down about 37.5% to liquidate the one Morpho borrower with $6.2m USDC debt costs at least about $0.9m one way on spot exchange books alone (2026-12-16 books), about $1.78m if the push must also hold against Base DEX arbitrage (VERIFY-28) and more if perp books must be pushed too (at least $0.96m more, VERIFY-12), and pays about $5.19m only if VVV recovers to $23.80; at the pushed price the liquidation pays $0.56m (VERIFY-12);",
+  "evidence": "work/fleet/results/OWNER-VENICE-DESK-VERIFY-28/FINDINGS.md lines 7 to 9 and 19 to 21 (1,781,826 = CEX 905,064 + DEX 876,763); work/fleet/results/OWNER-VENICE-DESK-VERIFY-12/FINDINGS.md lines 3 and 7 ($0.56m at the pushed price, break even $17.16); MKT-FIX/VERIFY.md problem 4 (0.9m is a floor for a short push, 1.78m if the push must hold against DEX arbitrage; VERIFY-12 line 9 shows only that no oracle reads a pool on chain)",
+  "checked": "MKT-FIX final check wf_a97f1d4f-cdf #5 corrected"
+ },
+ {
+  "old": "e\",\"answer\":\"Pushing CEX prices down about 37.5% to liquidate the one Morpho borrower with $6.2m USDC debt costs about $1.78m one way and pays about $5.19m (ratio 2.9);",
+  "new": "e\",\"answer\":\"Pushing CEX prices down about 37.5% to liquidate the one Morpho borrower with $6.2m USDC debt costs at least about $0.9m one way on spot exchange books alone (2026-12-16 books), about $1.78m if the push must also hold against Base DEX arbitrage (VERIFY-28) and more if perp books must be pushed too (at least $0.96m more, VERIFY-12), and pays about $5.19m only if VVV recovers to $23.80; at the pushed price the liquidation pays $0.56m (VERIFY-12);",
+  "evidence": "work/fleet/results/OWNER-VENICE-DESK-VERIFY-28/FINDINGS.md lines 7 to 9 and 19 to 21 (1,781,826 = CEX 905,064 + DEX 876,763); work/fleet/results/OWNER-VENICE-DESK-VERIFY-12/FINDINGS.md lines 3 and 7 ($0.56m at the pushed price, break even $17.16); MKT-FIX/VERIFY.md problem 4 (0.9m is a floor for a short push, 1.78m if the push must hold against DEX arbitrage; VERIFY-12 line 9 shows only that no oracle reads a pool on chain)",
+  "checked": "MKT-FIX final check wf_a97f1d4f-cdf #6 corrected"
+ },
+ {
+  "old": "Liquidating that borrower nets about 1.8m to 3.4m USD unhedged (ratio 2.9 to 3.2, cheapest at 0.82m cost when market makers pull liquidity) and 6m to 8m once a 500,000 VVV futures short is added; it is defeated by a Morpho USDC supply cap near 1.0m, not by lowering LLTV.",
+  "new": "The push that liquidates that borrower costs at least about 0.9m USD on spot exchange books alone (16 Dec 2026 pin; 1.13m or more on 17 Dec books), about 1.78m if it must also beat DEX arbitrage, more with perp books; ECON-10 added a DEX leg to ECON-1's 1.78m, which already had one (VERIFY-28). Its 5.14m payoff is an 11-position ladder (the borrower alone 4.46m). A supply cap cannot shrink the 6.21m loan; LLTV is fixed in the market id.",
+  "evidence": "work/fleet/results/OWNER-VENICE-DESK-VERIFY-28/FINDINGS.md lines 7 to 11, 19 to 23, 29 to 32; VERIFY-28/REPORT.md lines 21 to 22 (break-even debt 1.12m to 2.74m) and 75 (500k short unproved); MKT-FIX/VERIFY.md problem 4 (VERIFY-28 line 21: >= $1,134,010 on 17 Dec books, a lower bound)",
+  "checked": "MKT-FIX final check wf_a97f1d4f-cdf #7 corrected"
+ },
+ {
+  "old": "With today's books a 40 percent shock pushes VVV a median 19 percent below the shocked level, because one Morpho borrower's 590,814 VVV liquidates at $16.03 and $14.91 into Base DEX pools with about $254k of 2 percent depth; in 2026 a 15.4 percent drop from the 7 day high preceded all 20 falls over 20 percent (median 49 hours before the minus 20 percent hour), and no leverage or funding signal did better.\",",
+  "new": "On 2026-12-16 books a 40 percent shock pushes VVV a median 17.6 percent below the shocked level (VERIFY-23 rerun; ECON-4 said 19), because one Morpho borrower's 590,814 VVV liquidates at $16.03 and $14.91. Liquidators sell into Base DEX pools ($213k of bids within 2 percent, $1.37m within 10, $2.78m within 20, at block 71,287,424, VVV/DIEM pools not counted; MS-1 re-walk: $210k, $1.37m, $2.78m) and into exchange wallets on Base. In 2026 a 15.4 percent drop from the 7 day high came before the minus 20 percent hour in all 20 falls over 20 percent (median 46 hours) but after the peak in 18 of them, a late alarm; open interest to market cap did better (lift 3.94 against 3.22, 3 episodes).\",",
+  "evidence": "work/fleet/results/OWNER-VENICE-DESK-VERIFY-23/FINDINGS.md lines 3, 11, 16 to 18; desk.json verify ECON-4 note; work/market/MS-1/VERIFY.md rerun 3 and C6 (dollar-quoted pools without v4 at block 71,287,424: $209,611 / $1,371,159 / $2,776,542; VERIFY-23 totals carry none of the $362,303 VVV/DIEM pool depth)",
+  "checked": "MKT-FIX final check wf_a97f1d4f-cdf #8 ok"
+ },
+ {
+  "old": "With today's books a 40 percent shock pushes VVV a median 19 percent below the shocked level, because one Morpho borrower's 590,814 VVV liquidates at $16.03 and $14.91 into Base DEX pools with about $254k of 2 percent depth; in 2026 a 15.4 percent drop from the 7 day high preceded all 20 falls over 20 percent (median 49 hours before the minus 20 percent hour), and no leverage or funding signal did better.\"}",
+  "new": "On 2026-12-16 books a 40 percent shock pushes VVV a median 17.6 percent below the shocked level (VERIFY-23 rerun; ECON-4 said 19), because one Morpho borrower's 590,814 VVV liquidates at $16.03 and $14.91. Liquidators sell into Base DEX pools ($213k of bids within 2 percent, $1.37m within 10, $2.78m within 20, at block 71,287,424, VVV/DIEM pools not counted; MS-1 re-walk: $210k, $1.37m, $2.78m) and into exchange wallets on Base. In 2026 a 15.4 percent drop from the 7 day high came before the minus 20 percent hour in all 20 falls over 20 percent (median 46 hours) but after the peak in 18 of them, a late alarm; open interest to market cap did better (lift 3.94 against 3.22, 3 episodes).\"}",
+  "evidence": "work/fleet/results/OWNER-VENICE-DESK-VERIFY-23/FINDINGS.md lines 3, 11, 16 to 18; desk.json verify ECON-4 note; work/market/MS-1/VERIFY.md rerun 3 and C6 (dollar-quoted pools without v4 at block 71,287,424: $209,611 / $1,371,159 / $2,776,542; VERIFY-23 totals carry none of the $362,303 VVV/DIEM pool depth)",
+  "checked": "MKT-FIX final check wf_a97f1d4f-cdf #9 ok"
+ },
+ {
+  "old": "9.0 million USD of VVV collateral, 89 percent of it from one borrower, becomes liquidatable, 4.0 times the bid depth within 2 percent, while no peer passes 0.11 times.",
+  "new": "9.07 million USD of VVV collateral (fallen Chainlink price), 93 percent of it from one borrower, becomes liquidatable: 4.06 times CoinGecko's 2 percent bid depth of 2.23m USD (16 Dec 17:52 UTC; about 0.30m of it VVV/DIEM pool depth at 18:52 UTC) and 11.2 times the 0.807m bids within 2 percent on nine spot books (18:52 UTC, VERIFY-29); no peer passes 0.11 times. MS-1 (17 Dec 23:41 to 18 Dec 00:30 UTC): bids within 2 percent 4.33m USD with perps, 1.53m without.",
+  "evidence": "work/fleet/results/OWNER-VENICE-DESK-VERIFY-29/FINDINGS.md lines 3 and 11; VERIFY-29/desk.json rows C09 and C10; VERIFY-29/REPORT.md line 10 (\"ten tokens\" is nine); MKT-FIX/VERIFY.md problem 10 (9.068m from VERIFY-29; the 0.30m DIEM depth is an 18:52 UTC measurement); work/market/MS-1/FINDINGS.md EVIDENCE 4 (ECON-11 same definition $2.21m, ratio 1.01; VERIFY-29 same 9 books $0.81m, ratio 1.00) and ANSWER ($4.33m, confirmed in MS-1/VERIFY.md)",
+  "checked": "MKT-FIX final check wf_a97f1d4f-cdf #10 corrected"
+ },
+ {
+  "old": "of the ten tokens",
+  "new": "of the nine tokens",
+  "evidence": "work/fleet/results/OWNER-VENICE-DESK-VERIFY-29/FINDINGS.md lines 3 and 11; VERIFY-29/desk.json rows C09 and C10; VERIFY-29/REPORT.md line 10 (\"ten tokens\" is nine)",
+  "checked": "MKT-FIX final check wf_a97f1d4f-cdf #11 ok"
+ },
+ {
+  "old": "?\",\"answer\":\"VVV books look professionally quoted on every major venue (two sided inside 1 percent in all 373 samples on 14 of 15 venues, Hyperliquid best levels refilled in a median 0.8 s), but VVV gets only $4.06m of depth within 2 percent across 15 venues, about a fifth of two tokens of the same size (AAVE $19.2m, ENA $22.8m).",
+  "new": "?\",\"answer\":\"VVV books were quoted two sided inside 1 percent in all 373 samples on 14 of 15 venues, but held only $4.06m within 2 percent, bids plus asks on 15 spot and perp books (sum of per-venue medians over 373 samples each, 2026-12-16 12:41 to 15:47 UTC; $2.87m on perps): about a fifth of AAVE ($19.2m) and ENA ($22.8m), 0.3 times on a fresh sample (VERIFY-33). MS-9 flags Gate, Bithumb, MEXC and Crypto.com among these venues.",
+  "evidence": "work/fleet/results/OWNER-VENICE-DESK-MARKET-7/FINDINGS.md lines 3, 5 and 8 (two sided: Coinbase bid $0.29m to $0.33m plus ask $0.20m to $0.22m = $0.47m; perps $2.87m of $4.06m); work/fleet/results/OWNER-VENICE-DESK-VERIFY-33/FINDINGS.md line 13; MKT-FIX/VERIFY.md problem 8 (sum of 15 per-venue medians $4,057,363); work/market/MS-1/VERIFY.md (MARKET-7 two-sided confirmed by check G; venue list in MS-1/data/market7_venue_compare.csv); work/market/MS-9/data/venue_quality.csv class \"flagged\" for Gate, Bithumb, MEXC, Crypto.com Exchange (screen reproduced byte for byte, MS-9/VERIFY.md)",
+  "checked": "MKT-FIX final check wf_a97f1d4f-cdf #12 ok"
+ },
+ {
+  "old": "e\",\"answer\":\"VVV books look professionally quoted on every major venue (two sided inside 1 percent in all 373 samples on 14 of 15 venues, Hyperliquid best levels refilled in a median 0.8 s), but VVV gets only $4.06m of depth within 2 percent across 15 venues, about a fifth of two tokens of the same size (AAVE $19.2m, ENA $22.8m).",
+  "new": "e\",\"answer\":\"VVV books were quoted two sided inside 1 percent in all 373 samples on 14 of 15 venues, but held only $4.06m within 2 percent, bids plus asks on 15 spot and perp books (sum of per-venue medians over 373 samples each, 2026-12-16 12:41 to 15:47 UTC; $2.87m on perps): about a fifth of AAVE ($19.2m) and ENA ($22.8m), 0.3 times on a fresh sample (VERIFY-33). MS-9 flags Gate, Bithumb, MEXC and Crypto.com among these venues.",
+  "evidence": "work/fleet/results/OWNER-VENICE-DESK-MARKET-7/FINDINGS.md lines 3, 5 and 8 (two sided: Coinbase bid $0.29m to $0.33m plus ask $0.20m to $0.22m = $0.47m; perps $2.87m of $4.06m); work/fleet/results/OWNER-VENICE-DESK-VERIFY-33/FINDINGS.md line 13; MKT-FIX/VERIFY.md problem 8 (sum of 15 per-venue medians $4,057,363); work/market/MS-1/VERIFY.md (MARKET-7 two-sided confirmed by check G; venue list in MS-1/data/market7_venue_compare.csv); work/market/MS-9/data/venue_quality.csv class \"flagged\" for Gate, Bithumb, MEXC, Crypto.com Exchange (screen reproduced byte for byte, MS-9/VERIFY.md)",
+  "checked": "MKT-FIX final check wf_a97f1d4f-cdf #13 ok"
+ },
+ {
+  "old": "Measured spot bids within 2% total about 1.1m USD, so selling 10% of the holdings at a 2% daily impact cap takes 31 to 40 days, and no tested policy cuts more than 9% of the VaR in a month; an OTC block with a lockup is the only lever of size.\",",
+  "new": "Spot bids within 2% below the price totalled 1.07m USD on 10 spot order books plus Base DEX routes (2026-12-16 17:23 to 17:26 UTC; 1.01m at 19:06 UTC in VERIFY-22), so selling 10% of the holdings at a 2% daily impact cap takes 23 to 63 days depending on the volume and depth source (VERIFY-22; ECON-3 said 31 to 40), and no tested policy cuts more than 9% of the VaR in a month; an OTC block with a lockup is the only lever of size.\",",
+  "evidence": "work/fleet/results/OWNER-VENICE-DESK-ECON-3/FINDINGS.md lines 3 and 9; work/fleet/results/OWNER-VENICE-DESK-VERIFY-22/FINDINGS.md line 13; ECON-3/REPORT.md line 25 (10 spot and 4 perp books); work/market/MS-1/FINDINGS.md EVIDENCE 4 and MS-1/VERIFY.md (ECON-3 $1.07m: spot CEX bids, 10 books including Bitvavo)",
+  "checked": "MKT-FIX final check wf_a97f1d4f-cdf #14 corrected"
+ },
+ {
+  "old": "Measured spot bids within 2% total about 1.1m USD, so selling 10% of the holdings at a 2% daily impact cap takes 31 to 40 days, and no tested policy cuts more than 9% of the VaR in a month; an OTC block with a lockup is the only lever of size.\"}",
+  "new": "Spot bids within 2% below the price totalled 1.07m USD on 10 spot order books plus Base DEX routes (2026-12-16 17:23 to 17:26 UTC; 1.01m at 19:06 UTC in VERIFY-22), so selling 10% of the holdings at a 2% daily impact cap takes 23 to 63 days depending on the volume and depth source (VERIFY-22; ECON-3 said 31 to 40), and no tested policy cuts more than 9% of the VaR in a month; an OTC block with a lockup is the only lever of size.\"}",
+  "evidence": "work/fleet/results/OWNER-VENICE-DESK-ECON-3/FINDINGS.md lines 3 and 9; work/fleet/results/OWNER-VENICE-DESK-VERIFY-22/FINDINGS.md line 13; ECON-3/REPORT.md line 25 (10 spot and 4 perp books); work/market/MS-1/FINDINGS.md EVIDENCE 4 and MS-1/VERIFY.md (ECON-3 $1.07m: spot CEX bids, 10 books including Bitvavo)",
+  "checked": "MKT-FIX final check wf_a97f1d4f-cdf #15 corrected"
+ },
+ {
+  "old": "?\",\"answer\":\"Venice's second Safe sent exactly 5,500,000 VVV in January 2025 to two wallets, but only 2,000,000 of it went to a wallet a public dataset labels Wintermute, and that 2.0m came back to the same Safe on 2026-01-26, routed through 1,350,000 VVV out of Wintermute 4 (most of Wintermute 4's January sends that did not go to its trading contract).",
+  "new": "?\",\"answer\":\"Venice's second Safe sent exactly 5,500,000 VVV in January 2025 to two wallets, but only 2,000,000 of it went to a wallet a public dataset labels Wintermute, and 1.35m of that 2.0m came back from Wintermute 4 on 2026-01-26: it sent 1,350,000 VVV to a go-between wallet (0xaa9f8b6c), the Safe itself added 649,999 VVV, and the go-between returned 1,999,995 VVV to the Safe (MARKET-6). The loan reading is inferred, with no independent check.",
+  "evidence": "work/fleet/results/OWNER-VENICE-DESK-MARKET-6/FINDINGS.md line 11 (1,350,000 from Wintermute 4; 649,999 from Safe 2; 1,999,995 back); work/fleet/results/OWNER-VENICE-DESK-MARKET-12/FINDINGS.md lines 3 and 21; no VERIFY report names MARKET-6 or MARKET-12 (grep over work/fleet/results/OWNER-VENICE-DESK-VERIFY-*)",
+  "checked": "MKT-FIX final check wf_a97f1d4f-cdf #16 ok"
+ },
+ {
+  "old": "e\",\"answer\":\"Venice's second Safe sent exactly 5,500,000 VVV in January 2025 to two wallets, but only 2,000,000 of it went to a wallet a public dataset labels Wintermute, and that 2.0m came back to the same Safe on 2026-01-26, routed through 1,350,000 VVV out of Wintermute 4 (most of Wintermute 4's January sends that did not go to its trading contract).",
+  "new": "e\",\"answer\":\"Venice's second Safe sent exactly 5,500,000 VVV in January 2025 to two wallets, but only 2,000,000 of it went to a wallet a public dataset labels Wintermute, and 1.35m of that 2.0m came back from Wintermute 4 on 2026-01-26: it sent 1,350,000 VVV to a go-between wallet (0xaa9f8b6c), the Safe itself added 649,999 VVV, and the go-between returned 1,999,995 VVV to the Safe (MARKET-6). The loan reading is inferred, with no independent check.",
+  "evidence": "work/fleet/results/OWNER-VENICE-DESK-MARKET-6/FINDINGS.md line 11 (1,350,000 from Wintermute 4; 649,999 from Safe 2; 1,999,995 back); work/fleet/results/OWNER-VENICE-DESK-MARKET-12/FINDINGS.md lines 3 and 21; no VERIFY report names MARKET-6 or MARKET-12 (grep over work/fleet/results/OWNER-VENICE-DESK-VERIFY-*)",
+  "checked": "MKT-FIX final check wf_a97f1d4f-cdf #17 ok"
+ },
+ {
+  "old": "so on public data this is strong circumstantial evidence, not proof.\",",
+  "new": "so on public data the loan reading is inferred, not proven, and has no independent check.\",",
+  "evidence": "work/fleet/results/OWNER-VENICE-DESK-MARKET-6/FINDINGS.md line 11 (1,350,000 from Wintermute 4; 649,999 from Safe 2; 1,999,995 back); work/fleet/results/OWNER-VENICE-DESK-MARKET-12/FINDINGS.md lines 3 and 21; no VERIFY report names MARKET-6 or MARKET-12 (grep over work/fleet/results/OWNER-VENICE-DESK-VERIFY-*)",
+  "checked": "MKT-FIX final check wf_a97f1d4f-cdf #18 ok"
+ },
+ {
+  "old": "so on public data this is strong circumstantial evidence, not proof.\"}",
+  "new": "so on public data the loan reading is inferred, not proven, and has no independent check.\"}",
+  "evidence": "work/fleet/results/OWNER-VENICE-DESK-MARKET-6/FINDINGS.md line 11 (1,350,000 from Wintermute 4; 649,999 from Safe 2; 1,999,995 back); work/fleet/results/OWNER-VENICE-DESK-MARKET-12/FINDINGS.md lines 3 and 21; no VERIFY report names MARKET-6 or MARKET-12 (grep over work/fleet/results/OWNER-VENICE-DESK-VERIFY-*)",
+  "checked": "MKT-FIX final check wf_a97f1d4f-cdf #19 ok"
+ },
+ {
+  "old": "About $2m of orders sits within 2% of the price, against about $108m of open futures. The price moves twice as much as Bitcoin.",
+  "new": "Bids within 2% below the mid of each venue totalled $4.33m (MS-1: median of three snapshots, 17 Dec 2026 23:41 UTC to 18 Dec 00:30 UTC, on 6 spot books, 5 perp books and Base dollar pools; $2.80m on perps in the median snapshot). One-sided futures open interest on Binance, Bybit, OKX, Gate and Hyperliquid (as the venue reports it) was $127.6m at 17 Dec 23:57 UTC at the Coinbase price of $26.08, $101.6m without Gate (MS-8). Over 90 completed UTC days to 15 Dec 2026 VVV moved about twice as much as Bitcoin (volatility 121% against 60% a year, Coinbase daily candles, MARKET-1 and VERIFY-32).",
+  "evidence": "work/market/MS-1/FINDINGS.md ANSWER and EVIDENCE 1 ($4,330,881 median of 23:40:59Z, 00:09:14Z, 00:30:12Z; set CANON A+B+D, bid, 2%), MS-1/VERIFY.md C1 (parts of the median snapshot 00:30:12Z: perps $2.80m); work/market/MS-8/VERIFY.md publishable (\"At 2026-12-17T23:57:10Z (Coinbase $26.0775), one-sided OI on five venues totalled $127.6m, Gate and Hyperliquid as served included\"), MS-8/data/oi_over_depth_now.json (total_oi_usd_no_gate 101,621,573; Bybit singleOpenInterest 510,947.5); MKT-FIX/VERIFY.md problems 2 (Bybit two-sided field) and 11 (DIEM depth inside the CoinGecko $2.1m, now not quoted); work/fleet/results/OWNER-VENICE-DESK-VERIFY-32/FINDINGS.md line 7 (vol90 121.15%, BTC 59.79%)",
+  "checked": "MKT-FIX final check wf_a97f1d4f-cdf #20 corrected"
+ },
+ {
+  "old": "Burns: a bot spends about $28,000 to $35,000 a day.",
+  "new": "Burns: a bot spent $31,005 a day on average over 30 days of hourly reads to block 71,191,375 (16 Dec 2026), between $24,000 and $57,000 on single days (VERIFY-13, USDC balance and nonce).",
+  "evidence": "work/fleet/results/OWNER-VENICE-DESK-VERIFY-13/FINDINGS.md lines 3, 17 to 18 and 42; VERIFY-13/REPORT.md lines 16 and 70; desk method: work/desk/build_static.py line 304 keeps only days whose daily USDC balance difference is positive (18 of 30 days in work/desk/raw/burn-bot-balance.json), mean 28,285; MKT-FIX/VERIFY.md problem 7 (the window end is block 71,191,375, 2026-12-16 13:44:10 UTC per VERIFY-13 desk.json asof; \"the 30 days to 16 Dec\" was an inference); VERIFY-13/FINDINGS.md lines 16 to 18",
+  "checked": "MKT-FIX final check wf_a97f1d4f-cdf #21 ok"
+ },
+ {
+  "old": "A sharp fall would liquidate into thin books: depth within 2% is about $4m across 15 venues.",
+  "new": "A sharp fall would liquidate into thin books: bids within 2% below the mid of each venue totalled $4.33m on 17 to 18 Dec 2026, and $1.53m on spot books plus Base dollar pools, one Kraken bid of $0.49m included (MS-1, medians of three snapshots, 23:41 to 00:30 UTC). A 40% fall from the Chainlink price of 16 Dec 2026 17:52 UTC makes 634,526 VVV of Morpho collateral liquidatable, about $9.1m at the fallen price (VERIFY-29).",
+  "evidence": "work/market/MS-1/FINDINGS.md ANSWER and MS-1/VERIFY.md C3 (\"spot books plus Base dollar pools, bid within 2%: $1.53m median (one Kraken bid of $0.49m included)\"); MKT-FIX/VERIFY.md problems 10 and 11; work/fleet/results/OWNER-VENICE-DESK-VERIFY-29/FINDINGS.md lines 3 and 11 (9.068m at a 40% fall)",
+  "checked": "MKT-FIX final check wf_a97f1d4f-cdf #22 corrected",
+  "retired": "2026-12-18: old text was in the removed open questions list"
+ },
+ {
+  "old": "strong circumstantial (MARKET-6 draft)",
+  "new": "inferred (MARKET-6, MARKET-12; no independent check)",
+  "evidence": "work/fleet/results/OWNER-VENICE-DESK-MARKET-6/FINDINGS.md line 11 (1,350,000 from Wintermute 4; 649,999 from Safe 2; 1,999,995 back); work/fleet/results/OWNER-VENICE-DESK-MARKET-12/FINDINGS.md lines 3 and 21; no VERIFY report names MARKET-6 or MARKET-12 (grep over work/fleet/results/OWNER-VENICE-DESK-VERIFY-*)",
+  "checked": "MKT-FIX final check wf_a97f1d4f-cdf #23 ok",
+  "retired": "2026-12-18: old text was in the removed open questions list"
+ },
+ {
+  "old": "Chain (MARKET-6 draft): 2.0m VVV out to a Wintermute-labelled wallet in Jan 2025, about 2.0m back in Jan 2026",
+  "new": "Chain (MARKET-6, MARKET-12; no independent check): 2.0m VVV out to a Wintermute-labelled wallet in Jan 2025; 1.35m back from Wintermute 4 on 26 Jan 2026, through a go-between that also took 0.65m from the Safe itself and returned 2.0m to it",
+  "evidence": "work/fleet/results/OWNER-VENICE-DESK-MARKET-6/FINDINGS.md line 11 (1,350,000 from Wintermute 4; 649,999 from Safe 2; 1,999,995 back); work/fleet/results/OWNER-VENICE-DESK-MARKET-12/FINDINGS.md lines 3 and 21; no VERIFY report names MARKET-6 or MARKET-12 (grep over work/fleet/results/OWNER-VENICE-DESK-VERIFY-*)",
+  "checked": "MKT-FIX final check wf_a97f1d4f-cdf #24 ok"
+ },
+ {
+  "old": "The bot spent about $28,285 a day over the last 30 days ($35,000 on the latest days). 2,813 burns in 8.3 hours on 16 Dec destroyed 463 VVV.",
+  "new": "The bot spent $31,005 a day on average over 30 days of hourly USDC balance reads to block 71,191,375 (16 Dec 2026; $930,137 in total, VERIFY-13); single days ranged from $24,000 to $57,000. 2,813 burns in 8.3 hours on 16 Dec destroyed 463 VVV.",
+  "evidence": "work/fleet/results/OWNER-VENICE-DESK-VERIFY-13/FINDINGS.md lines 3, 17 to 18 and 42; VERIFY-13/REPORT.md lines 16 and 70; desk method: work/desk/build_static.py line 304 keeps only days whose daily USDC balance difference is positive (18 of 30 days in work/desk/raw/burn-bot-balance.json), mean 28,285; MKT-FIX/VERIFY.md problem 7 (the window end is block 71,191,375, 2026-12-16 13:44:10 UTC per VERIFY-13 desk.json asof; \"the 30 days to 16 Dec\" was an inference); VERIFY-13/FINDINGS.md lines 16 to 18",
+  "checked": "MKT-FIX final check wf_a97f1d4f-cdf #25 ok"
+ },
+ {
+  "old": "the bot averaged $28,285 a day. So the programmatic burn behaves like 5% of revenue (my inference).",
+  "new": "the bot averaged $31,005 a day over 30 days to block 71,191,375 (16 Dec 2026, VERIFY-13), 5.7% of that run rate. So the programmatic burn behaves like 5 to 6% of revenue (my inference).",
+  "evidence": "work/fleet/results/OWNER-VENICE-DESK-VERIFY-13/FINDINGS.md lines 3, 17 to 18 and 42; VERIFY-13/REPORT.md lines 16 and 70; desk method: work/desk/build_static.py line 304 keeps only days whose daily USDC balance difference is positive (18 of 30 days in work/desk/raw/burn-bot-balance.json), mean 28,285; MKT-FIX/VERIFY.md problem 7 (the window end is block 71,191,375, 2026-12-16 13:44:10 UTC per VERIFY-13 desk.json asof; \"the 30 days to 16 Dec\" was an inference); VERIFY-13/FINDINGS.md lines 16 to 18",
+  "checked": "MKT-FIX final check wf_a97f1d4f-cdf #26 ok"
+ },
+ {
+  "old": "\"burn_usd_day\":28285",
+  "new": "\"burn_usd_day\":31005",
+  "evidence": "work/fleet/results/OWNER-VENICE-DESK-VERIFY-13/FINDINGS.md lines 3, 17 to 18 and 42; VERIFY-13/REPORT.md lines 16 and 70; desk method: work/desk/build_static.py line 304 keeps only days whose daily USDC balance difference is positive (18 of 30 days in work/desk/raw/burn-bot-balance.json), mean 28,285",
+  "checked": "MKT-FIX final check wf_a97f1d4f-cdf #27 ok"
+ },
+ {
+  "old": "\"week\":\"2025-12-29\",\"perp\":66223338,\"spot\":5657062,\"dex\":0,",
+  "new": "\"week\":\"2025-12-29\",\"perp\":66223338,\"spot\":5657062,\"dex\":null,",
+  "evidence": "work/desk/venues-daily.json volume[\"Base DEX (top 5 pools)\"] starts 2026-06-17 (183 days); static.json weeks 2025-12-29 to 2026-06-08 carry dex 0. Residual (MKT-FIX/VERIFY.md problem 9): the OKX perp series starts 2026-09-08 (venues_fetch.py line 43, limit=100, no paging), so weekly perp totals before that week leave out OKX perp volume unlabelled.",
+  "checked": "MKT-FIX final check wf_a97f1d4f-cdf #28 ok"
+ },
+ {
+  "old": "\"week\":\"2026-01-05\",\"perp\":514495843,\"spot\":22486435,\"dex\":0,",
+  "new": "\"week\":\"2026-01-05\",\"perp\":514495843,\"spot\":22486435,\"dex\":null,",
+  "evidence": "work/desk/venues-daily.json volume[\"Base DEX (top 5 pools)\"] starts 2026-06-17 (183 days); static.json weeks 2025-12-29 to 2026-06-08 carry dex 0. Residual (MKT-FIX/VERIFY.md problem 9): the OKX perp series starts 2026-09-08 (venues_fetch.py line 43, limit=100, no paging), so weekly perp totals before that week leave out OKX perp volume unlabelled.",
+  "checked": "MKT-FIX final check wf_a97f1d4f-cdf #29 ok"
+ },
+ {
+  "old": "\"week\":\"2026-01-12\",\"perp\":423392087,\"spot\":21680745,\"dex\":0,",
+  "new": "\"week\":\"2026-01-12\",\"perp\":423392087,\"spot\":21680745,\"dex\":null,",
+  "evidence": "work/desk/venues-daily.json volume[\"Base DEX (top 5 pools)\"] starts 2026-06-17 (183 days); static.json weeks 2025-12-29 to 2026-06-08 carry dex 0. Residual (MKT-FIX/VERIFY.md problem 9): the OKX perp series starts 2026-09-08 (venues_fetch.py line 43, limit=100, no paging), so weekly perp totals before that week leave out OKX perp volume unlabelled.",
+  "checked": "MKT-FIX final check wf_a97f1d4f-cdf #30 ok"
+ },
+ {
+  "old": "\"week\":\"2026-01-19\",\"perp\":97142677,\"spot\":11957029,\"dex\":0,",
+  "new": "\"week\":\"2026-01-19\",\"perp\":97142677,\"spot\":11957029,\"dex\":null,",
+  "evidence": "work/desk/venues-daily.json volume[\"Base DEX (top 5 pools)\"] starts 2026-06-17 (183 days); static.json weeks 2025-12-29 to 2026-06-08 carry dex 0. Residual (MKT-FIX/VERIFY.md problem 9): the OKX perp series starts 2026-09-08 (venues_fetch.py line 43, limit=100, no paging), so weekly perp totals before that week leave out OKX perp volume unlabelled.",
+  "checked": "MKT-FIX final check wf_a97f1d4f-cdf #31 ok"
+ },
+ {
+  "old": "\"week\":\"2026-01-26\",\"perp\":111832734,\"spot\":11392666,\"dex\":0,",
+  "new": "\"week\":\"2026-01-26\",\"perp\":111832734,\"spot\":11392666,\"dex\":null,",
+  "evidence": "work/desk/venues-daily.json volume[\"Base DEX (top 5 pools)\"] starts 2026-06-17 (183 days); static.json weeks 2025-12-29 to 2026-06-08 carry dex 0. Residual (MKT-FIX/VERIFY.md problem 9): the OKX perp series starts 2026-09-08 (venues_fetch.py line 43, limit=100, no paging), so weekly perp totals before that week leave out OKX perp volume unlabelled.",
+  "checked": "MKT-FIX final check wf_a97f1d4f-cdf #32 ok"
+ },
+ {
+  "old": "\"week\":\"2026-02-02\",\"perp\":57243555,\"spot\":6721596,\"dex\":0,",
+  "new": "\"week\":\"2026-02-02\",\"perp\":57243555,\"spot\":6721596,\"dex\":null,",
+  "evidence": "work/desk/venues-daily.json volume[\"Base DEX (top 5 pools)\"] starts 2026-06-17 (183 days); static.json weeks 2025-12-29 to 2026-06-08 carry dex 0. Residual (MKT-FIX/VERIFY.md problem 9): the OKX perp series starts 2026-09-08 (venues_fetch.py line 43, limit=100, no paging), so weekly perp totals before that week leave out OKX perp volume unlabelled.",
+  "checked": "MKT-FIX final check wf_a97f1d4f-cdf #33 ok"
+ },
+ {
+  "old": "\"week\":\"2026-02-09\",\"perp\":1073134541,\"spot\":44600351,\"dex\":0,",
+  "new": "\"week\":\"2026-02-09\",\"perp\":1073134541,\"spot\":44600351,\"dex\":null,",
+  "evidence": "work/desk/venues-daily.json volume[\"Base DEX (top 5 pools)\"] starts 2026-06-17 (183 days); static.json weeks 2025-12-29 to 2026-06-08 carry dex 0. Residual (MKT-FIX/VERIFY.md problem 9): the OKX perp series starts 2026-09-08 (venues_fetch.py line 43, limit=100, no paging), so weekly perp totals before that week leave out OKX perp volume unlabelled.",
+  "checked": "MKT-FIX final check wf_a97f1d4f-cdf #34 ok"
+ },
+ {
+  "old": "\"week\":\"2026-02-16\",\"perp\":1435260854,\"spot\":77959324,\"dex\":0,",
+  "new": "\"week\":\"2026-02-16\",\"perp\":1435260854,\"spot\":77959324,\"dex\":null,",
+  "evidence": "work/desk/venues-daily.json volume[\"Base DEX (top 5 pools)\"] starts 2026-06-17 (183 days); static.json weeks 2025-12-29 to 2026-06-08 carry dex 0. Residual (MKT-FIX/VERIFY.md problem 9): the OKX perp series starts 2026-09-08 (venues_fetch.py line 43, limit=100, no paging), so weekly perp totals before that week leave out OKX perp volume unlabelled.",
+  "checked": "MKT-FIX final check wf_a97f1d4f-cdf #35 ok"
+ },
+ {
+  "old": "\"week\":\"2026-02-23\",\"perp\":1027479462,\"spot\":85970693,\"dex\":0,",
+  "new": "\"week\":\"2026-02-23\",\"perp\":1027479462,\"spot\":85970693,\"dex\":null,",
+  "evidence": "work/desk/venues-daily.json volume[\"Base DEX (top 5 pools)\"] starts 2026-06-17 (183 days); static.json weeks 2025-12-29 to 2026-06-08 carry dex 0. Residual (MKT-FIX/VERIFY.md problem 9): the OKX perp series starts 2026-09-08 (venues_fetch.py line 43, limit=100, no paging), so weekly perp totals before that week leave out OKX perp volume unlabelled.",
+  "checked": "MKT-FIX final check wf_a97f1d4f-cdf #36 ok"
+ },
+ {
+  "old": "\"week\":\"2026-03-02\",\"perp\":1433947402,\"spot\":137954199,\"dex\":0,",
+  "new": "\"week\":\"2026-03-02\",\"perp\":1433947402,\"spot\":137954199,\"dex\":null,",
+  "evidence": "work/desk/venues-daily.json volume[\"Base DEX (top 5 pools)\"] starts 2026-06-17 (183 days); static.json weeks 2025-12-29 to 2026-06-08 carry dex 0. Residual (MKT-FIX/VERIFY.md problem 9): the OKX perp series starts 2026-09-08 (venues_fetch.py line 43, limit=100, no paging), so weekly perp totals before that week leave out OKX perp volume unlabelled.",
+  "checked": "MKT-FIX final check wf_a97f1d4f-cdf #37 ok"
+ },
+ {
+  "old": "\"week\":\"2026-03-09\",\"perp\":500727870,\"spot\":60493578,\"dex\":0,",
+  "new": "\"week\":\"2026-03-09\",\"perp\":500727870,\"spot\":60493578,\"dex\":null,",
+  "evidence": "work/desk/venues-daily.json volume[\"Base DEX (top 5 pools)\"] starts 2026-06-17 (183 days); static.json weeks 2025-12-29 to 2026-06-08 carry dex 0. Residual (MKT-FIX/VERIFY.md problem 9): the OKX perp series starts 2026-09-08 (venues_fetch.py line 43, limit=100, no paging), so weekly perp totals before that week leave out OKX perp volume unlabelled.",
+  "checked": "MKT-FIX final check wf_a97f1d4f-cdf #38 ok"
+ },
+ {
+  "old": "\"week\":\"2026-03-16\",\"perp\":268985123,\"spot\":46093675,\"dex\":0,",
+  "new": "\"week\":\"2026-03-16\",\"perp\":268985123,\"spot\":46093675,\"dex\":null,",
+  "evidence": "work/desk/venues-daily.json volume[\"Base DEX (top 5 pools)\"] starts 2026-06-17 (183 days); static.json weeks 2025-12-29 to 2026-06-08 carry dex 0. Residual (MKT-FIX/VERIFY.md problem 9): the OKX perp series starts 2026-09-08 (venues_fetch.py line 43, limit=100, no paging), so weekly perp totals before that week leave out OKX perp volume unlabelled.",
+  "checked": "MKT-FIX final check wf_a97f1d4f-cdf #39 ok"
+ },
+ {
+  "old": "\"week\":\"2026-03-23\",\"perp\":331739730,\"spot\":63573356,\"dex\":0,",
+  "new": "\"week\":\"2026-03-23\",\"perp\":331739730,\"spot\":63573356,\"dex\":null,",
+  "evidence": "work/desk/venues-daily.json volume[\"Base DEX (top 5 pools)\"] starts 2026-06-17 (183 days); static.json weeks 2025-12-29 to 2026-06-08 carry dex 0. Residual (MKT-FIX/VERIFY.md problem 9): the OKX perp series starts 2026-09-08 (venues_fetch.py line 43, limit=100, no paging), so weekly perp totals before that week leave out OKX perp volume unlabelled.",
+  "checked": "MKT-FIX final check wf_a97f1d4f-cdf #40 ok"
+ },
+ {
+  "old": "\"week\":\"2026-03-30\",\"perp\":488330311,\"spot\":77926083,\"dex\":0,",
+  "new": "\"week\":\"2026-03-30\",\"perp\":488330311,\"spot\":77926083,\"dex\":null,",
+  "evidence": "work/desk/venues-daily.json volume[\"Base DEX (top 5 pools)\"] starts 2026-06-17 (183 days); static.json weeks 2025-12-29 to 2026-06-08 carry dex 0. Residual (MKT-FIX/VERIFY.md problem 9): the OKX perp series starts 2026-09-08 (venues_fetch.py line 43, limit=100, no paging), so weekly perp totals before that week leave out OKX perp volume unlabelled.",
+  "checked": "MKT-FIX final check wf_a97f1d4f-cdf #41 ok"
+ },
+ {
+  "old": "\"week\":\"2026-04-06\",\"perp\":392507929,\"spot\":67571539,\"dex\":0,",
+  "new": "\"week\":\"2026-04-06\",\"perp\":392507929,\"spot\":67571539,\"dex\":null,",
+  "evidence": "work/desk/venues-daily.json volume[\"Base DEX (top 5 pools)\"] starts 2026-06-17 (183 days); static.json weeks 2025-12-29 to 2026-06-08 carry dex 0. Residual (MKT-FIX/VERIFY.md problem 9): the OKX perp series starts 2026-09-08 (venues_fetch.py line 43, limit=100, no paging), so weekly perp totals before that week leave out OKX perp volume unlabelled.",
+  "checked": "MKT-FIX final check wf_a97f1d4f-cdf #42 ok"
+ },
+ {
+  "old": "\"week\":\"2026-04-13\",\"perp\":353734760,\"spot\":77517752,\"dex\":0,",
+  "new": "\"week\":\"2026-04-13\",\"perp\":353734760,\"spot\":77517752,\"dex\":null,",
+  "evidence": "work/desk/venues-daily.json volume[\"Base DEX (top 5 pools)\"] starts 2026-06-17 (183 days); static.json weeks 2025-12-29 to 2026-06-08 carry dex 0. Residual (MKT-FIX/VERIFY.md problem 9): the OKX perp series starts 2026-09-08 (venues_fetch.py line 43, limit=100, no paging), so weekly perp totals before that week leave out OKX perp volume unlabelled.",
+  "checked": "MKT-FIX final check wf_a97f1d4f-cdf #43 ok"
+ },
+ {
+  "old": "\"week\":\"2026-04-20\",\"perp\":204244322,\"spot\":43688546,\"dex\":0,",
+  "new": "\"week\":\"2026-04-20\",\"perp\":204244322,\"spot\":43688546,\"dex\":null,",
+  "evidence": "work/desk/venues-daily.json volume[\"Base DEX (top 5 pools)\"] starts 2026-06-17 (183 days); static.json weeks 2025-12-29 to 2026-06-08 carry dex 0. Residual (MKT-FIX/VERIFY.md problem 9): the OKX perp series starts 2026-09-08 (venues_fetch.py line 43, limit=100, no paging), so weekly perp totals before that week leave out OKX perp volume unlabelled.",
+  "checked": "MKT-FIX final check wf_a97f1d4f-cdf #44 ok"
+ },
+ {
+  "old": "\"week\":\"2026-04-27\",\"perp\":173406261,\"spot\":29927283,\"dex\":0,",
+  "new": "\"week\":\"2026-04-27\",\"perp\":173406261,\"spot\":29927283,\"dex\":null,",
+  "evidence": "work/desk/venues-daily.json volume[\"Base DEX (top 5 pools)\"] starts 2026-06-17 (183 days); static.json weeks 2025-12-29 to 2026-06-08 carry dex 0. Residual (MKT-FIX/VERIFY.md problem 9): the OKX perp series starts 2026-09-08 (venues_fetch.py line 43, limit=100, no paging), so weekly perp totals before that week leave out OKX perp volume unlabelled.",
+  "checked": "MKT-FIX final check wf_a97f1d4f-cdf #45 ok"
+ },
+ {
+  "old": "\"week\":\"2026-05-04\",\"perp\":723418141,\"spot\":147733803,\"dex\":0,",
+  "new": "\"week\":\"2026-05-04\",\"perp\":723418141,\"spot\":147733803,\"dex\":null,",
+  "evidence": "work/desk/venues-daily.json volume[\"Base DEX (top 5 pools)\"] starts 2026-06-17 (183 days); static.json weeks 2025-12-29 to 2026-06-08 carry dex 0. Residual (MKT-FIX/VERIFY.md problem 9): the OKX perp series starts 2026-09-08 (venues_fetch.py line 43, limit=100, no paging), so weekly perp totals before that week leave out OKX perp volume unlabelled.",
+  "checked": "MKT-FIX final check wf_a97f1d4f-cdf #46 ok"
+ },
+ {
+  "old": "\"week\":\"2026-05-11\",\"perp\":1274299957,\"spot\":328002956,\"dex\":0,",
+  "new": "\"week\":\"2026-05-11\",\"perp\":1274299957,\"spot\":328002956,\"dex\":null,",
+  "evidence": "work/desk/venues-daily.json volume[\"Base DEX (top 5 pools)\"] starts 2026-06-17 (183 days); static.json weeks 2025-12-29 to 2026-06-08 carry dex 0. Residual (MKT-FIX/VERIFY.md problem 9): the OKX perp series starts 2026-09-08 (venues_fetch.py line 43, limit=100, no paging), so weekly perp totals before that week leave out OKX perp volume unlabelled.",
+  "checked": "MKT-FIX final check wf_a97f1d4f-cdf #47 ok"
+ },
+ {
+  "old": "\"week\":\"2026-05-18\",\"perp\":1219244638,\"spot\":302167981,\"dex\":0,",
+  "new": "\"week\":\"2026-05-18\",\"perp\":1219244638,\"spot\":302167981,\"dex\":null,",
+  "evidence": "work/desk/venues-daily.json volume[\"Base DEX (top 5 pools)\"] starts 2026-06-17 (183 days); static.json weeks 2025-12-29 to 2026-06-08 carry dex 0. Residual (MKT-FIX/VERIFY.md problem 9): the OKX perp series starts 2026-09-08 (venues_fetch.py line 43, limit=100, no paging), so weekly perp totals before that week leave out OKX perp volume unlabelled.",
+  "checked": "MKT-FIX final check wf_a97f1d4f-cdf #48 ok"
+ },
+ {
+  "old": "\"week\":\"2026-05-25\",\"perp\":775529394,\"spot\":202536550,\"dex\":0,",
+  "new": "\"week\":\"2026-05-25\",\"perp\":775529394,\"spot\":202536550,\"dex\":null,",
+  "evidence": "work/desk/venues-daily.json volume[\"Base DEX (top 5 pools)\"] starts 2026-06-17 (183 days); static.json weeks 2025-12-29 to 2026-06-08 carry dex 0. Residual (MKT-FIX/VERIFY.md problem 9): the OKX perp series starts 2026-09-08 (venues_fetch.py line 43, limit=100, no paging), so weekly perp totals before that week leave out OKX perp volume unlabelled.",
+  "checked": "MKT-FIX final check wf_a97f1d4f-cdf #49 ok"
+ },
+ {
+  "old": "\"week\":\"2026-06-01\",\"perp\":1082370064,\"spot\":335539001,\"dex\":0,",
+  "new": "\"week\":\"2026-06-01\",\"perp\":1082370064,\"spot\":335539001,\"dex\":null,",
+  "evidence": "work/desk/venues-daily.json volume[\"Base DEX (top 5 pools)\"] starts 2026-06-17 (183 days); static.json weeks 2025-12-29 to 2026-06-08 carry dex 0. Residual (MKT-FIX/VERIFY.md problem 9): the OKX perp series starts 2026-09-08 (venues_fetch.py line 43, limit=100, no paging), so weekly perp totals before that week leave out OKX perp volume unlabelled.",
+  "checked": "MKT-FIX final check wf_a97f1d4f-cdf #50 ok"
+ },
+ {
+  "old": "\"week\":\"2026-06-08\",\"perp\":685531709,\"spot\":225922062,\"dex\":0,",
+  "new": "\"week\":\"2026-06-08\",\"perp\":685531709,\"spot\":225922062,\"dex\":null,",
+  "evidence": "work/desk/venues-daily.json volume[\"Base DEX (top 5 pools)\"] starts 2026-06-17 (183 days); static.json weeks 2025-12-29 to 2026-06-08 carry dex 0. Residual (MKT-FIX/VERIFY.md problem 9): the OKX perp series starts 2026-09-08 (venues_fetch.py line 43, limit=100, no paging), so weekly perp totals before that week leave out OKX perp volume unlabelled.",
+  "checked": "MKT-FIX final check wf_a97f1d4f-cdf #51 ok"
+ },
+ {
+  "old": "Hyperliquid OI share 45.4% with Gate, 56.4% without.\"}",
+  "new": "Hyperliquid OI share 45.4% with Gate, 56.4% without (16 Dec; close to the 56.3% that counting Bybit one side gives). MS-8 (18 Dec) revises this check: R1 is short covering only when OI is measured from 7 days before the window, R3's Bybit -35% is an anchor effect (-21.8% over the window days) and R7 shows no trend close to close (Coinbase +0.02%). At 17 Dec 23:57 UTC Hyperliquid, as the venue reports it, held 44.1% of one-sided OI on five venues ($56.3m of $127.6m at the Coinbase price of $26.08) and 55.4% without Gate (MS-8).\"}",
+  "evidence": "MKT-FIX/VERIFY.md problems 2 and 3 (the note is published through chkNote(), index.html line 415; VERIFY-32 56.4% equals the Bybit-halved 56.3%); work/market/MS-8/VERIFY.md publishable (R1 short covering only from 7 days before; R7 no trend) and MS-8/FINDINGS.md COUNTEREXAMPLE (R3 Bybit -21.8% over the window days); MS-8/data/oi_over_depth_now.json (Hyperliquid 56,261,499 of 127,577,223 and of 101,621,573 USD)",
+  "checked": "MKT-FIX final check wf_a97f1d4f-cdf #64 corrected"
+ },
+ {
+  "old": "ses?\",\"answer\":\"On the announced cuts the unlocked yield falls from 6.17% to 3.09% by 2027-03-31 (p50) while the staked ratio stays near 40%, so staking exits are not the main stress: selling against about $2m of depth",
+  "new": "ses?\",\"answer\":\"On the announced cuts the unlocked yield falls from 6.17% to 3.09% by 2027-03-31 (p50) while the staked ratio stays near 40%, so staking exits are not the main stress: selling against about $2m of depth (a model input, swept at $1m and $4m; measured bid depth within 2% was $4.33m on 17 to 18 Dec 2026, MS-1)",
+  "evidence": "MS-1 VERIFY.md publishable: \"The live about $2m is a model input in MODEL-4 (swept at $1m and $4m), not a measurement.\"",
+  "checked": "main session from MS-1 checker publishable sentence"
+ },
+ {
+  "old": "done\",\"answer\":\"On the announced cuts the unlocked yield falls from 6.17% to 3.09% by 2027-03-31 (p50) while the staked ratio stays near 40%, so staking exits are not the main stress: selling against about $2m of depth",
+  "new": "done\",\"answer\":\"On the announced cuts the unlocked yield falls from 6.17% to 3.09% by 2027-03-31 (p50) while the staked ratio stays near 40%, so staking exits are not the main stress: selling against about $2m of depth (a model input, swept at $1m and $4m; measured bid depth within 2% was $4.33m on 17 to 18 Dec 2026, MS-1)",
+  "evidence": "MS-1 VERIFY.md publishable: \"The live about $2m is a model input in MODEL-4 (swept at $1m and $4m), not a measurement.\"",
+  "checked": "main session from MS-1 checker publishable sentence"
+ }
+]

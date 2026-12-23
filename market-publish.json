@@ -1,0 +1,19 @@
+{
+ "MS-1": [
+  "depth_obs.csv",
+  "venue_bid2.csv"
+ ],
+ "MS-2": [
+  "monthly_depth.csv",
+  "weekly_depth.csv",
+  "profile_hour.csv",
+  "profile_weekday.csv",
+  "events_daily.csv"
+ ],
+ "MS-8": [
+  "weekly_oi_depth_funding_basis.csv"
+ ],
+ "MS-9": [
+  "venue_share.csv"
+ ]
+}

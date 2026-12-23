@@ -1,0 +1,27 @@
+{
+  "all_destinations": {
+    "distinct_destinations": 5,
+    "distinct_hashes": 65,
+    "distinct_recipients": 8,
+    "not_among_two_previous_recipients": 6
+  },
+  "all_other_destinations": {
+    "distinct_destinations": 4,
+    "distinct_hashes": 56,
+    "distinct_recipients": 7,
+    "not_among_two_previous_recipients": 6
+  },
+  "counts": {
+    "all_stream_dex_hashes": 362,
+    "measured_hashes": 65,
+    "min_100_hashes": 119,
+    "pure_single_positive_hashes": 136
+  },
+  "original_destination": {
+    "distinct_destinations": 1,
+    "distinct_hashes": 9,
+    "distinct_recipients": 2,
+    "not_among_two_previous_recipients": 0
+  },
+  "pinned_source": "8ee3e7d505f29abb9e4693c6fda1a11e5a7ee5e2"
+}

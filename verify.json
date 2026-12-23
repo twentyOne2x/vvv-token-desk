@@ -1,0 +1,15 @@
+{
+ "_doc": "Independent check status per answer id. v: confirmed | partly | disputed. Written by hand checks and by VERIFY ticket results (fleet/fetch_results.sh).",
+ "SECURITY-4": {
+  "v": "partly",
+  "at": "2026-12-16",
+  "by": "on-chain read, Base block 71,261,436",
+  "note": "Confirmed on chain: timelock 0xa4cd31d2 minDelay 600 s; EMERGENCY_EXECUTOR, PROPOSER and CANCELLER held by Safe 0xc61d04e9 with threshold 1 and one EOA owner 0x2a59205c; staking proxy still owned by the 4 of 6 Safe. Not re-run: the fork proof that the emergency role skips the delay."
+ },
+ "HOLDERS-1": {
+  "v": "disputed",
+  "at": "2026-12-17",
+  "by": "DUNE-1 full sVVV ledger, block 71,189,451",
+  "note": "The staker count is wrong: 13,422 addresses hold sVVV at block 71,189,451 (11,603 with 1 sVVV or more), not 'at least 8,816'; Dune query 4634271 agrees (14,289 vs 14,297 with stake or a pending unstake on 2026-09-19). The staked total, locked total, yields and unstake queue in this answer are unaffected."
+ }
+}

@@ -1,0 +1,18 @@
+{
+  "protocol_commit": "0029f8d9a93e34ea64ed52ac64f3e9da27400578",
+  "k": 1,
+  "excluded_receipts": [],
+  "counts": {
+    "pool_stream_hashes": 45,
+    "pure_hashes": 10,
+    "at_least_100": 9,
+    "measured": 9
+  },
+  "tx": "0xe80668763558e5f553f85b7cf841ab8930dd9eb308b45425fd5a865cb4b1ab34",
+  "block": 34515025,
+  "hash": "0x76709301d4a9ee3fd32bb91028cbef6b60d0cccc8159cd09a7f60672caf24394",
+  "tx_index": 16,
+  "amount_vvv": "100",
+  "asset": "DIEM",
+  "comment": "One Fees/Sync/Swap sequence at 158/159/160. 100 VVV sent by the cohort recipient at 155, 0.3 VVV fee at 157, 0.080938577877317839 WETH pool output at 156. USDC was intermediate, and 1.678810581561381866 DIEM went to recipient at log 164. Case locked before consulting +1,+5,+30-minute outcomes."
+}

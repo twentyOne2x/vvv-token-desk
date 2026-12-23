@@ -1,0 +1,350 @@
+{
+  "asset": "0xacfe6019ed1a7dc6f7b508c02d1b04ec88cc21bf",
+  "cex": {
+    "best_ask": "24.2137",
+    "bid_quote_usd_by_bps": {
+      "50": "60278.55",
+      "100": "155419.83",
+      "200": "290790.84"
+    },
+    "mid": "24.2096",
+    "timestamp": "2026-12-16T12:41:50.099Z",
+    "top_bids": [
+      [
+        "24.2055",
+        "8.338"
+      ],
+      [
+        "24.2054",
+        "6.348"
+      ],
+      [
+        "24.1973",
+        "4.32"
+      ],
+      [
+        "24.197",
+        "33.573"
+      ],
+      [
+        "24.1969",
+        "46.418"
+      ],
+      [
+        "24.1867",
+        "10.239"
+      ],
+      [
+        "24.1838",
+        "9.575"
+      ],
+      [
+        "24.1837",
+        "16.039"
+      ],
+      [
+        "24.181",
+        "28.131"
+      ],
+      [
+        "24.1809",
+        "47.12"
+      ],
+      [
+        "24.178",
+        "0.05"
+      ],
+      [
+        "24.1741",
+        "0.099"
+      ],
+      [
+        "24.1704",
+        "99.669"
+      ],
+      [
+        "24.1703",
+        "94.24"
+      ],
+      [
+        "24.1702",
+        "72.71"
+      ],
+      [
+        "24.169",
+        "6.724"
+      ],
+      [
+        "24.1689",
+        "250"
+      ],
+      [
+        "24.1614",
+        "10.347"
+      ],
+      [
+        "24.1592",
+        "13.303"
+      ],
+      [
+        "24.1585",
+        "0.099"
+      ],
+      [
+        "24.1504",
+        "2.23"
+      ],
+      [
+        "24.1503",
+        "55.199"
+      ],
+      [
+        "24.1502",
+        "119.01"
+      ],
+      [
+        "24.1486",
+        "6.724"
+      ],
+      [
+        "24.1472",
+        "0.05"
+      ]
+    ],
+    "url": "https://api.exchange.coinbase.com/products/VVV-USD/book?level=2",
+    "venue": "Coinbase VVV-USD spot"
+  },
+  "chain": "Base mainnet",
+  "cohort_end_block": 71171549,
+  "disposed": {
+    "direct": {
+      "cex_deposit": "50979.413257273090525",
+      "dex": "642783.395093294380918",
+      "liquidity": "16313.49583273696867",
+      "passed": "1290380.8978801965949818",
+      "recipient": "139291.7370717624238324",
+      "unknown": "11144.3689394370046856"
+    },
+    "stream": {
+      "cex": "58369.25321606163221",
+      "cex_deposit": "106180.79337805341706",
+      "dex": "504568.6167278266074196044087",
+      "liquidated": "17668.552307556478",
+      "liquidity": "1168.9274693525120",
+      "passed": "2061365.14254857387146897",
+      "recipient": "81539.971121137675733229",
+      "unknown": "179077.0065363469288349970873",
+      "venice": "87798.833322193323747"
+    }
+  },
+  "pool": {
+    "address": "0x01784ef301d79e4b2df3a21ad9a536d4cf09a5ce",
+    "block": 71172676,
+    "block_hash": "0xe95e53d67f81662a98b5f981a58cccb56f288da189a1ac57e64ca6f9c0129566",
+    "checks_weth_wei": {
+      "1": "17556375516899839",
+      "1000": "17419761387436401505",
+      "10000": "162785809399523453721"
+    },
+    "fee_bps": 86,
+    "vvv_wei": "126286688767682029273454",
+    "weth_wei": "2236386863205537801663"
+  },
+  "receipts": [
+    {
+      "block": 25609251,
+      "block_hash": "0x72e84c1d2effcefa922ad80cfef2d4385801b0cd73d4131d9297317dd2c10439",
+      "kind": "DEX: upfront, USDC proceeds",
+      "legs": [
+        {
+          "base_units": "500000000000000000000",
+          "log_index": 280,
+          "receiver": "0x01784ef301d79e4b2df3a21ad9a536d4cf09a5ce",
+          "sender": "0x0792b96ab761071a9ff00913a41f2a599040e2ba",
+          "token": "0xacfe6019ed1a7dc6f7b508c02d1b04ec88cc21bf"
+        },
+        {
+          "base_units": "7482184280",
+          "log_index": 286,
+          "receiver": "0x0792b96ab761071a9ff00913a41f2a599040e2ba",
+          "sender": "0xb2cc224c1c9fee385f8ad6a55b4d94e92359dc59",
+          "token": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913"
+        }
+      ],
+      "tx": "0x6009eda1f72ffee9cd6d3d6fe9a339ca7e7914dadbed70d40992280639b2d885",
+      "wallet": "0x0792b96ab761071a9ff00913a41f2a599040e2ba"
+    },
+    {
+      "block": 34468729,
+      "block_hash": "0xc21448507eb603c0520ba20c82aab0ef9343c230ee695823a5ad120acd558b51",
+      "kind": "DEX: stream, token proceeds",
+      "legs": [
+        {
+          "base_units": "2000000000000000000000",
+          "log_index": 201,
+          "receiver": "0xbb345d35450bf9ee76f3d2ce214e8e7ac5e1071d",
+          "sender": "0x0fba70a40c2e8a062e0db86bb9dd661bd3f5793a",
+          "token": "0xacfe6019ed1a7dc6f7b508c02d1b04ec88cc21bf"
+        },
+        {
+          "base_units": "51953966697133195718",
+          "log_index": 202,
+          "receiver": "0x0fba70a40c2e8a062e0db86bb9dd661bd3f5793a",
+          "sender": "0xbb345d35450bf9ee76f3d2ce214e8e7ac5e1071d",
+          "token": "0xf4d97f2da56e8c3098f3a8d538db630a2606a024"
+        }
+      ],
+      "tx": "0x8b25d4e755f16e7c3d54ec01e4ad7deeff859436643cda234c165bf1da96dc08",
+      "wallet": "0x0fba70a40c2e8a062e0db86bb9dd661bd3f5793a"
+    },
+    {
+      "block": 42765572,
+      "block_hash": "0xb30911c9f6a23d68a0ff83a4e32ff005839297a77457ca71b86709ed49ffc36b",
+      "kind": "CEX-labeled transfer: stream",
+      "legs": [
+        {
+          "base_units": "343610078166502312500",
+          "log_index": 555,
+          "receiver": "0x1985ea6e9c68e1c272d8209f3b478ac2fdb25c87",
+          "sender": "0xa4fcafd97284935aebac69cd2a7c8eff179118ed",
+          "token": "0xacfe6019ed1a7dc6f7b508c02d1b04ec88cc21bf"
+        }
+      ],
+      "tx": "0xedcc975327be555755c146007daaeb87b8325a6d8af58f44f9e54847ae906e56",
+      "wallet": "0xa4fcafd97284935aebac69cd2a7c8eff179118ed"
+    }
+  ],
+  "received": {
+    "direct": "2860387.0",
+    "stream": "7417689.217928"
+  },
+  "recipients": 38,
+  "source_sha256": {
+    "MARKET-7/book-samples.csv.gz": "813f762df82e97e89b5c9ba5702ff6be9b35d9917ed85a82b4b1553e989f2999",
+    "MARKET-7/books.csv.gz": "c61230086b0603011e8a8bf073eab0d80c07f46e416728c705f25d73ca316651",
+    "SUPPLY-3/fifo-lots.csv": "d5a5844bbd57f4b83fc0017b42c341619744b279f0f2cd9a0b9b7d407e76df55",
+    "SUPPLY-3/outflow-classes.csv": "8d1a537b1c7849c34395a788bbf25475026f64fb9ddfc926ee26edbe28245ea2",
+    "SUPPLY-3/recipient-summary.csv": "68400364e15ccf97a67cf1f932ded03d137533c3240949c361c98ed0133c9d48",
+    "SUPPLY-8/calendar-weekly.csv": "f0cd6282650948a5de9075c0ce2a713e2510f8e9a7655cfde80b268046193cee"
+  },
+  "streams": 41,
+  "trade_evidence": {
+    "by_asset": {
+      "direct": {
+        "DIEM": "6908.1597005614473",
+        "ETH": "231239.99999999998",
+        "USDC": "328935.235392732953618",
+        "WETH": "75700.0"
+      },
+      "stream": {
+        "A0T": "853.9354508196721216",
+        "AERO": "2426.1837055008153",
+        "DIEM": "8063.3699829690407218444087",
+        "ETH": "44.99969862162708616",
+        "EURC": "242.99961003522566",
+        "FXUSD": "24998.983884512723",
+        "UNSPECIFIED": "9431.571535266994025",
+        "USDC": "454897.976042626823695",
+        "WETH": "1272.88921747368577",
+        "cbBTC": "2335.70760000000004"
+      }
+    },
+    "by_grade": {
+      "direct": {
+        "inferred venue or ETH leg": "233491.99999999998",
+        "recorded proceeds": "409291.395093294400918"
+      },
+      "stream": {
+        "inferred venue or ETH leg": "41041.88984284154012016",
+        "recorded proceeds": "454095.1553497180732744444087",
+        "unresolved counterasset": "9431.571535266994025"
+      }
+    }
+  },
+  "weekly": [
+    {
+      "burned_vvv_assumed": "14282.465",
+      "emitted_vvv": "38356.164",
+      "program_vvv": "0.000",
+      "vesting_forward_vvv": "93159.762",
+      "week_start_utc": "2026-12-21"
+    },
+    {
+      "burned_vvv_assumed": "14282.465",
+      "emitted_vvv": "38356.164",
+      "program_vvv": "0.000",
+      "vesting_forward_vvv": "92763.293",
+      "week_start_utc": "2026-12-28"
+    },
+    {
+      "burned_vvv_assumed": "14282.465",
+      "emitted_vvv": "35068.493",
+      "program_vvv": "0.000",
+      "vesting_forward_vvv": "92763.293",
+      "week_start_utc": "2027-01-04"
+    },
+    {
+      "burned_vvv_assumed": "14282.465",
+      "emitted_vvv": "34520.548",
+      "program_vvv": "0.000",
+      "vesting_forward_vvv": "92763.293",
+      "week_start_utc": "2027-01-11"
+    },
+    {
+      "burned_vvv_assumed": "14282.465",
+      "emitted_vvv": "34520.548",
+      "program_vvv": "0.000",
+      "vesting_forward_vvv": "92763.293",
+      "week_start_utc": "2027-01-18"
+    },
+    {
+      "burned_vvv_assumed": "14282.465",
+      "emitted_vvv": "34520.548",
+      "program_vvv": "0.000",
+      "vesting_forward_vvv": "39421.201",
+      "week_start_utc": "2027-01-25"
+    },
+    {
+      "burned_vvv_assumed": "14282.465",
+      "emitted_vvv": "32054.795",
+      "program_vvv": "0.000",
+      "vesting_forward_vvv": "3835.616",
+      "week_start_utc": "2027-02-01"
+    },
+    {
+      "burned_vvv_assumed": "14282.465",
+      "emitted_vvv": "28767.123",
+      "program_vvv": "0.000",
+      "vesting_forward_vvv": "3835.616",
+      "week_start_utc": "2027-02-08"
+    },
+    {
+      "burned_vvv_assumed": "14282.465",
+      "emitted_vvv": "28767.123",
+      "program_vvv": "0.000",
+      "vesting_forward_vvv": "3835.616",
+      "week_start_utc": "2027-02-15"
+    },
+    {
+      "burned_vvv_assumed": "14282.465",
+      "emitted_vvv": "28767.123",
+      "program_vvv": "0.000",
+      "vesting_forward_vvv": "3835.616",
+      "week_start_utc": "2027-02-22"
+    },
+    {
+      "burned_vvv_assumed": "14282.465",
+      "emitted_vvv": "24657.534",
+      "program_vvv": "0.000",
+      "vesting_forward_vvv": "3929.413",
+      "week_start_utc": "2027-03-01"
+    },
+    {
+      "burned_vvv_assumed": "14282.465",
+      "emitted_vvv": "19178.082",
+      "program_vvv": "0.000",
+      "vesting_forward_vvv": "3675.507",
+      "week_start_utc": "2027-03-08"
+    }
+  ]
+}

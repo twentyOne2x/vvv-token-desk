@@ -1,0 +1,4 @@
+"Nov 22 to Dec 22 2026 UTC | Same 2,442 Safe fills with gross execution and quotes held fixed",Partner fee (bp),Protocol volume fee (bp),Price improvement share (%),Fills beating adjusted quote,Extra VVV,Extra VVV value in USD at each fill price,USD annualized at 365/30 before added costs,Net vs adjusted quotes in USD
+Observed,10,2,50,12,0.0,0.0,0.0,-695.68
+Partner fee removed,0,2,50,410,21.701686,536.06,6522.08,-159.62
+Partner fee removed and higher protocol share assumed,0,2,60,325,21.240686,524.75,6384.4,-170.94

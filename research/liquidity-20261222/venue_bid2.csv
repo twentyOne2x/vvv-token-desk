@@ -1,0 +1,32 @@
+venue,market,kind,set,source,S20261217T234059Z_bid2_usd,S20261217T234059Z_trunc,S20261217T234644Z_bid2_usd,S20261217T234644Z_trunc,S20261217T234818Z_bid2_usd,S20261217T234818Z_trunc,S20261218T000914Z_bid2_usd,S20261218T000914Z_trunc,S20261218T003012Z_bid2_usd,S20261218T003012Z_trunc,median_bid2_usd,min_max_ratio
+Base DEX,Aero Slipstream VVV/DIEM 0.267% 0x8fc836d9,dex,core_diem,chain_tick_walk,326397,0,327231,0,340801,0,329669,0,372713,0,329669,0.876
+Base DEX,Aero Slipstream VVV/USDC 0.178% 0xc5de7f05,dex,core,chain_tick_walk,41327,0,48575,0,51078,0,53702,0,63700,0,51078,0.649
+Base DEX,Aero Slipstream VVV/WETH 0.05% 0x7ec6c9d9,dex,core,chain_tick_walk,13549,0,13444,0,13396,0,13501,0,13449,0,13449,0.989
+Base DEX,Aero Slipstream VVV/WETH 0.276% 0xdebaebe5,dex,core,chain_tick_walk,1520307,0,129400,0,87503,0,118290,0,84981,0,118290,0.056
+Base DEX,Aero Slipstream VVV/WETH 0.3% (old) 0x46d398a5,dex,core,chain_tick_walk,818,0,779,0,747,0,753,0,727,0,753,0.889
+Base DEX,Aero Slipstream VVV/WETH 0.709% 0x9f11c9e8,dex,core,chain_tick_walk,4150,0,4155,0,4153,0,59743,0,4221,0,4155,0.069
+Base DEX,Aero Slipstream-3 VVV/WETH 0.3% 0xa135b59f,dex,core,chain_tick_walk,1733,0,1736,0,1736,0,1750,0,1755,0,1736,0.987
+Base DEX,Aerodrome Basic VVV/DIEM 0xbb345d35,dex,core_diem,chain_reserves,48542,0,48666,0,48660,0,49022,0,49294,0,48666,0.985
+Base DEX,Aerodrome Basic VVV/WETH 0x01784ef3,dex,core,chain_reserves,32498,0,32562,0,32565,0,32827,0,32922,0,32565,0.987
+Base DEX,Aerodrome volatile VVV/WETH 0xcfc7dc24,dex,core,chain_reserves,10542,0,10563,0,10564,0,10640,0,10678,0,10564,0.987
+Base DEX,Uniswap v3 USDC/VVV 0.3% 0x67a11022,dex,core,chain_tick_walk,40433,0,40486,0,40486,0,40482,0,40159,0,40482,0.992
+Base DEX,Uniswap v3 VVV/USDT 0.3% 0xb71f09af,dex,core,chain_tick_walk,1441,0,1647,0,1647,0,1978,0,2023,0,1647,0.712
+Base DEX,Uniswap v3 VVV/WETH 0.3% 0x8eaf3918,dex,core,chain_tick_walk,758,0,759,0,760,0,765,0,770,0,760,0.985
+Base DEX,Uniswap v3 VVV/WETH 1% 0x1d2bdb71,dex,core,chain_tick_walk,72474,0,72428,0,72356,0,72558,0,73037,0,72474,0.991
+Base DEX,Uniswap v4 VVV/USDC 0.038% 0x0faae4ff,dex,core,chain_tick_walk,7572,0,6636,0,5862,0,2781,0,2736,0,5862,0.361
+Base DEX,Uniswap v4 VVV/USDC 0.3% 0x363fe74e,dex,core,chain_tick_walk,2010,0,2013,0,2013,0,2019,0,2025,0,2013,0.992
+Base DEX,Uniswap v4 VVV/cbBTC 0.3% 0x36d7043e,dex,core,chain_tick_walk,4199,0,4197,0,4193,0,4233,0,4251,0,4199,0.986
+Binance,VVVUSDT perp,perp,core,native_l2,790035,0,1046019,0,932430,0,1044926,0,989627,0,989627,0.755
+Bithumb,VVV_KRW,spot,extended,native_l2,23426,0,32493,0,22940,0,25342,0,28051,0,25342,0.706
+Bybit,VVVUSDT perp,perp,core,native_l2,685437,0,640722,0,676037,0,724364,0,686640,0,685437,0.885
+Bybit,VVVUSDT spot,spot,core,native_l2,48969,0,61552,0,56752,0,62213,0,50943,0,56752,0.787
+Coinbase,VVV-USD,spot,core,native_l2,395979,0,385863,0,385606,0,355973,0,351875,0,385606,0.889
+Gate,VVV_USDT,spot,core,native_l2,36302,0,33761,0,25803,0,28272,0,33206,0,33206,0.711
+Gate,VVV_USDT perp,perp,core,native_l2,182633,0,220445,0,222867,0,180413,0,180632,0,182633,0.81
+Hyperliquid,VVV perp,perp,core,native_l2,460868,0,619566,0,742543,0,761262,0,765107,0,742543,0.602
+Kraken,VVVUSD,spot,core,native_l2,179747,0,198031,0,191548,0,184290,0,654748,0,191548,0.275
+KuCoin,VVV-USDT,spot,extended,native_l2,5107,0,4593,0,3771,0,2263,0,1913,0,3771,0.375
+MEXC,VVVUSDT,spot,extended,native_l2,22121,0,20743,0,22816,0,23003,0,21892,0,22121,0.902
+OKX,VVV-USDT,spot,core,native_l2,57493,0,56251,0,56119,0,56671,0,56616,0,56616,0.976
+OKX,VVV-USDT-SWAP,perp,core,native_l2,199323,0,180446,0,175936,0,175888,0,175976,0,175976,0.882
+Upbit,KRW-VVV,spot,core,native_l2,37445,0,42153,0,39452,0,26222,0,48074,0,39452,0.545

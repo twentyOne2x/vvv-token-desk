@@ -1,0 +1,18 @@
+# Generated / heavy local artifacts & live telemetry
+raw/
+state/
+public-site/
+proof-candidates/
+proofs-cache.json
+site/data/live.json
+site/data/static.json
+
+# Backups, caches, Vercel local link
+*.bak*
+__pycache__/
+*.pyc
+.vercel/
+.DS_Store
+
+# Words the leak check looks for
+private-markers.txt

@@ -1,0 +1,19 @@
+{
+  "pinned_input": "8ee3e7d505f29abb9e4693c6fda1a11e5a7ee5e2",
+  "before_filters_mixed_hashes": 35,
+  "rejected": {
+    "below_threshold": 1
+  },
+  "eligible_hashes": 34,
+  "distinct_eligible_addresses": 1,
+  "already_observed_eligible_addresses": 1,
+  "new_addresses": 0,
+  "by_recipient": [
+    {
+      "recipient": "0xa87597a0aad36554a1dec8a09cc4724d99e4d2f8",
+      "prior_window": true,
+      "eligible_hashes": 34
+    }
+  ],
+  "selected": []
+}

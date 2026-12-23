@@ -1,0 +1,1286 @@
+{
+ "design": {
+  "summary": "How the emission cuts through 2027 hit each holder group, how stakers reacted to past cuts, the next token decisions run through simulation, and one table of health metrics with alert levels.",
+  "items": [
+   {
+    "posting": "Design and model token incentive mechanisms, emissions schedules, staking systems, rewards programs, and ecosystem participation frameworks.",
+    "text": "The emission rate since launch, read from the chain: 14m VVV a year at launch, then 9.99m, 8m, 6m, 5m, 4m, 3m, 2.5m and 2m a year, each change signed by 2 to 4 keys of Venice's owner wallet (a shared wallet that needs several keys to act). As of 16 Dec 2026, Venice itself had received 17.3% of all VVV emitted (2.66m of 15.38m VVV), almost all of it in the first seven months. (SUPPLY-1)",
+    "ids": [
+     "SUPPLY-1"
+    ]
+   },
+   {
+    "posting": "Design and model token incentive mechanisms, emissions schedules, staking systems, rewards programs, and ecosystem participation frameworks.",
+    "text": "A staking model fitted to 2026 behaviour runs the announced cuts through 2027 (16 Dec 2026). In the median simulated path the yearly yield on unlocked stake halves from 6.17% to 3.09% by 31 Mar 2027 while about 40% of supply stays staked, so the bigger stress is selling into about $2m of market depth and two large loans backed by VVV, not stakers leaving. The model explains staking poorly and does worse than a flat guess on past data, so it is a stress test, not a forecast. (MODEL-4, SIM-4)",
+    "ids": [
+     "MODEL-4",
+     "SIM-4"
+    ]
+   },
+   {
+    "posting": "Design and model token incentive mechanisms, emissions schedules, staking systems, rewards programs, and ecosystem participation frameworks.",
+    "text": "Seven token decisions fall due between 5 Jan and 7 Mar 2027. Across 200 simulated paths per option, holding the March step at 1.5m VVV a year instead of the announced 1.0m kept the most stake, and burning 12.3% of Venice's stated revenue (the share that matches new supply) led to the least selling against market depth through 2027. The stake gain from holding is small (0.8 points of staked share at the end of 2027, median path). A 17 Dec 2026 recheck on a recalibrated market model left all seven picks unchanged, though the burn's small effect on stake turned slightly negative. These are stress tests, not forecasts. (MODEL-6, MODEL-12, SIM-4)",
+    "ids": [
+     "MODEL-6",
+     "MODEL-12",
+     "SIM-4"
+    ]
+   },
+   {
+    "posting": "Design and model token incentive mechanisms, emissions schedules, staking systems, rewards programs, and ecosystem participation frameworks.",
+    "text": "A forecast for the 5 Jan 2027 cut to 1.8m VVV a year was frozen on 17 Dec 2026, before the cut. Staker yield should fall about 10% (from 5.84% to about 5.27% a year) and staked VVV should move by a median of -0.3% over 30 days. The same method put 30 of 36 outcomes of the 1 Oct 2026 cut inside its 90% range. (FORECAST-1)",
+    "ids": [
+     "FORECAST-1"
+    ]
+   },
+   {
+    "posting": "Design and model token incentive mechanisms, emissions schedules, staking systems, rewards programs, and ecosystem participation frameworks.",
+    "text": "Rewards program design for the $2.5m Voyage 1 fund: past Venice payouts under 200,000 VVV each still had 69.6% of their VVV staked or held after 90 days, against 24.9% for the launch airdrop. Paying the VVV as small amounts in 12 month streams with a 3 month cliff (a first payment only after 3 months) would cap what reaches the market in 90 days at about 6,400 VVV even if the whole fund were paid in VVV ($164k at $25.62 per VVV, 17 Dec 2026). (HOLDERS-17, HOLDERS-14)",
+    "ids": [
+     "HOLDERS-17",
+     "HOLDERS-14"
+    ]
+   },
+   {
+    "posting": "Design and model token incentive mechanisms, emissions schedules, staking systems, rewards programs, and ecosystem participation frameworks.",
+    "text": "No new staking mechanism has been designed. The work tests the announced cuts and a few alternatives (holding the rate, a smaller 0.5m step, a rule that adjusts emissions to the staked share); apart from the payout design for the Voyage 1 fund, it does not design a replacement for yield as a reason to stake. (MODEL-6, MODEL-12, HOLDERS-17)",
+    "ids": [
+     "MODEL-6",
+     "MODEL-12",
+     "HOLDERS-17"
+    ]
+   },
+   {
+    "posting": "Design and model token incentive mechanisms, emissions schedules, staking systems, rewards programs, and ecosystem participation frameworks.",
+    "text": "A direct split of stakers by motive (Venice Pro, DIEM or yield), and how each group reacted to past cuts, has not been delivered. An estimate from stake size alone (16 Dec 2026) puts 1,745 addresses in the 100 to 200 staked VVV band that matches Venice Pro, 10,066 staking for yield and 3,227 locking stake for DIEM, and the Pro band barely moved around past cuts. (ECON-5)",
+    "ids": [
+     "ECON-5"
+    ]
+   },
+   {
+    "posting": "Design and model token incentive mechanisms, emissions schedules, staking systems, rewards programs, and ecosystem participation frameworks.",
+    "text": "Staking behaviour is explained poorly: the fitted rule linking staking to yield explains about 6% of the daily changes in new stake, so the model's absolute levels are less reliable than its comparisons between options run on the same simulated paths. (MODEL-4, MODEL-12)",
+    "ids": [
+     "MODEL-4",
+     "MODEL-12"
+    ]
+   },
+   {
+    "posting": "Design and model token incentive mechanisms, emissions schedules, staking systems, rewards programs, and ecosystem participation frameworks.",
+    "text": "Participation is measured (who stakes, for how long, how concentrated), but no framework for designing ecosystem participation exists beyond the Voyage 1 payout design. (MODEL-2, MODEL-9, HOLDERS-17)",
+    "ids": [
+     "MODEL-2",
+     "MODEL-9",
+     "HOLDERS-17"
+    ]
+   },
+   {
+    "posting": "Partner with leadership on token utility expansion and long-term economic sustainability.",
+    "text": "Staked DIEM can pay for at most about $11.1m of Venice usage a year at $1 a day per staked DIEM (30,343 DIEM staked on 16 Dec 2026). That is about 5.6% of the $200m yearly revenue rate Venice's founder stated on 24 Nov 2026, so the token's main link to the business is the buy-and-burn (Venice buying VVV with revenue and destroying it), not DIEM. (HOLDERS-5, ECON-5, TOK-1)",
+    "ids": [
+     "HOLDERS-5",
+     "ECON-5",
+     "TOK-1"
+    ]
+   },
+   {
+    "posting": "Partner with leadership on token utility expansion and long-term economic sustainability.",
+    "text": "Burns covered 37% of new VVV over the 30 days to 15 Dec 2026. After the 5 Mar 2027 cut to 1.0m VVV a year, matching new supply takes about $2.0m a month of burns at $24.04 per VVV (16 Dec 2026), against about $1.31m a month now (average of the 8 full weeks from 19 Oct 2026). Unless burns grow about 1.5 times or the price falls below about $15.7, supply keeps rising every month of 2027, assuming today's price and burn pace hold. (MODEL-3, BURN-4, ECOSYSTEM-8)",
+    "ids": [
+     "MODEL-3",
+     "BURN-4",
+     "ECOSYSTEM-8"
+    ]
+   },
+   {
+    "posting": "Partner with leadership on token utility expansion and long-term economic sustainability.",
+    "text": "As of 15 Dec 2026, an unlocked staker's real yield after dilution (new VVV shrinking each holder's share) is +1.2% a year, and -5.8% once tokens released from vesting also count as dilution. That second measure has been below zero since 1 May 2026. (MODEL-3)",
+    "ids": [
+     "MODEL-3"
+    ]
+   },
+   {
+    "posting": "Partner with leadership on token utility expansion and long-term economic sustainability.",
+    "text": "DIEM has traded below the value of the staked VVV needed to mint it on every one of the 365 days to 16 Dec 2026, and on all 484 days with price data, so the market prices it as a side bet on VVV rather than as $1 a day of credit. (NOVEL-5, ECON-12)",
+    "ids": [
+     "NOVEL-5",
+     "ECON-12"
+    ]
+   },
+   {
+    "posting": "Partner with leadership on token utility expansion and long-term economic sustainability.",
+    "text": "Venice's cost to serve a dollar of DIEM credit is unknown, so the real cost of raising the 40,000 DIEM target in the minting rules is unknown too. (ECON-5)",
+    "ids": [
+     "ECON-5"
+    ]
+   },
+   {
+    "posting": "Partner with leadership on token utility expansion and long-term economic sustainability.",
+    "text": "Venice's revenue by product line, and which line pays for each burn. (BURN-4)",
+    "ids": [
+     "BURN-4"
+    ]
+   },
+   {
+    "posting": "Partner with leadership on token utility expansion and long-term economic sustainability.",
+    "text": "No new use for the token has been designed or priced. The fix list item on this (TOK-1) names two ideas (private payment, and building on the agent API keys Venice already offers to wallets with staked VVV) and is still marked \"measuring\". (TOK-1)",
+    "ids": [
+     "TOK-1"
+    ]
+   },
+   {
+    "posting": "Analyze incentive alignment across users, developers, infrastructure providers, partners, and investors.",
+    "text": "Users: a holder who stakes only for yield is paid to stay only while emissions are above about 1.63m VVV a year. From the 5 Feb 2027 cut to 1.5m, selling and lending the dollars in the largest Base USDC lending vault (5.03% a year on 16 Dec 2026) pays as much or more, but that vault rate moves (4.43% to 5.16% in an independent check), so the 1.5m step is a close call. Holders staking 100 VVV for Venice Pro, and DIEM holders who use their credit on at least one day in four, gain from staying at every announced rate. (HOLDERS-5, VERIFY-33)",
+    "ids": [
+     "HOLDERS-5",
+     "VERIFY-33"
+    ]
+   },
+   {
+    "posting": "Analyze incentive alignment across users, developers, infrastructure providers, partners, and investors.",
+    "text": "Priced across groups at $23.75 per VVV (16 Dec 2026), and assuming VVV's total market value stays the same, the cut to 1.0m VVV a year moves about $11.7m a year away from stakers, and Venice's own treasury gains about $6.7m of it (about $7.2m once a third Venice wallet is counted; at a flat price Venice instead loses about $2.1m). Pro stakers, DIEM credit users and pool providers barely move. The cheapest design that keeps those three groups is the announced one with the burn bot at about 5% of revenue (an independent check measured 5.7%). This result is disputed. (ECON-5, VERIFY-13)",
+    "ids": [
+     "ECON-5",
+     "VERIFY-13"
+    ]
+   },
+   {
+    "posting": "Analyze incentive alignment across users, developers, infrastructure providers, partners, and investors.",
+    "text": "Investors: if the warrants are exercised, the Series A grant and warrants release about 5,936 VVV a day for three years from about 1 Jul 2027, 2.2 times the 1.0m VVV a year emission rate due after March 2027. Their terms are known only from the founder's 1 Jul 2026 post and press reports. In simulation, selling 60% of the release leaves the price at the end of 2027 a median 12.1% below the same path with no release; this is a stress test, not a forecast. (ECON-13)",
+    "ids": [
+     "ECON-13"
+    ]
+   },
+   {
+    "posting": "Analyze incentive alignment across users, developers, infrastructure providers, partners, and investors.",
+    "text": "Venice and pool providers: on 16 Dec 2026 Venice's three wallets held 39.7% of unburned VVV (32.26m), and its owner wallet (4 of 6 keys must sign) controls minting. Venice says its revenue pays for the burns, but the chain does not show which revenue pays. Its liquidity wallet owns 97.2% of the main pool trading VVV against ether and earns more by staying than by selling. (ECON-7, HOLDERS-6, BURN-4)",
+    "ids": [
+     "ECON-7",
+     "HOLDERS-6",
+     "BURN-4"
+    ]
+   },
+   {
+    "posting": "Analyze incentive alignment across users, developers, infrastructure providers, partners, and investors.",
+    "text": "Developers cannot be told apart from other DIEM users on chain. (HOLDERS-5, ECON-5)",
+    "ids": [
+     "HOLDERS-5",
+     "ECON-5"
+    ]
+   },
+   {
+    "posting": "Analyze incentive alignment across users, developers, infrastructure providers, partners, and investors.",
+    "text": "Compute and model providers: Venice names them, but no VVV terms are known. (HOLDERS-6)",
+    "ids": [
+     "HOLDERS-6"
+    ]
+   },
+   {
+    "posting": "Analyze incentive alignment across users, developers, infrastructure providers, partners, and investors.",
+    "text": "Partners: only holdings are measured (on 16 Dec 2026, pools pairing VVV with partner or community tokens held 2,916 VVV, and a NEAR Intents treasury wallet held 42,006 VVV); the terms of any partner deals were not covered. (HOLDERS-6)",
+    "ids": [
+     "HOLDERS-6"
+    ]
+   },
+   {
+    "posting": "Analyze incentive alignment across users, developers, infrastructure providers, partners, and investors.",
+    "text": "Investor wallets, whether the grant is staked, and any market maker agreement. (HOLDERS-6)",
+    "ids": [
+     "HOLDERS-6"
+    ]
+   },
+   {
+    "posting": "Develop frameworks to measure token velocity, retention, ecosystem health, and participation quality.",
+    "text": "Velocity: counted once per transaction, with trading pools and routers removed, VVV changed hands 27.5 times a year over the 30 days to 15 Dec 2026, so a freely traded VVV moves about once every 13 days. Counting every transfer step instead gives 668, 24 times too high. (MODEL-1)",
+    "ids": [
+     "MODEL-1"
+    ]
+   },
+   {
+    "posting": "Develop frameworks to measure token velocity, retention, ecosystem health, and participation quality.",
+    "text": "Retention and participation: of the stake held 30 days before each of the six 2026 emission cuts, 91.7% was still staked 30 days after (93.1% in two comparison windows with no cut). On 15 Dec 2026, 8,814 addresses staked VVV and the top 10 held 44.75% of the stake. (MODEL-2)",
+    "ids": [
+     "MODEL-2"
+    ]
+   },
+   {
+    "posting": "Develop frameworks to measure token velocity, retention, ecosystem health, and participation quality.",
+    "text": "Health: one table of 62 metrics with one alert rule, tested against 25 past events (8 rate changes, 7 rally starts and the 10 largest one-day falls). The four weekly headline numbers (net new VVV, staked share, unlocked yield, VVV burned) were all at normal levels in the week of 8 Dec 2026. In an earlier set of 15 alert levels, none predicted rate changes or rallies better than chance. (MODEL-9, MODEL-1)",
+    "ids": [
+     "MODEL-9",
+     "MODEL-1"
+    ]
+   },
+   {
+    "posting": "Develop frameworks to measure token velocity, retention, ecosystem health, and participation quality.",
+    "text": "A daily run extends the table. On 16 Dec 2026 two alerts were firing (real yield below zero once vesting releases count as dilution, and the share of freely traded VVV posted as loan collateral on Morpho, a lending market), and 45 of the 62 metrics were marked as waiting for fresh inputs rather than shown out of date. (MODEL-13)",
+    "ids": [
+     "MODEL-13"
+    ]
+   },
+   {
+    "posting": "Develop frameworks to measure token velocity, retention, ecosystem health, and participation quality.",
+    "text": "Participation quality by motive (Pro, DIEM, yield) has not been measured directly; only a split by stake size exists. (ECON-5)",
+    "ids": [
+     "ECON-5"
+    ]
+   },
+   {
+    "posting": "Develop frameworks to measure token velocity, retention, ecosystem health, and participation quality.",
+    "text": "On 16 Dec 2026, 45 of the 62 metrics needed fresh inputs, so most of the table is not yet updated daily. (MODEL-13)",
+    "ids": [
+     "MODEL-13"
+    ]
+   },
+   {
+    "posting": "Develop frameworks to measure token velocity, retention, ecosystem health, and participation quality.",
+    "text": "The burned VVV alert cannot fire before about April 2027 because of zero-burn weeks in its window. (MODEL-9)",
+    "ids": [
+     "MODEL-9"
+    ]
+   },
+   {
+    "posting": "Develop frameworks to measure token velocity, retention, ecosystem health, and participation quality.",
+    "text": "Address-level staking history starts on 1 Feb 2026, so how individual stakers reacted to the 2025 cuts is not measured; only total stake around those cuts is. (MODEL-2, FORECAST-1)",
+    "ids": [
+     "MODEL-2",
+     "FORECAST-1"
+    ]
+   }
+  ]
+ },
+ "contracts": {
+  "summary": "Every mint and burn the desk replayed matched the VVV token, staking and DIEM code exactly. Reviews found no way for an outsider to take funds under today's code. The risk is control: 4 of Venice's 6 signers can upgrade staking, which holds about 33.7m VVV, in one transaction with no delay. The desk wrote a fix and tested it on a copy of the Base chain: a 10 day public delay using a timelock Venice has already deployed. Nothing has been deployed (RISK-7, SECURITY-7, SECURITY-14, FV-2).",
+  "items": [
+   {
+    "posting": "Work closely with engineering teams to implement token-related smart contracts and integrations.",
+    "text": "Wrote a drop-in replacement for the staking contract. It keeps the existing storage layout and every staker's balance and pending reward. It limits how far and how often the emission rate can change, caps the unstake wait at 7 days and refuses the DIEM settings that could mint past the cap. It passed its tests on a copy of the Base chain at block 71,370,000 (16 Dec 2026). Of its 24 machine-checked properties, 19 were proved and 5 did not finish in the time allowed. It is still a draft: Venice has not reviewed it and it is not deployed (IMPL-1).",
+    "ids": [
+     "IMPL-1"
+    ]
+   },
+   {
+    "posting": "Work closely with engineering teams to implement token-related smart contracts and integrations.",
+    "text": "Prepared the two owner Safe transactions that use the timelock Venice has already deployed. The first removes that timelock's one-key emergency power and sets a 10 day delay. The second puts staking and the DIEM admin role behind the timelock. All 54 steps of the switch, including attacks on it, gave the expected result on a copy of the Base chain at block 71,370,000 (16 Dec 2026). The order matters: if staking moves before the one-key power is removed, that single key could upgrade staking, which held 33,701,373.56 VVV at that block (SECURITY-14, AUDIT-1).",
+    "ids": [
+     "SECURITY-14",
+     "AUDIT-1"
+    ]
+   },
+   {
+    "posting": "Work closely with engineering teams to implement token-related smart contracts and integrations.",
+    "text": "Proved with a machine-checked proof that 10 days is the shortest delay that lets every staker who reacts within 2 days exit before a hostile change can run. The 10 days are today's 7 day unstake wait, plus 1 day for DIEM, plus 2 days to react. This holds only if the exit steps are done in the right order and the unstake wait was not raised beforehand. A 30 day wait set earlier breaks it (FV-2, 17 Dec 2026).",
+    "ids": [
+     "FV-2"
+    ]
+   },
+   {
+    "posting": "Work closely with engineering teams to implement token-related smart contracts and integrations.",
+    "text": "An earlier design also ran on a copy of the Base chain on 16 Dec 2026. It had a 9 day timelock, a mint cap of 2.0m VVV a year and a cut schedule anyone can trigger. The desk now recommends 10 days instead. In 2,000 simulated runs, 9 days let stakers who reacted within 2 days exit first in 90.8% of runs, and 10 days in all of them. An independent check disputed the earlier design: a 30 day unstake wait, which it allowed, could still trap stakers. The draft replacement staking contract closes that trap with a 7 day cap (SECURITY-8 disputed, SECURITY-14, IMPL-1).",
+    "ids": [
+     "SECURITY-8",
+     "SECURITY-14",
+     "IMPL-1"
+    ]
+   },
+   {
+    "posting": "Work closely with engineering teams to implement token-related smart contracts and integrations.",
+    "text": "Not covered yet: no integration (wallet, exchange, custody or lending) has been built or tested end to end.",
+    "ids": []
+   },
+   {
+    "posting": "Work closely with engineering teams to implement token-related smart contracts and integrations.",
+    "text": "Not covered yet: nothing has been deployed or handed to Venice's engineers. The replacement staking contract is a draft, and 5 of its 24 machine-checked properties did not finish in the time allowed (IMPL-1).",
+    "ids": [
+     "IMPL-1"
+    ]
+   },
+   {
+    "posting": "Work closely with engineering teams to implement token-related smart contracts and integrations.",
+    "text": "Not covered yet: the exact transaction for the 5 Jan 2027 cut (RISK-16) is reported done, but its result is not on the desk.",
+    "ids": [
+     "RISK-16"
+    ]
+   },
+   {
+    "posting": "Review and contribute to token contract architecture (part 1 of the line: architecture).",
+    "text": "Read the published code of the VVV token, staking and DIEM, and replayed real transactions against it: 3 mints and 123 DIEM burns, plus 400 more burns replayed by an independent check. Every replay matched the code to the smallest unit of the token. The risk is who controls the contracts, not the math (RISK-7, 16 Dec 2026, partly confirmed).",
+    "ids": [
+     "RISK-7"
+    ]
+   },
+   {
+    "posting": "Review and contribute to token contract architecture (part 1 of the line: architecture).",
+    "text": "Manual reviews, with tests on a copy of the Base chain, found no way for an outsider to take, mint or freeze VVV, staked VVV or DIEM under today's code. They list 37 findings: 4 high, 8 medium, 9 low and 16 informational. Every high finding needs only one owner Safe transaction, signed by 4 of 6 keys, with no delay. An independent check reproduced every number but did not re-grade the findings (SECURITY-7, SECURITY-2, 16 Dec 2026, partly confirmed).",
+    "ids": [
+     "SECURITY-7",
+     "SECURITY-2"
+    ]
+   },
+   {
+    "posting": "Review and contribute to token contract architecture (part 1 of the line: architecture).",
+    "text": "Checked once a day on all 694 days from launch to 17 Dec 2026: total VVV supply always equalled the sum of all mints exactly. With today's code, only the staking contract can create new VVV (RISK-8, AUDIT-2).",
+    "ids": [
+     "RISK-8",
+     "AUDIT-2"
+    ]
+   },
+   {
+    "posting": "Review and contribute to token contract architecture (part 1 of the line: architecture).",
+    "text": "Machine-checked proofs show that, under today's staking code, unpaid rewards can exceed the reward pool by at most 4 of VVV's smallest units (4 x 10^-18 VVV) per call, for any number of calls. Separately, 1,117,271 random test calls on a copy of the Base chain at block 71,225,000 (16 Dec 2026) broke none of 10 rules. An independent check disputed the coverage of those tests: the rules cover 6 of the 12 properties the code review listed, and 904,271 of the calls cannot be repeated exactly (FV-1, 17 Dec 2026; SECURITY-6, disputed).",
+    "ids": [
+     "FV-1",
+     "SECURITY-6"
+    ]
+   },
+   {
+    "posting": "Review and contribute to token contract architecture (part 1 of the line: architecture).",
+    "text": "Not covered yet: nobody outside Venice can check that the deployed code is the code Trust Security audited, because the audited code versions are not public. Venice's timelock contract also has no published audit report (SECURITY-11).",
+    "ids": [
+     "SECURITY-11"
+    ]
+   },
+   {
+    "posting": "Review and contribute to vesting mechanics, streaming systems (part 2 of the line).",
+    "text": "Checked all 206 Sablier streams paying VVV on Base. The team streams end on 27 Jan 2027, but 218,940 VVV in six more streams from Venice's Safe keep unlocking until 2 Mar 2030 (SUPPLY-2, 16 Dec 2026).",
+    "ids": [
+     "SUPPLY-2"
+    ]
+   },
+   {
+    "posting": "Review and contribute to vesting mechanics, streaming systems (part 2 of the line).",
+    "text": "The 15 streams the desk identifies as the team allocation differ from Venice's stated plan. That link is the desk's inference from their end date. They were created on 23 Jan 2025 but started on 27 Jul 2025. They run 18 months instead of 24, and they hold 7,612,500 VVV against the 7.5m stated (SUPPLY-2, 16 Dec 2026).",
+    "ids": [
+     "SUPPLY-2"
+    ]
+   },
+   {
+    "posting": "Review and contribute to vesting mechanics, streaming systems (part 2 of the line).",
+    "text": "Venice's Safes can cancel all 19 live vesting streams at any time. On a copy of the Base chain at block 71,600,000 (17 Dec 2026), the owner Safe cancelled 18 of them and got back 766,023.70 VVV not yet paid out (SUPPLY-2, AUDIT-2).",
+    "ids": [
+     "SUPPLY-2",
+     "AUDIT-2"
+    ]
+   },
+   {
+    "posting": "Review and contribute to vesting mechanics, streaming systems (part 2 of the line).",
+    "text": "If Sablier upgraded its own control contract, it could block withdrawals from 8 of the streams (261,954.89 VVV) while Venice's Safe could still cancel them. This gives no outsider a profit today (AUDIT-2, 17 Dec 2026).",
+    "ids": [
+     "AUDIT-2"
+    ]
+   },
+   {
+    "posting": "Review and contribute to vesting mechanics, streaming systems (part 2 of the line).",
+    "text": "Not covered yet: whether future vesting streams should be ones Venice cannot cancel. AUDIT-2 only notes that if Venice gave up its right to cancel the team streams, the clawback risk would end (AUDIT-2).",
+    "ids": [
+     "AUDIT-2"
+    ]
+   },
+   {
+    "posting": "Review and contribute to vesting mechanics, streaming systems (part 2 of the line).",
+    "text": "Not covered yet: the investor grant and warrants have no stream or lock on chain to review, as of 16 Dec 2026 (SUPPLY-2: \"press statements with no dated transfer, stream or lock on chain yet\").",
+    "ids": [
+     "SUPPLY-2"
+    ]
+   },
+   {
+    "posting": "Review and contribute to treasury tooling (part 3 of the line).",
+    "text": "Mapped the Safes controlled by Venice's six signer keys: 8 on Base with the same six owners (signatures needed: 4, 3, 3, 3, 2, 2, 2 and 2). At Base block 71,171,646 (16 Dec 2026) they held 30,985,471 VVV and 2,611,568 staked VVV. None has an add-on (a module or guard) that lets anyone else act or checks transactions; the only outside powers are limited ones the owners granted (SUPPLY-5, confirmed).",
+    "ids": [
+     "SUPPLY-5"
+    ]
+   },
+   {
+    "posting": "Review and contribute to treasury tooling (part 3 of the line).",
+    "text": "Spelled out the call each of the three announced emission cuts needs: one emission rate call on the staking contract, signed by 4 of the 6 owners. At 13:37 UTC on 16 Dec 2026, the 5 Jan 2027 cut had not been proposed in either Venice Safe. An independent check confirmed the calls but could not re-read the list of pending proposals (ECOSYSTEM-19, partly confirmed).",
+    "ids": [
+     "ECOSYSTEM-19"
+    ]
+   },
+   {
+    "posting": "Review and contribute to treasury tooling (part 3 of the line).",
+    "text": "Listed the 26 live token approvals given by the six signer keys, the emergency key, the four Venice Safes, the burn bot and the Oracle relayer on Base, Ethereum, Arbitrum and Optimism (17 Dec 2026). With today's code, none of them lets an outside party pull funds. No independent check has re-counted the approvals (SECURITY-16).",
+    "ids": [
+     "SECURITY-16"
+    ]
+   },
+   {
+    "posting": "Review and contribute to treasury tooling (part 3 of the line).",
+    "text": "The buy and burn bot accepted up to 25% less than the quoted amount on all 30 swaps checked (April to December 2026). On a copy of the Base chain at 17 Dec 2026, the largest trade an attacker could place just before the bot's within that limit still lost the attacker 5.70 WETH (AUDIT-2).",
+    "ids": [
+     "AUDIT-2"
+    ]
+   },
+   {
+    "posting": "Review and contribute to treasury tooling (part 3 of the line).",
+    "text": "Not covered yet: no tool for signers that decodes a pending Safe transaction before they sign (SECURITY-16 names blind-signable Safe transactions as the danger).",
+    "ids": [
+     "SECURITY-16"
+    ]
+   },
+   {
+    "posting": "Review and contribute to treasury tooling (part 3 of the line).",
+    "text": "Not covered yet: no public alert that tells holders when Venice uses its admin powers. The desk runs 10 alert rules for itself, but nothing is published. This is ranked as fix A5 in SECURITY-14 and as an open item on the fix list (SECURITY-14, OPS-1).",
+    "ids": [
+     "SECURITY-14",
+     "OPS-1"
+    ]
+   },
+   {
+    "posting": "Support integrations with wallets, exchanges, custody providers, and DeFi protocols where relevant.",
+    "text": "Wallets, lists and custody: by Base address, VVV is listed by 5 of the 6 token lists and services the desk could read, DIEM by 4 and staked VVV by 2 (one of them, Safe, flags it as not trusted). BitGo custody supports all three. Chainlink and Pyth publish a VVV price, but none for staked VVV or DIEM (ECOSYSTEM-5, ECOSYSTEM-15, 16 Dec 2026).",
+    "ids": [
+     "ECOSYSTEM-5",
+     "ECOSYSTEM-15"
+    ]
+   },
+   {
+    "posting": "Support integrations with wallets, exchanges, custody providers, and DeFi protocols where relevant.",
+    "text": "Exchanges: on 16 Dec 2026, VVV traded on 37 centralized exchanges (CoinGecko), and only Coinbase listed DIEM. Every published exchange deposit contract is the Base VVV contract. Bybit, Kraken and Gate let traders borrow VVV on margin; the original analysis named only Bybit, and an independent check found the other two (ECOSYSTEM-4, partly confirmed).",
+    "ids": [
+     "ECOSYSTEM-4"
+    ]
+   },
+   {
+    "posting": "Support integrations with wallets, exchanges, custody providers, and DeFi protocols where relevant.",
+    "text": "Lending: almost all on-chain VVV lending is on Morpho, where 661,901 VVV was posted as collateral on 16 Dec 2026. Aave, Compound and Fluid do not list VVV. No on-chain lender accepts staked VVV, which cannot be moved between wallets (ECOSYSTEM-2, ECOSYSTEM-1).",
+    "ids": [
+     "ECOSYSTEM-2",
+     "ECOSYSTEM-1"
+    ]
+   },
+   {
+    "posting": "Support integrations with wallets, exchanges, custody providers, and DeFi protocols where relevant.",
+    "text": "Aave publishes 7 rules for listing a token as loan collateral on Base. VVV meets 3 and fails 1: its upgrade and mint path has no delay, against a one hour minimum. The other 3 could not be checked from public data. VVV also has two copies off Base, one in NEAR Intents and one on Solana through the Wormhole bridge. In 2026 up to 16 Dec, 1,143,941 VVV crossed between Base and those copies (ECOSYSTEM-15, partly confirmed; ECOSYSTEM-3).",
+    "ids": [
+     "ECOSYSTEM-15",
+     "ECOSYSTEM-3"
+    ]
+   },
+   {
+    "posting": "Support integrations with wallets, exchanges, custody providers, and DeFi protocols where relevant.",
+    "text": "Not covered yet: whether MetaMask, Coinbase Wallet, Phantom, Rabby or Ledger Live actually show each token; ECOSYSTEM-5 says there is no public rule and no sign-in was allowed.",
+    "ids": [
+     "ECOSYSTEM-5"
+    ]
+   },
+   {
+    "posting": "Support integrations with wallets, exchanges, custody providers, and DeFi protocols where relevant.",
+    "text": "Not covered yet: whether Coinbase Prime, Fireblocks, Ceffu, Zodia or other custodians support the tokens; their lists were blocked or need an account. Anchorage lists none of the three, and BitGo supports all three (ECOSYSTEM-5, ECOSYSTEM-15).",
+    "ids": [
+     "ECOSYSTEM-5",
+     "ECOSYSTEM-15"
+    ]
+   },
+   {
+    "posting": "Support integrations with wallets, exchanges, custody providers, and DeFi protocols where relevant.",
+    "text": "Not covered yet: the token properties exchanges and custodians ask for first (ECOSYSTEM-16) and what a holder can do with each token (ECOSYSTEM-6) are reported done, but their results are not on the desk.",
+    "ids": [
+     "ECOSYSTEM-16",
+     "ECOSYSTEM-6"
+    ]
+   },
+   {
+    "posting": "Support integrations with wallets, exchanges, custody providers, and DeFi protocols where relevant.",
+    "text": "Not covered yet: a dashboard section that shows in one place where each of the three tokens can be used and what is missing (ECOSYSTEM-18, not delivered).",
+    "ids": [
+     "ECOSYSTEM-18"
+    ]
+   }
+  ]
+ },
+ "strategy": {
+  "summary": "Strategy: how much of Venice's business runs through the token and whether supply keeps growing after the announced cuts, which token decisions come next and what they cost, how Venice's token programs and statements line up with EU, US and exchange rules (the desk's reading, not legal advice), and a leadership memo and ranked fix list that turn the findings into recommendations.",
+  "items": [
+   {
+    "posting": "Partner with leadership on token utility expansion and long-term economic sustainability.",
+    "text": "Only a small part of Venice's business runs through the token. Each staked DIEM gives its holder $1 of Venice usage a day, so the about 30,300 DIEM staked on 16 Dec 2026 cap token-paid usage at about $11.1m a year. That is about 5.6% of the $200m yearly revenue rate Venice's founder stated on 24 Nov 2026. Venice's pay-per-request route for on-chain payments is also small: from 25 Mar to 17 Dec 2026, 579 wallets paid it $19,998 in USDC, a dollar token. What ties VVV to the business as a whole is the buy-and-burn, in which Venice uses part of its revenue to buy VVV and destroy it. (ECON-7, NOVEL-7; fix list TOK-1)",
+    "ids": [
+     "ECON-7",
+     "NOVEL-7",
+     "TOK-1"
+    ]
+   },
+   {
+    "posting": "Partner with leadership on token utility expansion and long-term economic sustainability.",
+    "text": "Supply keeps growing after the announced cuts. Once new VVV falls to 1.0m a year on 5 Mar 2027, burns must reach about $2.0m a month to match it (at $24.04 a VVV, the 16 Dec 2026 price), against about $1.31m a month over the 8 full weeks to 7 Dec 2026. Unless burns grow about 1.5 times or the price falls below about $15.7, a projection at a flat price has supply outside the burn addresses rising in every month of 2027. (BURN-4, ECOSYSTEM-8; both 16 Dec 2026)",
+    "ids": [
+     "BURN-4",
+     "ECOSYSTEM-8"
+    ]
+   },
+   {
+    "posting": "Partner with leadership on token utility expansion and long-term economic sustainability.",
+    "text": "Who the cuts keep and who they lose: people who stake 100 VVV for Pro access, and DIEM holders who use their daily credit on more than about 1 day in 4, gain from staying at every announced rate. Holders who stake only for yield earn about the same in a dollar lending vault once new VVV falls to 1.5m a year on 5 Feb 2027, and less than that vault after the 5 Mar 2027 cut to 1.0m (vault rate 5.03% on 16 Dec 2026, and it moves). (HOLDERS-5, 16 Dec 2026)",
+    "ids": [
+     "HOLDERS-5",
+     "VERIFY-33"
+    ]
+   },
+   {
+    "posting": "Partner with leadership on token utility expansion and long-term economic sustainability.",
+    "text": "In 200 simulated price paths through 2027, run both at today's price and with the price halved, two choices kept the most VVV staked and put the least selling pressure on the market: holding the March step at 1.5m new VVV a year instead of cutting to 1.0m, and burning about 12.3% of Venice's stated $200m yearly revenue rate, the share that would match new supply. (MODEL-12, 16 Dec 2026; a simulation, not a forecast)",
+    "ids": [
+     "MODEL-12"
+    ]
+   },
+   {
+    "posting": "Partner with leadership on token utility expansion and long-term economic sustainability.",
+    "text": "Not covered yet: any modelled proposal for new uses of the token. Fix list item TOK-1 only lists ideas (private payment, agent API keys) and is still marked \"measuring\". (fix list TOK-1)",
+    "ids": [
+     "TOK-1"
+    ]
+   },
+   {
+    "posting": "Partner with leadership on token utility expansion and long-term economic sustainability.",
+    "text": "Not covered yet: what one DIEM costs Venice to serve, and how much DIEM credit is actually used. MODEL-6 says \"cost to serve unknown\". (MODEL-6, BURN-6)",
+    "ids": [
+     "MODEL-6",
+     "BURN-6"
+    ]
+   },
+   {
+    "posting": "Partner with leadership on token utility expansion and long-term economic sustainability.",
+    "text": "Not covered yet: Venice's revenue is known only from figures its founder posted (most recently a $200m yearly rate on 24 Nov 2026), not from published accounts or internal data, and no usage data has been joined, so burns as a share of revenue are estimates. (BURN-4, MODEL-6)",
+    "ids": [
+     "BURN-4",
+     "MODEL-6"
+    ]
+   },
+   {
+    "posting": "Partner with leadership on token utility expansion and long-term economic sustainability.",
+    "text": "ECON-5 (who gains or loses from the cuts, in dollars) is disputed: a later check found two of its inputs wrong (Venice's share of supply and the burn bot's daily spending). Its dollar figures should not be relied on until it is corrected. (ECON-5, VERIFY-13)",
+    "ids": [
+     "ECON-5",
+     "VERIFY-13"
+    ]
+   },
+   {
+    "posting": "Partner with Product, Strategy, Finance, Legal, and Operations to ensure token programs are operationally executable and compliant.",
+    "text": "Exchanges or a crypto data company (Crypto Risk Metrics), not Venice, wrote all five EU disclosure documents (white papers) for VVV and DIEM listed in the EU markets regulator's register, and each says it alone is responsible. The newest VVV paper (13 Aug 2026) still says 3m new VVV a year, while the chain pays 2m (17 Dec 2026). Venice's line \"More Revenue, More Buy and Burns, Less Supply, Deflationary VVV\" is the kind of statement that the US securities regulator's (SEC) 2026 guidance and Coinbase's listing rules single out. This is the desk's reading, not legal advice. (ECOSYSTEM-20, 17 Dec 2026)",
+    "ids": [
+     "ECOSYSTEM-20"
+    ]
+   },
+   {
+    "posting": "Partner with Product, Strategy, Finance, Legal, and Operations to ensure token programs are operationally executable and compliant.",
+    "text": "A readiness checklist for six token programs (emission cuts, revenue-funded burns, staking yield, DIEM credit, the $2.5m incentive fund, and the reported investor warrants and grant). For each it lists what must happen before, which Venice teams should own it, what comes after, and which statements to avoid. From public data alone, the desk has an answer for 98 of the 107 items in three outside checklists (the EU white paper contents, Blockworks token transparency and Kraken listing), and 35 of those answers are measured on chain or in a public register; a later check reproduced this count only in part. (ECOSYSTEM-20, 17 Dec 2026; ECOSYSTEM-17, 16 Dec 2026)",
+    "ids": [
+     "ECOSYSTEM-20",
+     "ECOSYSTEM-17",
+     "VERIFY-37"
+    ]
+   },
+   {
+    "posting": "Partner with Product, Strategy, Finance, Legal, and Operations to ensure token programs are operationally executable and compliant.",
+    "text": "The announced cuts are simple to run. Each is one call that 4 of the 6 signers of Venice's main admin wallet approve, and every cut Venice dated in advance was made on that day. On 16 Dec 2026 the 5 Jan cut had 0 of its 4 signatures and had not been proposed. Venice has announced no delay on admin changes. If it adopts the 10 day delay the desk recommends before 5 January, the 5 January cut must be queued by 26 Dec 2026, 00:00 UTC. (ECOSYSTEM-19, 16 Dec 2026; fix list OPR-2)",
+    "ids": [
+     "ECOSYSTEM-19",
+     "OPR-2",
+     "VERIFY-37"
+    ]
+   },
+   {
+    "posting": "Partner with Product, Strategy, Finance, Legal, and Operations to ensure token programs are operationally executable and compliant.",
+    "text": "Venice's terms of service contain no token clauses. Every token promise sits in the FAQ, landing pages, docs, blog and X posts, and 19 of the 20 statements the chain can check match it (16 Dec 2026). Since Sep 2025 the FAQ has said stakers receive 100% of emissions, but in the week of 8 to 14 Dec 2026, 5.26% of new VVV went to Venice's own admin wallet. (ECOSYSTEM-9, SUPPLY-11, MODEL-7)",
+    "ids": [
+     "ECOSYSTEM-9",
+     "SUPPLY-11",
+     "MODEL-7",
+     "VERIFY-37"
+    ]
+   },
+   {
+    "posting": "Partner with Product, Strategy, Finance, Legal, and Operations to ensure token programs are operationally executable and compliant.",
+    "text": "Not covered yet: a lawyer's view. ECOSYSTEM-20 leaves whether the revenue and burn wording crosses a line \"for a lawyer\". (ECOSYSTEM-20)",
+    "ids": [
+     "ECOSYSTEM-20"
+    ]
+   },
+   {
+    "posting": "Partner with Product, Strategy, Finance, Legal, and Operations to ensure token programs are operationally executable and compliant.",
+    "text": "Not covered yet: who inside Venice (Product, Finance, Legal, Operations) signs off on a token program, and how decisions are made internally. A partial analysis found only that holders have no vote and that every decision was carried out by one Venice admin wallet or, in 2025, by one other Venice key. (MODEL-5)",
+    "ids": [
+     "MODEL-5"
+    ]
+   },
+   {
+    "posting": "Partner with Product, Strategy, Finance, Legal, and Operations to ensure token programs are operationally executable and compliant.",
+    "text": "Not covered yet: tax and accounting treatment, and how the treasury reconciles with the company's books (needs internal data). (ECOSYSTEM-20)",
+    "ids": [
+     "ECOSYSTEM-20"
+    ]
+   },
+   {
+    "posting": "Partner with Product, Strategy, Finance, Legal, and Operations to ensure token programs are operationally executable and compliant.",
+    "text": "Correction to carry: ECOSYSTEM-10 said every EU white paper on VVV denies holders ownership, profit or redemption rights. A later check found that only 3 of the 4 VVV papers do; Kraken's of 12 Jun 2025 does not. (ECOSYSTEM-10, VERIFY-37)",
+    "ids": [
+     "ECOSYSTEM-10",
+     "VERIFY-37"
+    ]
+   },
+   {
+    "posting": "Translate highly technical or economic concepts into clear recommendations for internal stakeholders.",
+    "text": "A memo for Venice leadership dated 17 Dec 2026. It sets out three decisions for this week, each with its cost and what would change it, then a 90 day plan in three stages, what was checked and found fine, and what is still being measured. (memo, 17 Dec 2026; draws on SECURITY-14, FV-2, SIM-3 and other analyses)",
+    "ids": [
+     "SECURITY-14",
+     "FV-2",
+     "SIM-3"
+    ]
+   },
+   {
+    "posting": "Translate highly technical or economic concepts into clear recommendations for internal stakeholders.",
+    "text": "A ranked list of 26 things Venice should fix, in plain words, each with effort, money at stake and the analyses behind it. Eleven ready-to-run briefs, covering 14 of the 26 items, can be handed by an engineer to a coding agent. (fix list and fix briefs, 17 Dec 2026)",
+    "ids": [
+     "fix list"
+    ]
+   },
+   {
+    "posting": "Translate highly technical or economic concepts into clear recommendations for internal stakeholders.",
+    "text": "Seven upcoming token decisions, with due dates from Dec 2026 to Feb 2028, most of them between 5 Jan and 7 Mar 2027. Each has options, its cost in VVV and dollars, a level at which to stop or reverse, and a due date. The costliest is the burn rule: matching new supply after the March cut takes about $2.06m a month at $24.67 a VVV (16 Dec 2026), about 12.3% of the $200m yearly revenue rate Venice's founder stated. (MODEL-6, 16 Dec 2026; MODEL-12 tests the options in simulation)",
+    "ids": [
+     "MODEL-6",
+     "MODEL-12"
+    ]
+   },
+   {
+    "posting": "Translate highly technical or economic concepts into clear recommendations for internal stakeholders.",
+    "text": "A first weekly token report, for 8 to 14 Dec 2026. Its supply figures reconcile to the chain: 38,357 VVV were minted, exactly what the 2.0m a year rate allows. It also corrects a claim that all vesting ends in six weeks: 218,940 VVV are still unvested after the main vesting streams end on 27 Jan 2027. The report is partial: its scan of individual transfers could not run. (MODEL-7, 16 Dec 2026)",
+    "ids": [
+     "MODEL-7"
+    ]
+   },
+   {
+    "posting": "Translate highly technical or economic concepts into clear recommendations for internal stakeholders.",
+    "text": "Not covered yet: Venice's view. The desk has not discussed these recommendations with Venice (its rules exclude outreach), and nothing was tested against Venice's accounts or live systems. (memo, 17 Dec 2026)",
+    "ids": [
+     "memo"
+    ]
+   },
+   {
+    "posting": "Translate highly technical or economic concepts into clear recommendations for internal stakeholders.",
+    "text": "Not covered yet in the memo: the token economics decisions that MODEL-6 and MODEL-12 analyse (the burn rule due 5 Jan 2027, the March step, the DIEM target). The memo's three decisions for this week are all security decisions. (memo; MODEL-6, MODEL-12)",
+    "ids": [
+     "MODEL-6",
+     "MODEL-12"
+    ]
+   },
+   {
+    "posting": "Translate highly technical or economic concepts into clear recommendations for internal stakeholders.",
+    "text": "Not covered yet: the weekly report exists for one week only (8 to 14 Dec 2026); later weeks are not yet published. (MODEL-7)",
+    "ids": [
+     "MODEL-7"
+    ]
+   },
+   {
+    "posting": "Support investor, partner, and community conversations related to token design and ecosystem health.",
+    "text": "What holders ask outside X: 189 public questions on Reddit (mostly Venice's own subreddit) and Farcaster, from 1 Jan 2025 to 16 Dec 2026. 35% ask how DIEM works, the next largest named topic (18%) is whether staking 100 VVV gets Pro, and almost none ask about supply, unlocks or burns. The ranking is provisional, because only one question is dated after the 7 Dec burn and the cuts Venice announced on 9 Dec. (ECOSYSTEM-7, 16 Dec 2026)",
+    "ids": [
+     "ECOSYSTEM-7"
+    ]
+   },
+   {
+    "posting": "Support investor, partner, and community conversations related to token design and ecosystem health.",
+    "text": "Fifteen holder questions, each answered with a measured number at one Base block on 16 Dec 2026. For example, VVV has no supply cap, and supply outside the burn addresses grew from 77.7m to 81.4m VVV in 2026. (ECOSYSTEM-8)",
+    "ids": [
+     "ECOSYSTEM-8"
+    ]
+   },
+   {
+    "posting": "Support investor, partner, and community conversations related to token design and ecosystem health.",
+    "text": "Investors: according to the founder's 1 Jul 2026 thread and press reports, if the warrants from the July 2026 raise are exercised, the investor package releases about 5,936 VVV a day for three years from about July 2027, paid from Venice's own VVV. In a simulation, selling 60% of it leaves the end-2027 price about 12% lower in the middle case than with no release. Venice's only US securities filings are two equity notices (the larger reports $65.0m sold from July 2026), and no register the desk searched mentions the token grant or warrants. (ECON-13, 17 Dec 2026; ECOSYSTEM-10, 16 Dec 2026)",
+    "ids": [
+     "ECON-13",
+     "ECOSYSTEM-10",
+     "VERIFY-39"
+    ]
+   },
+   {
+    "posting": "Support investor, partner, and community conversations related to token design and ecosystem health.",
+    "text": "Partners: VVV already has 4 of the 11 integrations checked (Moonwell lending, Chainlink and Pyth price feeds, BitGo custody). For Aave lending on Base it fails 1 of 7 rules that can be measured, because there is no delay before its contract can be upgraded or new VVV minted, and 3 more rules cannot be confirmed from public data; a later check reproduced this only in part. A separate map lists the outside parties VVV and DIEM depend on (bridges, lending venues, exchanges, website suppliers, AI providers), with what each could cost and what Venice can do. (ECOSYSTEM-15, 16 Dec 2026; map page, 17 Dec 2026)",
+    "ids": [
+     "ECOSYSTEM-15",
+     "VERIFY-37"
+    ]
+   },
+   {
+    "posting": "Support investor, partner, and community conversations related to token design and ecosystem health.",
+    "text": "Not covered yet: what holders ask on X. ECOSYSTEM-7 leaves X out, and the X posts page holds only unverified Grok leads. (ECOSYSTEM-7)",
+    "ids": [
+     "ECOSYSTEM-7"
+    ]
+   },
+   {
+    "posting": "Support investor, partner, and community conversations related to token design and ecosystem health.",
+    "text": "Not covered yet: drafted replies or an FAQ for holders, investors or partners. The desk measures what holders ask and gives measured numbers for fifteen holder questions, but has not written replies for Venice to use. (ECOSYSTEM-7, ECOSYSTEM-8)",
+    "ids": [
+     "ECOSYSTEM-7",
+     "ECOSYSTEM-8"
+    ]
+   },
+   {
+    "posting": "Support investor, partner, and community conversations related to token design and ecosystem health.",
+    "text": "Not covered yet: the terms of any partner, provider or market maker token deal, and investor terms beyond the founder's 1 Jul 2026 thread and press reports. HOLDERS-6 leaves these open (a later check disputes other HOLDERS-6 figures but upheld this point), and MARKET-6 found only circumstantial signs of a market maker token loan in 2025. (HOLDERS-6, MARKET-6, VERIFY-33)",
+    "ids": [
+     "HOLDERS-6",
+     "MARKET-6",
+     "VERIFY-33"
+    ]
+   },
+   {
+    "posting": "Support investor, partner, and community conversations related to token design and ecosystem health.",
+    "text": "Not covered: conversations with investors, partners or community members. The desk's rules exclude any outreach, so none has taken place.",
+    "ids": []
+   }
+  ]
+ },
+ "security": {
+  "summary": "Who could break VVV and what it would cost: the desk's audits and proofs found no way for an outsider to take or create VVV in Venice's own contracts. The real risk is that 4 of the 6 keys on Venice's owner Safe can change staking instantly. The desk's tested fix is a 10 day public delay, which would give stakers who react within 2 days time to leave first.",
+  "items": [
+   {
+    "posting": "Partner with external auditors and security teams to validate protocol safety and economic attack resistance (protocol safety and audit side)",
+    "text": "Trust Security audited the staking, VVV and DIEM code in two public reports (21 Jan 2025 and 30 Apr 2025). They hold 13 findings, and all 10 High and Medium ones are marked fixed. 8 of those 10 fixes can be seen in the deployed code. The other 2 are outside the contracts, so they cannot be checked on chain. The audited code versions sit in repositories that are not public, so the desk could not confirm that the live code is the audited code. (SECURITY-11, VERIFY-30)",
+    "ids": [
+     "SECURITY-11",
+     "VERIFY-30"
+    ]
+   },
+   {
+    "posting": "Partner with external auditors and security teams to validate protocol safety and economic attack resistance (protocol safety and audit side)",
+    "text": "The timelock Venice deployed to delay changes has no published audit. Trust Security lists its review as in progress, dated 3 Jul 2026. The desk audited it and found 13 issues, 2 of them High. On 16 Dec 2026 one key could skip the timelock's 10 minute delay, through a Safe that needs only that one signature. The planned switch must also run in a fixed order, or one key could replace the staking contract in a single transaction. (AUDIT-1, SECURITY-11)",
+    "ids": [
+     "AUDIT-1",
+     "SECURITY-11"
+    ]
+   },
+   {
+    "posting": "Partner with external auditors and security teams to validate protocol safety and economic attack resistance (protocol safety and audit side)",
+    "text": "Six desk reviews of Venice's contracts were merged into 37 findings (4 High, 8 Medium). They found no way for an outsider to take, create or freeze VVV, staked VVV or DIEM in Venice's own contracts (16 Dec 2026). Machine proofs and on-chain records back this up. Only the staking contract can create VVV, and the full record of VVV created since launch matches total supply exactly (17 Dec 2026). Because of rounding, staking can owe more rewards than it holds, but by at most 4 wei (4 billion-billionths of a VVV) per call. (SECURITY-7, AUDIT-2, FV-1, RERUN-1)",
+    "ids": [
+     "SECURITY-7",
+     "AUDIT-2",
+     "FV-1",
+     "RERUN-1"
+    ]
+   },
+   {
+    "posting": "Partner with external auditors and security teams to validate protocol safety and economic attack resistance (protocol safety and audit side)",
+    "text": "Every High finding comes from the same problem. With 4 of its 6 keys, the owner Safe can, in one transaction with no delay, replace the staking contract that holds 33.7m VVV (about $885m at $26.25 on 17 Dec 2026) and create VVV without limit. Two Safe transactions using Venice's own timelock, set to 10 days, would put these powers behind 10 days of public notice. A proof shows that 10 days is the shortest delay that lets a staker who reacts within 2 days leave first. This holds only if the 7 day staking wait and the 1 day DIEM wait are not raised first, and the staker makes the exit calls in the right order. All 54 steps of the switch, and the attacks tried on it, gave the expected result in a rehearsal on a copy of the chain. (SECURITY-7, SECURITY-14, FV-2, VERIFY-44, VERIFY-51)",
+    "ids": [
+     "SECURITY-7",
+     "SECURITY-14",
+     "FV-2",
+     "VERIFY-44",
+     "VERIFY-51"
+    ]
+   },
+   {
+    "posting": "Partner with external auditors and security teams to validate protocol safety and economic attack resistance (protocol safety and audit side)",
+    "text": "Not covered yet: none of the desk's findings has been sent to or confirmed by Venice, an outside auditor or a security team. As of 16 Dec 2026, none had been fixed. (SECURITY-7)",
+    "ids": [
+     "SECURITY-7"
+    ]
+   },
+   {
+    "posting": "Partner with external auditors and security teams to validate protocol safety and economic attack resistance (protocol safety and audit side)",
+    "text": "Not covered yet: proof that the deployed code equals the audited code, because the audited code versions are not public (SECURITY-11).",
+    "ids": [
+     "SECURITY-11"
+    ]
+   },
+   {
+    "posting": "Partner with external auditors and security teams to validate protocol safety and economic attack resistance (protocol safety and audit side)",
+    "text": "Not covered yet: a published outside audit of the timelock. Trust Security lists its review as in progress, with no report. The desk's own audit of it (AUDIT-1) has not been rechecked, either by a second desk analysis or by an outside reviewer. (SECURITY-11, AUDIT-1)",
+    "ids": [
+     "SECURITY-11",
+     "AUDIT-1"
+    ]
+   },
+   {
+    "posting": "Partner with external auditors and security teams to validate protocol safety and economic attack resistance (protocol safety and audit side)",
+    "text": "Not covered yet: the desk has proposed a replacement staking contract with built-in limits (IMPL-1), but it is a draft. 5 of its 24 machine proofs did not finish within their time limits. (IMPL-1)",
+    "ids": [
+     "IMPL-1"
+    ]
+   },
+   {
+    "posting": "Partner with external auditors and security teams to validate protocol safety and economic attack resistance (protocol safety and audit side)",
+    "text": "Not covered yet: as of 16 Dec 2026, changes to owner settings were never tested with random inputs, and no checking tool ran on the third-party contracts that wrap Venice tokens. The automatic bug finder Mythril did not finish on 8 of the 12 contracts. The code of the Lagoon wsVVV vault on chain also differs from the version Lagoon says was audited. (SECURITY-7, SECURITY-11)",
+    "ids": [
+     "SECURITY-7",
+     "SECURITY-11"
+    ]
+   },
+   {
+    "posting": "Partner with external auditors and security teams to validate protocol safety and economic attack resistance (economic attack resistance side)",
+    "text": "The main market attack the desk priced is to sell VVV on exchanges until its price drops about 37.5%. That forces the liquidation of the largest borrower on Morpho, a lending protocol. On 16 Dec 2026, with VVV at about $23.80, that selling would have cost about $0.9m on exchange order books. The attack pays only if VVV bounces back afterwards: at the pushed-down price, the liquidations at that level are worth only about $0.56m. By 17 Dec the price was $26.25, so the same liquidation needed a fall of about 43%, and that has not been priced. (ECON-1, ECON-10, VERIFY-12, VERIFY-28, VERIFY-46)",
+    "ids": [
+     "ECON-1",
+     "ECON-10",
+     "VERIFY-12",
+     "VERIFY-28",
+     "VERIFY-46"
+    ]
+   },
+   {
+    "posting": "Partner with external auditors and security teams to validate protocol safety and economic attack resistance (economic attack resistance side)",
+    "text": "Some market models pass a basic sanity check: a plain buy followed by a sell must not make money. In those models, a search over attack sequences with budgets of $1m, $5m and $20m found none that made Morpho lenders lose money. Lenders lose only after VVV falls at least 35% within one minute, a fall no searched attack caused. Every model, though, fails replays of past crash days, so these results depend on the model and no attack is proved (16 Dec 2026). (SIM-1)",
+    "ids": [
+     "SIM-1"
+    ]
+   },
+   {
+    "posting": "Partner with external auditors and security teams to validate protocol safety and economic attack resistance (economic attack resistance side)",
+    "text": "If attackers control 4 of the 6 owner keys, today's setup loses every race in the desk's simulation (60,000 seeded runs of today's setup, 17 Dec 2026). Up to 165.3m VVV on paper can be taken in one block: staked VVV, newly created VVV and the Safe's own VVV. An alert and the honest signers arrive a median 2.1 hours too late. There is no sign of a past compromise: all 215 transactions of Venice's three Safes do what they say. But four of the six owner keys, enough to sign, are linked through one network of transfers. The key that proposes 73% of those transactions is also used as an everyday wallet. (SIM-3, VERIFY-51, SECURITY-12, SECURITY-13)",
+    "ids": [
+     "SIM-3",
+     "VERIFY-51",
+     "SECURITY-12",
+     "SECURITY-13"
+    ]
+   },
+   {
+    "posting": "Partner with external auditors and security teams to validate protocol safety and economic attack resistance (economic attack resistance side)",
+    "text": "Some control sits outside Venice. A 4 of 9 Chainlink Safe and a 4 of 8 API3 Safe can each repoint a VVV price feed that Morpho uses, with no delay. Together these feeds value about $16.5m of Morpho collateral at the market price early on 17 Dec 2026. Outsiders cannot use the 26 open token approvals given by Venice's own addresses to pull tokens under today's code. (SECURITY-15, SECURITY-16)",
+    "ids": [
+     "SECURITY-15",
+     "SECURITY-16"
+    ]
+   },
+   {
+    "posting": "Partner with external auditors and security teams to validate protocol safety and economic attack resistance (economic attack resistance side)",
+    "text": "Not covered yet: the attack on the big borrower at the 17 Dec 2026 price ($26.25, Base block 71,601,134), when liquidation needs a fall of about 43%. This includes whether buying VVV back after the forced sales would make the attack pay. The fix list (item MKT-1) marks this attack as not measured yet. (VERIFY-38, VERIFY-46)",
+    "ids": [
+     "VERIFY-38",
+     "VERIFY-46"
+    ]
+   },
+   {
+    "posting": "Partner with external auditors and security teams to validate protocol safety and economic attack resistance (economic attack resistance side)",
+    "text": "Not covered yet: a market model that reproduces past crash days. No tested model did (17 Dec 2026), so every attack payoff that depends on a crash rests on model choices. (SIM-4)",
+    "ids": [
+     "SIM-4"
+    ]
+   },
+   {
+    "posting": "Partner with external auditors and security teams to validate protocol safety and economic attack resistance (economic attack resistance side)",
+    "text": "Not covered yet: what it would cost an attacker to tamper with Venice's token web pages or to break the bridge to Solana. Both are on the fix list (items SEC-7 and SEC-8), but no simulation or measured attack cost backs them. (SECURITY-15, ECOSYSTEM-3)",
+    "ids": [
+     "SECURITY-15",
+     "ECOSYSTEM-3"
+    ]
+   },
+   {
+    "posting": "Partner with external auditors and security teams to validate protocol safety and economic attack resistance (economic attack resistance side)",
+    "text": "Not covered yet: Venice's records of DIEM credit are kept off chain and could not be read. Attacks on that credit were therefore sized only from DIEM staked on chain: about $24,444 of daily credit across 2,904 wallets on 17 Dec 2026. (SECURITY-7, NOVEL-1)",
+    "ids": [
+     "SECURITY-7",
+     "NOVEL-1"
+    ]
+   },
+   {
+    "posting": "Create economic simulations and scenario analyses around inflation, staking participation, liquidity, and network growth (attack and risk side)",
+    "text": "In a crash, the largest borrower's main Morpho position (540,814 VVV) is not seized all at once. In 18,000 seeded simulation runs (16 Dec 2026), at most 46% went in the first minute. In a 50% fall, half is seized after a median of about 50 minutes when the fall takes 5 minutes, and about 4.5 hours when it takes a day. In a 38% fall, 16 to 28% is seized (median) in SIM-2's model, but 66 to 78% when SIM-2 is rerun on SIM-4's calibrated depth, so the share is model dependent. (SIM-2, SIM-4)",
+    "ids": [
+     "SIM-2"
+    ]
+   },
+   {
+    "posting": "Create economic simulations and scenario analyses around inflation, staking participation, liquidity, and network growth (attack and risk side)",
+    "text": "Compared with 9 peer tokens used as lending collateral, VVV stands out for how concentrated its loans are. In a 40% fall from 16 Dec 2026 prices, 634,526 VVV of Morpho collateral can be liquidated, worth $9.07m at the fallen price, and 93% of it belongs to one borrower. That is about 4 times the buy orders within 2% of the price. At the same fall, no peer token goes above 0.1 times. (ECON-11, VERIFY-29)",
+    "ids": [
+     "ECON-11",
+     "VERIFY-29"
+    ]
+   },
+   {
+    "posting": "Create economic simulations and scenario analyses around inflation, staking participation, liquidity, and network growth (attack and risk side)",
+    "text": "Inflation and staker exits under attack. Whatever staking calls anyone makes, VVV supply on 5 Mar 2027 is at most 115,757,717.89. This holds as long as the announced emission cuts happen on time and the owner Safe neither raises the rate nor replaces the staking contract. In 2,000 seeded runs with a 10 day delay, every staker who reacted within 48 hours to any queued change, and made the exit calls in the right order, got out before a hostile change. With today's 10 minutes, or with 72 hours, none did. (SECURITY-10, VERIFY-20, SECURITY-14, FV-2)",
+    "ids": [
+     "SECURITY-10",
+     "VERIFY-20",
+     "SECURITY-14",
+     "FV-2"
+    ]
+   },
+   {
+    "posting": "Create economic simulations and scenario analyses around inflation, staking participation, liquidity, and network growth (attack and risk side)",
+    "text": "Treasury liquidity: the eight Safes with exactly the owner Safe's six signers hold 30.98m VVV ($736m at $23.75, 16 Dec 2026). Buy orders within 2% of the price total about $1.1m. Selling 10% of that VVV without moving the price more than 2% a day would take about 23 to 63 days, depending on the data source and the price model. No sale or hedge plan the desk tested cuts more than 9% of the one month risk. Only a larger over-the-counter block sale goes further. (ECON-3, VERIFY-22)",
+    "ids": [
+     "ECON-3",
+     "VERIFY-22"
+    ]
+   },
+   {
+    "posting": "Create economic simulations and scenario analyses around inflation, staking participation, liquidity, and network growth (attack and risk side)",
+    "text": "Not covered yet: network growth on the risk side. No analysis models how more users or more DIEM demand would change attack costs or exposure. The growth in the staking simulations feeds staking results, not attacks. (MODEL-4, MODEL-12)",
+    "ids": [
+     "MODEL-4",
+     "MODEL-12"
+    ]
+   },
+   {
+    "posting": "Create economic simulations and scenario analyses around inflation, staking participation, liquidity, and network growth (attack and risk side)",
+    "text": "Not covered yet: a market model that reproduces the three recorded crash days. On 17 Dec 2026 no tested model passed when each crash day was left out of the fitting and then replayed. So every forward desk number that rests on rare large falls needs a warning. (SIM-4)",
+    "ids": [
+     "SIM-4"
+    ]
+   },
+   {
+    "posting": "Create economic simulations and scenario analyses around inflation, staking participation, liquidity, and network growth (attack and risk side)",
+    "text": "Not covered yet in this section: staking participation and inflation under a price shock. Runs exist (both 16 Dec 2026), but they test staking designs, not attacks, and they belong to the Staking section. (MODEL-4, MODEL-12)",
+    "ids": [
+     "MODEL-4",
+     "MODEL-12"
+    ]
+   },
+   {
+    "posting": "Create economic simulations and scenario analyses around inflation, staking participation, liquidity, and network growth (attack and risk side)",
+    "text": "Disputed: a recheck found that the market stress test understated the depth of Base exchange pools beyond 2% of the price by 2.8 to 3.75 times. With depth measured on chain, the median loss left to lenders after the collateral is sold falls to about $1k after a 50% price shock and $18k after a 60% shock, down from $0.32m and $0.68m (16 Dec 2026). (ECON-4, VERIFY-23)",
+    "ids": [
+     "ECON-4",
+     "VERIFY-23"
+    ]
+   }
+  ]
+ },
+ "operations": {
+  "summary": "What the desk tracks for Venice's treasury, supply and markets, the alerts it would raise, what past grants kept, and the scenarios and decision costs it puts in front of leadership.",
+  "items": [
+   {
+    "posting": "Support token treasury operations, emissions tracking, unlock schedules, and reporting.",
+    "text": "Every emission rate since launch is traced to the transaction that set it. The rate went from 14m to 2m VVV a year in eight changes, all made by Venice's main treasury Safe (a shared wallet that needs several signers). Each change carried the 2 to 4 signatures the Safe required at the time; today it needs 4 of its 6 signers and has no waiting period before a change takes effect. (SUPPLY-1, MODEL-8)",
+    "ids": [
+     "SUPPLY-1",
+     "MODEL-8"
+    ]
+   },
+   {
+    "posting": "Support token treasury operations, emissions tracking, unlock schedules, and reporting.",
+    "text": "Unlocks: the main team vesting streams end on 27 Jan 2027. After that, 218,940 VVV in six more streams keeps unlocking until 2 Mar 2030, and Venice can cancel any of them. For the 1.5m VVV investor grant and the right to buy 5m VVV (warrants), no matching stream or transfer from Venice's Safes had been found on chain by 17 Dec 2026. (SUPPLY-2, SUPPLY-8, MODEL-7, ECON-13)",
+    "ids": [
+     "SUPPLY-2",
+     "SUPPLY-8",
+     "MODEL-7",
+     "ECON-13"
+    ]
+   },
+   {
+    "posting": "Support token treasury operations, emissions tracking, unlock schedules, and reporting.",
+    "text": "A first weekly treasury report covers 8 to 14 Dec 2026. That week 38,357 VVV were minted, exactly what the 2m a year rate allows, and the total matches the chain. Neither of the two Venice Safes it covers sent anything out. The week's transfer scan could not run, so that part of the report is missing. (MODEL-7)",
+    "ids": [
+     "MODEL-7"
+    ]
+   },
+   {
+    "posting": "Support token treasury operations, emissions tracking, unlock schedules, and reporting.",
+    "text": "Treasury risk: on 16 Dec 2026 the eight Safes with exactly the same six signers as Venice's main Safe held 30.98m unstaked VVV, 38.1% of the supply outside the burn address (about $736m at $23.75 on 16 Dec 2026). Depending on the data source, an independent recheck puts the time to sell 10% of it at 23 to 63 days without moving the price more than 2% a day. (ECON-3, VERIFY-22)",
+    "ids": [
+     "ECON-3",
+     "VERIFY-22"
+    ]
+   },
+   {
+    "posting": "Support token treasury operations, emissions tracking, unlock schedules, and reporting.",
+    "text": "There is only one weekly report (8 to 14 Dec 2026), with its transfer scan missing. Nothing repeats it each week, and the page shows it only as one written answer in the list of analyses, with no section of its own. (MODEL-7)",
+    "ids": [
+     "MODEL-7"
+    ]
+   },
+   {
+    "posting": "Support token treasury operations, emissions tracking, unlock schedules, and reporting.",
+    "text": "A full account of every token and dollar that left the Venice treasury is still a draft (SUPPLY-6).",
+    "ids": [
+     "SUPPLY-6"
+    ]
+   },
+   {
+    "posting": "Support token treasury operations, emissions tracking, unlock schedules, and reporting.",
+    "text": "Treasury holdings in dollars are incomplete: an independent check found about $3.27m of other assets in the same Safes, valued on 16 Dec 2026, that the treasury analysis missed: ether (WETH) held in Venice's own trading pools, cbBTC and AERO tokens. (ECON-3, VERIFY-22)",
+    "ids": [
+     "ECON-3",
+     "VERIFY-22"
+    ]
+   },
+   {
+    "posting": "Support token treasury operations, emissions tracking, unlock schedules, and reporting.",
+    "text": "Venice has published no exact dates for the investor grant and warrant unlocks; the founder said only that they start about a year after 1 Jul 2026. (ECON-13)",
+    "ids": [
+     "ECON-13"
+    ]
+   },
+   {
+    "posting": "Build internal dashboards and monitoring systems for token supply, circulation, liquidity, and governance participation.",
+    "text": "Ten alert rules were added to the desk's data collector, checked up to every 5 minutes. Tested on the desk's history, they would have sent 29 urgent alerts, all on real events. The rule for the largest borrower using VVV as loan collateral on Morpho flagged that loan in the hour it opened (20 Nov 2026, loan health 1.29, just under the 1.3 warning line; 1.0 means liquidation), 8.6 days before its closest call (loan health 1.121 on 29 Nov 2026). (OPS-1, VERIFY-38, VERIFY-51)",
+    "ids": [
+     "OPS-1",
+     "VERIFY-38",
+     "VERIFY-51"
+    ]
+   },
+   {
+    "posting": "Build internal dashboards and monitoring systems for token supply, circulation, liquidity, and governance participation.",
+    "text": "A daily record since launch (23 Jan 2025) of supply, burns, stake, DIEM, vesting, Venice wallets and the emission rate; one command brings it up to date. On 16 Dec 2026, 2 of its alerts were firing: stakers' real yield after dilution, and the share of tradable VVV posted as loan collateral on Morpho. (MODEL-8, MODEL-13)",
+    "ids": [
+     "MODEL-8",
+     "MODEL-13"
+    ]
+   },
+   {
+    "posting": "Build internal dashboards and monitoring systems for token supply, circulation, liquidity, and governance participation.",
+    "text": "Liquidity: on 16 Dec 2026 there was about $4.06m of depth within 2% of the price across 15 venues, most of it on futures exchanges. That is about a fifth of what AAVE ($19.2m) and ENA ($22.8m) have. A Safe with Venice's six signers owns 97.2% and 99.9% of the two largest VVV trading pools on Base (Aerodrome's basic pools). (MARKET-7)",
+    "ids": [
+     "MARKET-7"
+    ]
+   },
+   {
+    "posting": "Build internal dashboards and monitoring systems for token supply, circulation, liquidity, and governance participation.",
+    "text": "Governance: the desk found no holder vote, so every VVV decision has been made by Venice's main treasury Safe, by the deploying key at launch or, in 2025, by a single relayer key that set Venice's share of new tokens. Who signs is measurable: since the main Safe moved to 4 of 6 signers on 9 Apr 2026, two signers approved all 36 of its executed transactions, and as of 17 Dec 2026 one signer had approved nothing on any Venice Safe for 71.8 days. (MODEL-5, NOVEL-2)",
+    "ids": [
+     "MODEL-5",
+     "NOVEL-2"
+    ]
+   },
+   {
+    "posting": "Build internal dashboards and monitoring systems for token supply, circulation, liquidity, and governance participation.",
+    "text": "The live states of the ten backtested alerts and the daily alerts are not shown on the page; only their written answers appear in the list of analyses. \"Now\" shows its own simpler checks instead. (OPS-1, MODEL-13)",
+    "ids": [
+     "OPS-1",
+     "MODEL-13"
+    ]
+   },
+   {
+    "posting": "Build internal dashboards and monitoring systems for token supply, circulation, liquidity, and governance participation.",
+    "text": "As of 16 Dec 2026, 45 of 62 measurement metrics (velocity, growth, retention, participation, exchange and pool liquidity) need their inputs rebuilt and are not current (MODEL-13).",
+    "ids": [
+     "MODEL-13"
+    ]
+   },
+   {
+    "posting": "Build internal dashboards and monitoring systems for token supply, circulation, liquidity, and governance participation.",
+    "text": "Exchange coverage: the 20 exchange labels the desk uses caught only 8% of the 13.0m VVV sent to exchange wallets on Base in the ten weeks to 16 Dec 2026. The improved labels are not yet in the live flows. (MARKET-8)",
+    "ids": [
+     "MARKET-8",
+     "VERIFY-33"
+    ]
+   },
+   {
+    "posting": "Build internal dashboards and monitoring systems for token supply, circulation, liquidity, and governance participation.",
+    "text": "There is no single circulating supply figure from the chain. The site shows CoinGecko's convention (49.6m) next to the 81.4m outside the burn address. (ECOSYSTEM-8)",
+    "ids": [
+     "ECOSYSTEM-8"
+    ]
+   },
+   {
+    "posting": "Assist with ecosystem grant programs, incentive pilots, and partner distribution models.",
+    "text": "Past programs, measured on 16 Dec 2026: 24.5% of the 42.2m VVV paid out by past Venice programs was still staked 90 days later. At 90 days, by amount of VVV, the launch airdrop kept 24.9% staked or held, and payouts under 200,000 VVV kept 69.6%. (HOLDERS-14, HOLDERS-17)",
+    "ids": [
+     "HOLDERS-14",
+     "HOLDERS-17"
+    ]
+   },
+   {
+    "posting": "Assist with ecosystem grant programs, incentive pilots, and partner distribution models.",
+    "text": "Most of the 10m VVV launch Incentive Fund is still in its Safe: 8,709,008 VVV on 16 Dec 2026. 7.15m VVV went out, mostly in launch week, but 5.86m came back, so on balance only about 1.29m VVV left. Its builder grants went to 21 wallets (374,255 VVV), and all 7 wallets of the October 2025 group staked theirs. (HOLDERS-8)",
+    "ids": [
+     "HOLDERS-8"
+    ]
+   },
+   {
+    "posting": "Assist with ecosystem grant programs, incentive pilots, and partner distribution models.",
+    "text": "Voyage 1 ($2.5m in credits, VVV and cash, opened 11 Dec 2026): by 17 Dec 2026, no Voyage-sized VVV payout had left 13 Venice Safes. The desk estimates that paying the VVV part in small amounts through cancelable 12 month streams, with a 3 month wait before the first release, would limit what reaches the market in 90 days to about 6,400 VVV even if all $2.5m were paid in VVV ($164k at $25.62 on 17 Dec 2026). (HOLDERS-17)",
+    "ids": [
+     "HOLDERS-17",
+     "HOLDERS-8"
+    ]
+   },
+   {
+    "posting": "Assist with ecosystem grant programs, incentive pilots, and partner distribution models.",
+    "text": "Investor distribution: if the Series A warrants are exercised, the founder's stated terms release about 5,936 VVV a day (2.17m a year) for three years from about July 2027, paid from Venice's own treasury, according to Venice. The start date is inferred from \"a year from now\" in a 1 Jul 2026 post. None of it was on chain by 17 Dec 2026. (ECON-13)",
+    "ids": [
+     "ECON-13"
+    ]
+   },
+   {
+    "posting": "Assist with ecosystem grant programs, incentive pilots, and partner distribution models.",
+    "text": "Incentive pilots: no incentive pilot has been run or measured, and a credit-reset pilot is only an idea in the desk's preparation notes.",
+    "ids": []
+   },
+   {
+    "posting": "Assist with ecosystem grant programs, incentive pilots, and partner distribution models.",
+    "text": "Infrastructure providers and partners: one analysis looked at what they hold and earn and found no public VVV terms for compute providers, but an independent check marks that analysis disputed, and no distribution model for partners exists. (HOLDERS-6, VERIFY-33)",
+    "ids": [
+     "HOLDERS-6",
+     "VERIFY-33"
+    ]
+   },
+   {
+    "posting": "Assist with ecosystem grant programs, incentive pilots, and partner distribution models.",
+    "text": "The Voyage 1 split between credits, VVV and cash is not public, so the Voyage 1 figures here assume the worst case of all VVV. (HOLDERS-14, HOLDERS-17)",
+    "ids": [
+     "HOLDERS-14",
+     "HOLDERS-17"
+    ]
+   },
+   {
+    "posting": "Create economic simulations and scenario analyses around inflation, staking participation, liquidity, and network growth.",
+    "text": "A repeatable simulation runs through 2027 under nine stresses. On the announced cuts, in the median path the yield for stakers whose VVV is not locked for DIEM falls from 6.17% to 3.09% by 31 Mar 2027, while the staked share stays near 40%. The main stress is selling against about $2m of depth and two loans backed by VVV. It is a stress tool, not a forecast: in a test from 1 Sep 2026 it predicted stake worse than simply assuming no change. (MODEL-4)",
+    "ids": [
+     "MODEL-4"
+    ]
+   },
+   {
+    "posting": "Create economic simulations and scenario analyses around inflation, staking participation, liquidity, and network growth.",
+    "text": "Staking participation: across six emission cuts, 91.7% of the stake held 30 days before each cut was still staked 30 days after. A forecast frozen before the 5 Jan 2027 cut expects the staker yield to fall about 10% (5.84% to about 5.27%) and a median stake change of -0.3% over 30 days. (MODEL-2, FORECAST-1)",
+    "ids": [
+     "MODEL-2",
+     "FORECAST-1"
+    ]
+   },
+   {
+    "posting": "Create economic simulations and scenario analyses around inflation, staking participation, liquidity, and network growth.",
+    "text": "Inflation: a week by week calendar runs to 2 Mar 2030. The 12 full weeks from 21 Dec 2026 add 732,726 VVV net to what can reach the market, assuming 2,040 VVV are burned each day. (SUPPLY-8)",
+    "ids": [
+     "SUPPLY-8",
+     "VERIFY-35"
+    ]
+   },
+   {
+    "posting": "Create economic simulations and scenario analyses around inflation, staking participation, liquidity, and network growth.",
+    "text": "Liquidity: the simulator matches, within 0.6%, the desk's figure for VVV force-sold from loans in a one day 38% fall (640,774 against 637,000 VVV), but not its bad debt figure. A separate calibrated market model failed a test against the three recorded crash days, so any forward number that depends on a crash carries a warning. (ECON-9, SIM-4)",
+    "ids": [
+     "ECON-9",
+     "SIM-4"
+    ]
+   },
+   {
+    "posting": "Create economic simulations and scenario analyses around inflation, staking participation, liquidity, and network growth.",
+    "text": "Network growth: there is no scenario for user or holder growth. The simulation only varies Venice's revenue growth (flat, +50%, double) as an assumption. (MODEL-4)",
+    "ids": [
+     "MODEL-4"
+    ]
+   },
+   {
+    "posting": "Create economic simulations and scenario analyses around inflation, staking participation, liquidity, and network growth.",
+    "text": "Revenue and usage inputs are founder statements only (unaudited); there is no internal data. (MODEL-4)",
+    "ids": [
+     "MODEL-4"
+    ]
+   },
+   {
+    "posting": "Create economic simulations and scenario analyses around inflation, staking participation, liquidity, and network growth.",
+    "text": "The simulation results appear on the page only as written answers in the list of economic risk analyses; no chart or table shows them. (MODEL-4, MODEL-12)",
+    "ids": [
+     "MODEL-4",
+     "MODEL-12"
+    ]
+   },
+   {
+    "posting": "Evaluate market behavior and protocol performance using on-chain and off-chain data.",
+    "text": "Price and volatility: VVV was $23.96 on 16 Dec 2026 (median of 7 venues). Over 90 days it was about twice as volatile as Bitcoin and Ether, and it fell 52% from peak to trough in 2026. (MARKET-1)",
+    "ids": [
+     "MARKET-1",
+     "VERIFY-32"
+    ]
+   },
+   {
+    "posting": "Evaluate market behavior and protocol performance using on-chain and off-chain data.",
+    "text": "What moves the price: Binance futures were the first venue to cover half the move in 39 of the 80 largest price jumps during the three largest rallies and the largest fall. No single venue, leverage build or Hyperliquid group drove the measured rallies. (MARKET-2, MARKET-11)",
+    "ids": [
+     "MARKET-2",
+     "MARKET-11"
+    ]
+   },
+   {
+    "posting": "Evaluate market behavior and protocol performance using on-chain and off-chain data.",
+    "text": "Who sells: from 15 Nov to 16 Dec 2026, 5.75m VVV (about $135m at hourly Coinbase prices) was sold into Base DEX pools. Earlier months cannot yet be split into sales and liquidity moves. (HOLDERS-3)",
+    "ids": [
+     "HOLDERS-3"
+    ]
+   },
+   {
+    "posting": "Evaluate market behavior and protocol performance using on-chain and off-chain data.",
+    "text": "Protocol performance, as of 15 and 16 Dec 2026: burns covered 37% of new issuance over 30 days. Counting vesting releases as dilution, a staker's real yield is -5.8% a year and has been below zero since 1 May 2026. The burn bot loses 0.61% of its budget to trading costs, almost all of it pool fees; since a pool fee rise on 14 Dec 2026 the loss is 1.16%. (MODEL-3, ECON-2)",
+    "ids": [
+     "MODEL-3",
+     "ECON-2"
+    ]
+   },
+   {
+    "posting": "Evaluate market behavior and protocol performance using on-chain and off-chain data.",
+    "text": "Off-chain business data: revenue is founder-stated and unaudited, and there are no usage figures.",
+    "ids": []
+   },
+   {
+    "posting": "Evaluate market behavior and protocol performance using on-chain and off-chain data.",
+    "text": "Exchange flows undercount: the live exchange labels caught 8% of the VVV sent to exchange wallets on Base in the ten weeks to 16 Dec 2026. The 2.22m VVV net onto exchanges in 2026 is not a safe all-exchange number. (MARKET-8, MARKET-10, draft)",
+    "ids": [
+     "MARKET-8",
+     "MARKET-10"
+    ]
+   },
+   {
+    "posting": "Evaluate market behavior and protocol performance using on-chain and off-chain data.",
+    "text": "The study of whether futures prices lead spot prices is disputed by its independent check and should not be quoted. (ECON-8, VERIFY-26)",
+    "ids": [
+     "ECON-8",
+     "VERIFY-26"
+    ]
+   },
+   {
+    "posting": "Help leadership make informed decisions around governance proposals, incentive changes, and token strategy.",
+    "text": "Seven upcoming token decisions are written up, each with options, cost, precedent and due date; five of them fall due between 5 Jan and 7 Mar 2027. The costliest is the burn rule: matching new issuance after the step to 1.0m VVV a year on 5 Mar 2027 takes about $2.06m a month at $24.67 (16 Dec 2026), against about $1.31m a month now. (MODEL-6, BURN-4)",
+    "ids": [
+     "MODEL-6",
+     "BURN-4"
+    ]
+   },
+   {
+    "posting": "Help leadership make informed decisions around governance proposals, incentive changes, and token strategy.",
+    "text": "The options were run through 200 simulated stress paths. Holding the March 2027 step at 1.5m VVV a year instead of 1.0m, and burning about 12.3% of Venice's stated revenue (the share that matches new issuance), kept stake and depth healthiest through 2027. A later rerun on a calibrated model kept the same picks. This is a simulation, not a forecast. (MODEL-12, SIM-4)",
+    "ids": [
+     "MODEL-12",
+     "SIM-4"
+    ]
+   },
+   {
+    "posting": "Help leadership make informed decisions around governance proposals, incentive changes, and token strategy.",
+    "text": "Who gains and who loses at the March 2027 rate of 1.0m VVV a year, assuming the token's total market value stays the same: stakers lose about $11.7m a year against today, and Venice's treasury gains about $7.2m a year, at $23.75 per VVV on 16 Dec 2026. An independent check corrected Venice's gain from $6.7m and marks the analysis disputed; at an unchanged price Venice would instead lose about $2.1m a year. (ECON-5, VERIFY-13)",
+    "ids": [
+     "ECON-5",
+     "VERIFY-13"
+    ]
+   },
+   {
+    "posting": "Help leadership make informed decisions around governance proposals, incentive changes, and token strategy.",
+    "text": "A leadership memo of 17 Dec 2026 ranks the fixes. An independent fact check confirmed 76 of its 101 claims and listed 18 corrections. (Decision memo, VERIFY-51)",
+    "ids": [
+     "VERIFY-51"
+    ]
+   },
+   {
+    "posting": "Help leadership make informed decisions around governance proposals, incentive changes, and token strategy.",
+    "text": "Governance proposals: the desk found no holder vote to analyse. The 5 Jan 2027 cut was not yet proposed in either Venice Safe on 16 Dec 2026, and no transaction was waiting in four Venice Safes at 00:32 UTC on 17 Dec 2026. (MODEL-5, ECOSYSTEM-19, OPS-1)",
+    "ids": [
+     "MODEL-5",
+     "ECOSYSTEM-19",
+     "OPS-1"
+    ]
+   },
+   {
+    "posting": "Help leadership make informed decisions around governance proposals, incentive changes, and token strategy.",
+    "text": "Who owns each decision inside Venice is unknown; the desk does not know who holds the six signing keys. (MODEL-5)",
+    "ids": [
+     "MODEL-5"
+    ]
+   },
+   {
+    "posting": "Help leadership make informed decisions around governance proposals, incentive changes, and token strategy.",
+    "text": "The history of how token decisions were made is only partly done: 3 of the 8 emission cuts have no public statement the desk could find yet. (MODEL-5)",
+    "ids": [
+     "MODEL-5"
+    ]
+   }
+  ]
+ }
+}

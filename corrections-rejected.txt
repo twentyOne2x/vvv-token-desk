@@ -1,0 +1,35 @@
+OWNER-VENICE-DESK-VERIFY-38#4 96% simulation figure has no source we found; the qualifier "of the first queued change" was applied
+OWNER-VENICE-DESK-VERIFY-40#26 Decrypt and Ledger report a shared randomness bug across eight apps; checker found only the Bitcoin app PR
+OWNER-VENICE-DESK-VERIFY-40#27 OneKey's later public reproduction exists (CoinCodeCap, Coin360); credit to Ledger added instead
+OWNER-VENICE-DESK-VERIFY-43#8 Optimizely compromise confirmed by Ledger 17 Nov 2026; kept with sources
+OWNER-VENICE-DESK-VERIFY-43#12 Ledger Taproot report of 15 Dec 2026 exists; kept with sources
+OWNER-VENICE-DESK-VERIFY-47#15 Ledger technical report (ledger.com/blog-os-randomness-signatures-technical-report): OS cx_bn_rng bias, eight apps, fix 11 Dec
+OWNER-VENICE-DESK-PROOF-4#8 same: Ledger technical report names the OS function and eight apps
+OWNER-VENICE-DESK-VERIFY-50#7 GitHub releases LedgerHQ/app-ethereum: 1.22.5 published 2026-10-14, 1.24.0 2026-11-19
+OWNER-VENICE-DESK-VERIFY-49#4 1.23.0 notes list features, not an EIP-712 security fix; 1.22.5 is the last security fix
+OWNER-VENICE-DESK-VERIFY-51#4 SIM-3 FINDINGS: 180,000 runs = 10,000 per class per design over two designs; PROOF-5#7 applied
+OWNER-VENICE-DESK-VERIFY-48#14 chain: vault Kabu WETH (0x4d72fed1, curator 0x7D02b68d) supplies 95.45% of the market via 0x287ccb96; PROOF-5#1 applied
+OWNER-VENICE-DESK-VERIFY-48#15 same as VERIFY-48#14
+OWNER-VENICE-DESK-VERIFY-49#5 superseded by a stamped rewrite of the same sentence (PROOF-7#2 figures)
+OWNER-VENICE-DESK-PROOF-7#2 merged into the VERIFY-49#5 sentence rewrite
+OWNER-VENICE-DESK-VERIFY-47#11 superseded by PROOF-4#3 rewrite using measured "gone" rates and the oracle price
+OWNER-VENICE-DESK-PROOF-4#2 duplicate of VERIFY-47#9 (same sentence)
+OWNER-VENICE-DESK-VERIFY-47#8 overlaps PROOF-4#1 (same sentence)
+OWNER-VENICE-DESK-VERIFY-51#12 overlaps PROOF-5#12 (same sentence)
+OWNER-VENICE-DESK-VERIFY-45#14 overlaps PROOF-2#1 (same sentence)
+OWNER-VENICE-DESK-VERIFY-45#13 overlaps PROOF-2#2 (same sentence)
+OWNER-VENICE-DESK-VERIFY-51#7 overlaps PROOF-5#9 (same sentence)
+OWNER-VENICE-DESK-VERIFY-51#9 overlaps PROOF-5#10 (same sentence)
+OWNER-VENICE-DESK-PROOF-4#6 superseded by the chain-checked Safe sentence (VERIFY-47#16 modified)
+OWNER-VENICE-DESK-PROOF-4#7 same
+OWNER-VENICE-DESK-VERIFY-48#11 overlaps PROOF-4#11/#12 (values at the pinned block)
+OWNER-VENICE-DESK-VERIFY-46#9 overlaps PROOF-3#0 (same sentence)
+OWNER-VENICE-DESK-VERIFY-47#3 overlaps PROOF-3#10 (same sentence)
+OWNER-VENICE-DESK-PROOF-3#11 overlaps VERIFY-47#5 (same sentence)
+OWNER-VENICE-DESK-VERIFY-45#4 overlaps PROOF-1#4 (same sentence)
+OWNER-VENICE-DESK-VERIFY-45#12 overlaps PROOF-2#0 (same sentence)
+OWNER-VENICE-DESK-PROOF-7#7 source exists: Wormhole incident report (Wayback copy, PROOF-3 P_wh2022_report); text kept
+OWNER-VENICE-DESK-PROOF-1#0 SEC-3 rewritten by hand: 8.71m of the 9.4m VVV is Venice Safe 0x4665 (chain)
+OWNER-VENICE-DESK-PROOF-1#1 SEC-3 rewritten by hand
+OWNER-VENICE-DESK-VERIFY-45#5 SEC-3 rewritten by hand
+OWNER-VENICE-DESK-VERIFY-48#2 superseded 18 Dec 2026: SEC-10 refs now drop PRIVACY-2 and cite VERIFY-41, VERIFY-48 and the Venice docs (urgency wording pass wf_3d7874f1-9ae), which goes further than this correction

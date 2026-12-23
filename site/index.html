@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="icon" href="data:,">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VVV token desk</title>
+<style>
+:root{color-scheme:light;--page:#f9f9f9;--surface:#fff;--ink:#191919;--ink2:#666;--grid:#e7e7e7;--axis:#c2c2c2;--border:rgba(11,11,11,.10);
+--s1:#257de0;--s2:#f47230;--s3:#00b894;--s4:#f2a600;--s5:#ee7fac;--s6:#008a17;--pos:#ec4647;--neg:#257de0;--mute:#c2c2c2;
+--vbn:#d9a404;--vby:#e5560e;--vok:#6b6b6b;--vhl:#1fa595;--good:#0aac23;--warn:#fbb315;--serious:#f18a59;--crit:#dc3c3d;--wash:rgba(37,125,224,.10)}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--page:#0b0b0b;--surface:#191919;--ink:#efefef;--ink2:#9c9c9c;--grid:#303030;--axis:#474747;--border:rgba(255,255,255,.10);
+--vbn:#f0b90b;--vby:#ef6c00;--vok:#8a8a8a;--vhl:#50d2c1;--s1:#338ced;--s2:#e76624;--s3:#00a888;--s4:#d28e05;--s5:#e24d8b;--s6:#0aac23;--pos:#eb6263;--neg:#338ced;--mute:#474747;--wash:rgba(51,140,237,.14)}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:17px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{position:sticky;top:0;z-index:5;background:var(--page);border-bottom:1px solid var(--border);padding:10px 48px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+header h1{font-size:18.5px;margin:0;font-weight:650}
+header nav{display:flex;gap:12px;flex-wrap:wrap}
+header nav a{color:var(--ink2);text-decoration:none;font-size:15px}
+header nav a:hover{color:var(--ink)}
+#status{margin-left:auto;font-size:14px;color:var(--ink2);display:flex;gap:8px;align-items:center}
+#dot{width:8px;height:8px;border-radius:50%;background:var(--mute)}
+main{max-width:1280px;margin:0 auto;padding:18px 24px 80px}
+section{margin-top:30px}
+section>h2{font-size:20.5px;margin:0 0 2px;font-weight:650}
+section>p.lead{margin:0 0 12px;color:var(--ink2);max-width:860px}
+.grid{display:grid;gap:12px}
+.k4{grid-template-columns:repeat(4,minmax(0,1fr))}.k3{grid-template-columns:repeat(3,minmax(0,1fr))}.k2{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:980px){.k4,.k3{grid-template-columns:repeat(2,minmax(0,1fr))}.k2{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px 16px;min-width:0}
+.card h3{font-size:16.5px;margin:0;font-weight:600}
+.card .sub{font-size:15px;color:var(--ink2);margin:2px 0 8px}
+.tile .label{font-size:14px;color:var(--ink2)}
+.tile .value{font-size:24px;font-weight:650;margin-top:2px}
+.tile .note{font-size:14px;color:var(--ink2);margin-top:2px}
+.tile{display:flex;flex-direction:column}
+.ctl{display:grid;grid-template-columns:minmax(170px,1.1fr) 26px minmax(90px,.55fr) 26px minmax(220px,2fr) 26px minmax(150px,1fr);gap:10px 0;align-items:stretch;margin-top:10px;font-size:15px}
+.ctl .bx{border:1px solid var(--border);border-radius:8px;padding:8px 10px;background:var(--page)}.ctl .bx b{display:block;font-size:15px}.ctl .bx span{color:var(--ink2);font-size:14px}
+.ctl .ar{display:flex;align-items:center;justify-content:center;color:var(--ink2)}.ctl .bad{border-color:var(--crit);box-shadow:inset 3px 0 0 var(--crit)}.ctl .warn{border-color:var(--warn);box-shadow:inset 3px 0 0 var(--warn)}.ctl .ok{box-shadow:inset 3px 0 0 var(--good)}
+.ctl .hd{font-size:13.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2);padding:0 2px}
+@media (max-width:1100px){.ctl{grid-template-columns:1fr;}.ctl .ar{display:none}}.tile .value .usd{font-size:19.5px;font-weight:600;color:var(--ink2);margin-left:10px;white-space:nowrap}.tile .src{margin-top:auto;padding-top:10px;font-size:13.5px;color:var(--ink2);line-height:1.5}.tile .src a{color:var(--ink2);text-decoration:underline;text-decoration-color:var(--border);text-underline-offset:2px}.tile .src a:hover{color:var(--ink)}
+.head{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+button.tv{font:inherit;font-size:13.5px;color:var(--ink2);background:none;border:1px solid var(--border);border-radius:6px;padding:2px 7px;cursor:pointer}
+button.tv:hover{color:var(--ink)}
+svg{display:block;width:100%;overflow:visible}
+svg text{font:14.5px system-ui,-apple-system,"Segoe UI",sans-serif;fill:var(--ink2);font-variant-numeric:tabular-nums}
+svg text.strong{fill:var(--ink);font-weight:600}
+table{border-collapse:collapse;width:100%;font-size:15.5px}
+th,td{text-align:left;padding:5px 8px;border-bottom:1px solid var(--grid);vertical-align:top}
+th{color:var(--ink2);font-weight:500;font-size:14.5px}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.scroll{overflow:auto;max-height:420px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:15px;color:var(--ink2);margin:4px 0 6px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+#tip{position:fixed;pointer-events:none;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:7px 9px;font-size:14px;box-shadow:0 4px 16px rgba(0,0,0,.14);display:none;z-index:20;max-width:320px}
+#tip b{font-weight:650}
+#tip .k{display:inline-block;width:12px;height:2px;margin-right:6px;vertical-align:middle}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14.5px;white-space:nowrap}
+#cuts td:first-child{white-space:nowrap}
+a{color:inherit}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}@media(max-width:1000px){.grid3{grid-template-columns:1fr}}ol.plain{margin:8px 0 0;padding-left:20px;font-size:15.5px;line-height:1.5}ol.plain li{margin:0 0 8px}
+.st{white-space:nowrap}.st i{font-style:normal;margin-right:5px}
+.st.exists i{color:var(--good)}.st.partial i{color:var(--warn)}.st.none i{color:var(--crit)}
+.seg{display:flex;gap:2px;height:28px;margin:8px 0}
+.seg div{border-radius:4px;color:#fff;font-size:13.5px;padding:5px 6px;white-space:nowrap;overflow:hidden;min-width:0}
+.alert{display:flex;gap:8px;padding:6px 0;border-bottom:1px solid var(--grid);font-size:15px}
+.alert:last-child{border-bottom:0}
+.alert i{font-style:normal;flex:none;width:18px}
+.small{font-size:15px;color:var(--ink2)}
+.hide{display:none}
+.layout{display:grid;grid-template-columns:236px minmax(0,1fr);margin:0}
+.layout main{margin:0;max-width:none;padding:18px 48px 80px}
+#rail{position:sticky;top:58px;align-self:start;height:calc(100vh - 58px);overflow:auto;padding:22px 8px 24px 32px;font-size:14.5px;border-right:1px solid var(--border)}
+#rail a{display:block;color:var(--ink2);text-decoration:none;padding:4px 8px;border-radius:6px;margin:1px 0}
+#rail a:hover{color:var(--ink)}
+#rail a.on{color:var(--ink);background:var(--surface);font-weight:600}
+#rail .about{margin:4px 8px 8px;color:var(--ink2);line-height:1.4}
+#rail .about b{display:block;color:var(--ink);font-size:13.5px;text-transform:uppercase;letter-spacing:.04em;margin:8px 0 3px}
+#rail blockquote{margin:5px 0 0;padding:0 0 0 9px;border-left:2px solid var(--border);color:var(--ink);font-style:italic}
+.layout main .card{min-width:0;overflow-x:auto}
+.pnote{border-left:3px solid var(--border);padding:4px 0 4px 12px;margin:12px 0 16px}.pnote h4{margin:0 0 4px;font-size:16px}.pnote p{margin:3px 0;max-width:900px}
+.jd{display:none;margin:-4px 0 12px;font-size:14.5px;color:var(--ink2);max-width:860px}
+.jd q{font-style:italic;color:var(--ink)}
+@media (max-width:1100px){.layout{display:block}#rail{display:none}.jd{display:block}}
+#rail .grp{margin:14px 0 4px;padding:8px 8px 2px;border-top:1px solid var(--border)}
+#rail .gname{font-weight:650;color:var(--ink);font-size:15px;text-transform:uppercase;letter-spacing:.04em}
+#rail .gline{color:var(--ink2);font-size:14.5px;line-height:1.35;margin-top:3px}
+#rail .cov{font-weight:500;text-transform:none;letter-spacing:0;color:var(--ink2);font-size:13.5px;margin-left:4px}
+main>section{margin-top:0;padding:34px 0 38px;border-top:1px solid var(--border)}
+main>section:first-of-type{border-top:0}
+main>section>h2{font-size:23px;letter-spacing:-.01em;margin:2px 0 6px}
+main>section>p.lead{font-size:17px;margin-bottom:16px}
+.kicker{font-size:13.5px;font-weight:650;letter-spacing:.08em;text-transform:uppercase;color:var(--s1)}
+.gband{margin:46px 0 0;padding:16px 20px;border-radius:10px;background:var(--wash);border-left:4px solid var(--s1)}
+.gband b{display:block;font-size:15px;letter-spacing:.09em;text-transform:uppercase}
+.gband span{display:block;color:var(--ink2);font-size:15.5px;margin-top:3px}
+.gband+section{border-top:0}
+details.fold>summary{cursor:pointer;font-weight:600;font-size:17px;padding:8px 0}details.fold>summary .small{font-weight:400}details.row>summary{cursor:pointer}.stamp{font-size:14px;color:var(--ink2);margin-top:8px;border-top:1px dashed var(--grid);padding-top:5px}.stamp.bad{color:var(--crit);font-weight:600}.stamp.warn{color:var(--serious)}</style>
+</head>
+<body>
+<header>
+  <h1>VVV token desk</h1>
+  <nav><a href="#now">Now</a><a href="#contracts">Contracts</a><a href="#security">Security</a><a href="#leverage">Leverage</a><a href="#staking">Staking</a><a href="#calendar">Calendar</a><a href="#flows">Flows</a><a href="#sellers">Sellers</a><a href="#markets">Markets</a><a href="#supply">Supply</a><a href="#checks">Checks</a><a href="#health">Data</a><a href="#money">Money</a><a href="#answers">Answers</a><a href="#role">Role</a><a href="#notes">Notes</a><a href="code/" target="_blank">Code</a></nav>
+  <div id="status"><span id="dot"></span><span id="stat">loading</span></div>
+</header>
+<div class="layout"><aside id="rail"><a href="#now" data-s="now">Now</a><div class="about hide" data-a="now">A live snapshot: price, supply, staking and flows, refreshed every minute from public chain and exchange data.<b>From the job posting</b><blockquote>Build internal dashboards and monitoring systems for token supply, circulation, liquidity, and governance participation.</blockquote><blockquote>Evaluate market behavior and protocol performance using on-chain and off-chain data.</blockquote></div><div class="grp"><div class="gname">Contracts <span class="cov" id="cov-contracts"></span></div><div class="gline">Work with engineering on token contract architecture, vesting mechanics, streaming systems, and treasury tooling</div></div><a href="#contracts" data-s="contracts">Contracts</a><div class="about hide" data-a="contracts">Every contract holding VVV value: control, upgrades, audits; and the desk audit work.<b>From the job posting</b><blockquote>Review and contribute to token contract architecture, vesting mechanics, streaming systems, and treasury tooling.</blockquote><blockquote>Support integrations with wallets, exchanges, custody providers, and DeFi protocols where relevant.</blockquote></div><div class="grp"><div class="gname">Security <span class="cov" id="cov-security"></span></div><div class="gline">Partner with auditors to validate protocol safety and economic attack resistance</div></div><a href="#security" data-s="security">Security and economic risk</a><div class="about hide" data-a="security">Attack costs, treasury risk, stress tests, burn execution, incentive alignment.<b>From the job posting</b><blockquote>Partner with external auditors and security teams to validate protocol safety and economic attack resistance.</blockquote><blockquote>Create economic simulations and scenario analyses around inflation, staking participation, liquidity, and network growth.</blockquote></div><a href="#leverage" data-s="leverage">Leverage</a><div class="about hide" data-a="leverage">Futures open interest and VVV posted as loan collateral on Morpho: who is leveraged and where it could unwind.<b>From the job posting</b><blockquote>Partner with external auditors and security teams to validate protocol safety and economic attack resistance.</blockquote><blockquote>Support integrations with wallets, exchanges, custody providers, and DeFi protocols where relevant.</blockquote></div><div class="grp"><div class="gname">Design <span class="cov" id="cov-design"></span></div><div class="gline">Model incentive mechanisms, emissions schedules, staking systems, and rewards programs</div></div><a href="#staking" data-s="staking">Staking and emissions</a><div class="about hide" data-a="staking">The emission rate, what stakers earn, the announced cuts and who stakes.<b>From the job posting</b><blockquote>Design and model token incentive mechanisms, emissions schedules, staking systems, rewards programs, and ecosystem participation frameworks.</blockquote><blockquote>Create economic simulations and scenario analyses around inflation, staking participation, liquidity, and network growth.</blockquote></div><a href="#calendar" data-s="calendar">Supply calendar</a><div class="about hide" data-a="calendar">What adds VVV to the market and what removes it, by date: emission cuts, vesting streams and burns.<b>From the job posting</b><blockquote>Support token treasury operations, emissions tracking, unlock schedules, and reporting.</blockquote><blockquote>Review and contribute to token contract architecture, vesting mechanics, streaming systems, and treasury tooling.</blockquote></div><div class="grp"><div class="gname">Operations <span class="cov" id="cov-operations"></span></div><div class="gline">Build dashboards for token supply, circulation, liquidity, and governance, and run economic simulations</div></div><a href="#flows" data-s="flows">Flows, last 24 hours</a><div class="about hide" data-a="flows">VVV coming to market against VVV leaving it, hour by hour over the last 24 hours.<b>From the job posting</b><blockquote>Develop frameworks to measure token velocity, retention, ecosystem health, and participation quality.</blockquote><blockquote>Comfortable working with on-chain analytics and data tools.</blockquote></div><a href="#sellers" data-s="sellers">Who is selling</a><div class="about hide" data-a="sellers">Who sells: wallets ranked by VVV sold on DEX pools or sent to exchanges, net of what they bought.<b>From the job posting</b><blockquote>Analyze incentive alignment across users, developers, infrastructure providers, partners, and investors.</blockquote><blockquote>Evaluate market behavior and protocol performance using on-chain and off-chain data.</blockquote></div><a href="#markets" data-s="markets">Where it trades</a><div class="about hide" data-a="markets">Where VVV trades: spot and futures venues, volume, depth, funding and how stable the price is.<b>From the job posting</b><blockquote>Support integrations with wallets, exchanges, custody providers, and DeFi protocols where relevant.</blockquote><blockquote>Build internal dashboards and monitoring systems for token supply, circulation, liquidity, and governance participation.</blockquote></div><a href="#supply" data-s="supply">Supply and treasury</a><div class="about hide" data-a="supply">Where the VVV ever minted sit now, issued against burned, and the treasury wallets and who controls them.<b>From the job posting</b><blockquote>Support token treasury operations, emissions tracking, unlock schedules, and reporting.</blockquote><blockquote>Partner with leadership on token utility expansion and long-term economic sustainability.</blockquote></div><a href="#checks" data-s="checks">Data checks</a><div class="about hide" data-a="checks">How each number is checked, and what passed, failed or is still pending.<b>From the job posting</b><blockquote>Build internal dashboards and monitoring systems for token supply, circulation, liquidity, and governance participation.</blockquote><blockquote>Partner with external auditors and security teams to validate protocol safety and economic attack resistance.</blockquote></div><a href="#health" data-s="health">Data health</a><div class="about hide" data-a="health">What the desk can and cannot see: sources, refresh times and their limits.<b>From the job posting</b><blockquote>Comfortable working with on-chain analytics and data tools.</blockquote><blockquote>Experience integrating blockchain infrastructure with distributed financial systems at scale.</blockquote></div><div class="grp"><div class="gname">Strategy <span class="cov" id="cov-strategy"></span></div><div class="gline">Work with leadership, Product, Finance, and Legal on token utility and long-term sustainability</div></div><a href="#money" data-s="money">Token and money</a><div class="about hide" data-a="money">What the business pays the token and what the token costs the business, per day.<b>From the job posting</b><blockquote>Translate highly technical or economic concepts into clear recommendations for internal stakeholders.</blockquote><blockquote>Partner with leadership on token utility expansion and long-term economic sustainability.</blockquote></div><a href="#answers" data-s="answers">Answers from the desk analyses</a><div class="about hide" data-a="answers">Answers from every desk analysis that covers the role's question map, with their status.<b>From the job posting</b><blockquote>Help leadership make informed decisions around governance proposals, incentive changes, and token strategy.</blockquote><blockquote>Translate highly technical or economic concepts into clear recommendations for internal stakeholders.</blockquote></div><a href="#role" data-s="role">The role, line by line</a><div class="about hide" data-a="role">Every duty in the posting, the question it turns into, and what exists today.<b>From the job posting</b><blockquote>The ideal person is equally comfortable discussing emissions models and staking mechanics with engineers, analyzing ecosystem health and incentive alignment with leadership, and helping operationalize token programs across the company.</blockquote></div><a href="#notes" data-s="notes">Notes for me</a><div class="about hide" data-a="notes">Private findings to raise inside: market maker loan, staker share, vesting, Morpho, upgrade path, audit.<b>From the job posting</b><blockquote>Analyze incentive alignment across users, developers, infrastructure providers, partners, and investors.</blockquote><blockquote>Support investor, partner, and community conversations related to token design and ecosystem health.</blockquote></div></aside><main>
+<section id="now"><h2>Now</h2><p class="jd">Posting: <q>Build internal dashboards and monitoring systems for token supply, circulation, liquidity, and governance participation.</q> <q>Evaluate market behavior and protocol performance using on-chain and off-chain data.</q></p><p class="lead">Private working desk for the Venice Token Engineer role. On-chain flows and futures refresh every minute; state, depth and loans every five. Times are UTC.</p>
+  <div class="grid k4" id="tiles"></div>
+  <div class="card" style="margin-top:12px"><h3>What needs attention</h3><div class="sub">Rules checked against the latest data</div><div id="alerts"></div></div>
+</section>
+<section id="contracts"><h2>Contracts</h2><p class="jd">Posting: <q>Review and contribute to token contract architecture, vesting mechanics, streaming systems, and treasury tooling.</q></p><p class="lead">Every contract that holds or controls VVV value, who controls it, whether it can be upgraded, and whether a public audit covers it. Read on chain 16 Dec (RISK-6, RISK-7); audit status from SECURITY-11. Below it, the desk's own audit work and its status.</p>
+  <div class="card"><div class="scroll" style="max-height:none" id="conT"></div></div>
+  <details class="fold" style="margin-top:14px"><summary>Desk audit work <span class="small">15 analyses of the contracts, click to open</span></summary>
+  <div class="card"><div class="scroll" style="max-height:none" id="audT"></div></div></details>
+</section>
+<section id="security"><h2>Security and economic risk</h2><p class="jd">Posting: <q>Partner with external auditors and security teams to validate protocol safety and economic attack resistance.</q></p><p class="lead">Economic attack resistance and risk management: what an attack costs and pays, how the treasury is exposed, what a price shock sets off, how the burn budget is spent, and who each design choice helps or hurts. The analyses below show what the desk tested and found.</p>
+  <div class="card"><h3>Who can do what, and how fast</h3><div class="sub">Every key with power over VVV value, read on chain 16 Dec 2026 (Base block 71,261,436 for the timelock rows). Red means one key, or no delay between signing and effect; amber means a delay too short to react (10 minutes).</div><div id="ctlMap" class="ctl"></div></div>
+  <details class="fold" style="margin-top:14px"><summary>Economic risk analyses <span class="small">15 analyses, click to open</span></summary><div class="card"><div class="scroll" style="max-height:none" id="secT"></div></div></details>
+</section>
+<section id="leverage"><h2>Leverage</h2><p class="jd">Posting: <q>Partner with external auditors and security teams to validate protocol safety and economic attack resistance.</q> <q>Support integrations with wallets, exchanges, custody providers, and DeFi protocols where relevant.</q></p><p class="lead">Futures open interest, and VVV posted as collateral for loans on Morpho.</p>
+  <div class="grid k4" id="perps"></div>
+  <div class="grid k2" style="margin-top:12px">
+    <div class="card"><h3>Open interest since the collector started</h3><div class="sub">Million dollars by venue, stacked; the line is the total. One bar per interval, last reading in it.</div><div class="legend" id="oiLegend"></div><div id="oi"></div><div class="sub" id="lsNow" style="margin-top:10px"></div></div>
+    <div class="card"><h3>What a price fall would liquidate on Morpho</h3><div class="sub" id="ladsub"></div><div id="ladder"></div></div>
+  </div>
+  <div class="card" style="margin-top:12px"><h3>What the largest borrower did with the money</h3><div class="sub" id="borSub"></div><div class="scroll" style="max-height:none" id="borrower"></div><p class="small" style="margin-top:8px"><b>Is it a loop?</b> Partly. Accounts on X (Lookonchain reports, and posts on 24 Nov, 10 to 11 Dec and 12 Dec 2026) describe it as a recursive loop: borrow USDC, buy VVV, deposit it, borrow again, and they flag the liquidation risk. The chain shows most of the collateral was not bought with the loans: 422,509 of the 590,814 VVV came from Coinbase-tagged wallets (150,000), two unlabelled wallets (269,965) and its own staking (2,544), so at most about 168,000 VVV was bought with borrowed dollars. Its first 104,125 VVV came straight from the Venice owner Safe on 4 Feb 2026, a link not in the X posts we collected. Who controls the wallet is unknown.</p></div>
+  <div class="card" style="margin-top:12px"><h3>Morpho borrowers</h3><div class="sub">VVV posted as collateral, the loan against it, and the VVV price at which the position can be liquidated</div><div class="scroll" id="morpho"></div></div>
+</section>
+<section id="staking"><h2>Staking and emissions</h2><p class="jd">Posting: <q>Design and model token incentive mechanisms, emissions schedules, staking systems, rewards programs, and ecosystem participation frameworks.</q> <q>Create economic simulations and scenario analyses around inflation, staking participation, liquidity, and network growth.</q></p><p class="lead">Stakers are paid a fixed number of VVV a second, shared pro rata. The rate fell from 8.0m to 2.0m a year in 2026 and is announced to reach 1.0m on 5 March.</p>
+  <div class="grid k2">
+    <div class="card"><h3>Staked VVV</h3><div class="sub">Million, at each month start</div><div id="staked"></div></div>
+    <div class="card"><h3>Emission rate</h3><div class="sub">Million VVV a year. The last three steps are announced, not yet on chain.</div><div id="rate"></div></div>
+  </div>
+  <div class="grid k2" style="margin-top:12px">
+    <div class="card"><h3>What each announced step pays stakers</h3><div class="sub">At the current price and staked amount</div><div class="scroll" id="cuts"></div></div>
+    <div class="card"><h3>Largest stakers</h3><div class="sub">Staked plus liquid VVV, thousand. The line runs January to December.</div><div class="scroll" id="stakers"></div></div>
+  </div>
+</section>
+<section id="calendar"><h2>Supply calendar</h2><p class="jd">Posting: <q>Support token treasury operations, emissions tracking, unlock schedules, and reporting.</q> <q>Review and contribute to token contract architecture, vesting mechanics, streaming systems, and treasury tooling.</q></p><p class="lead">What adds VVV to the market and what removes it, by date: emission cuts, vesting streams and burns. Vesting comes from Sablier's public index of every VVV stream; emissions follow the announced steps.</p>
+  <div class="grid k2">
+    <div class="card"><div class="head"><div><h3>New supply by month</h3><div class="sub" id="calSub"></div></div><button class="tv" data-t="calT">Table</button></div><div class="legend" id="calLegend"></div><div id="calChart"></div><div class="scroll hide" id="calT"></div></div>
+    <div class="card"><h3>Dates</h3><div class="sub" id="calAsof"></div><div class="scroll" id="calEvents"></div></div>
+  </div>
+  <div class="grid k2" style="margin-top:12px">
+    <div class="card"><h3>Vesting streams still paying</h3><div class="sub" id="strSub"></div><div class="scroll" id="streams"></div></div>
+    <div class="card"><h3>How the burns work and who pays</h3><div class="sub">Read from the burn transactions and the bot wallet's USDC balance, 16 Dec</div><div class="scroll" style="max-height:none" id="burnHow"></div></div>
+  </div>
+</section>
+<section id="flows"><h2>Flows, last 24 hours</h2><p class="jd">Posting: <q>Develop frameworks to measure token velocity, retention, ecosystem health, and participation quality.</q> <q>Comfortable working with on-chain analytics and data tools.</q></p><p class="lead">Each bar is one hour. Red is VVV coming to market, blue is VVV leaving it. Transfers are netted inside each transaction, and routers and arbitrage bots are grouped with the pools, so liquidity shuffling does not count as trading.</p>
+  <p class="small" id="flowWin" style="margin:0 0 8px"></p><div class="grid k2" id="flowcharts"></div>
+  <div class="grid k2" style="margin-top:12px">
+    <div class="card"><h3>Largest moves</h3><div class="sub">Net amount per transaction, 2,000 VVV and up</div><div class="scroll" id="large"></div></div>
+    <div class="card"><h3>Net flow by exchange</h3><div class="sub">Labelled exchange wallets only. Positive means more VVV arrived than left.</div><div id="exnet"></div></div>
+  </div>
+</section>
+<section id="sellers"><h2>Who is selling</h2><p class="jd">Posting: <q>Analyze incentive alignment across users, developers, infrastructure providers, partners, and investors.</q> <q>Evaluate market behavior and protocol performance using on-chain and off-chain data.</q></p><p class="lead">Wallets ranked by VVV sold on DEX pools plus VVV sent to exchange wallets, less what they bought or withdrew, today and yesterday. Tags show what else the wallet did: unstaked, claimed rewards, received vested tokens.</p>
+  <div class="grid k2">
+    <div class="card"><h3>Largest net sellers</h3><div class="sub" id="sellsub"></div><div class="scroll" id="sell"></div></div>
+    <div class="card"><h3>Largest net buyers</h3><div class="sub" id="buysub"></div><div class="scroll" id="buy"></div></div>
+  </div>
+  <div class="grid k2" style="margin-top:12px">
+    <div class="card"><h3>Where new liquid supply came from in 2026</h3><div class="sub">Million VVV, 1 Jan to 15 Dec. Net onto exchanges is a destination, not an extra source.</div><div id="supply26"></div></div>
+    <div class="card"><h3>What stakers did with VVV they took out</h3><div class="sub">Share of each amount, 8 to 15 Dec 2026</div><div id="rewards"></div></div>
+  </div>
+</section>
+<section id="markets"><h2>Where it trades</h2><p class="jd">Posting: <q>Support integrations with wallets, exchanges, custody providers, and DeFi protocols where relevant.</q> <q>Build internal dashboards and monitoring systems for token supply, circulation, liquidity, and governance participation.</q></p><p class="lead">Futures carry about four fifths of all VVV volume. In every large rally of 2026, Binance futures alone was the biggest venue. Volume share shows where trading happened, not who was a net buyer.</p>
+  <div class="card"><div class="head"><div><h3>Weekly price and volume by venue type</h3><div class="sub">Coinbase weekly close in dollars, and weekly dollar volume. 12 venues with public history.</div></div><button class="tv" data-t="weeksT">Table</button></div>
+    <div id="priceW"></div><div class="legend" id="weekLegend"></div><div id="weeks"></div><div class="scroll hide" id="weeksT"></div></div>
+  <div class="grid k2" style="margin-top:12px">
+    <div class="card"><h3>Who traded each rally</h3><div class="sub">Share of dollar volume in the window</div><div class="scroll" id="rallies"></div></div>
+    <div class="card"><h3>Price stability</h3><div class="sub" id="stabSub"></div><div class="scroll" style="max-height:none" id="stability"></div></div>
+    <div class="card"><h3>Order book depth now</h3><div class="sub">Dollars needed to move the price 2%, by venue (CoinGecko)</div><div class="scroll" id="book"></div></div>
+  </div>
+</section>
+<section id="supply"><h2>Supply and treasury</h2><p class="jd">Posting: <q>Support token treasury operations, emissions tracking, unlock schedules, and reporting.</q> <q>Partner with leadership on token utility expansion and long-term economic sustainability.</q></p><p class="lead">Where the 115m VVV ever minted sit now, what is issued against what is burned, and the wallets that matter.</p>
+  <div class="card"><h3>Where the tokens are</h3><div class="sub" id="segsub"></div><div class="seg" id="seg"></div><div class="legend" id="segLegend"></div></div>
+  <div class="grid k2" style="margin-top:12px">
+    <div class="card"><div class="head"><div><h3>Issued and burned by month</h3><div class="sub">Thousand VVV. December is 1 to 14.</div></div><button class="tv" data-t="monthT">Table</button></div><div class="legend" id="monthLegend"></div><div id="month"></div><div class="scroll hide" id="monthT"></div></div>
+    <div class="card"><div class="head"><div><h3>Wallets that matter, by month</h3><div class="sub">Thousand VVV at each month start</div></div><button class="tv" data-t="walT">Table</button></div><div class="grid k2" id="wal"></div><div class="scroll hide" id="walT"></div></div>
+  </div>
+</section>
+<section id="checks"><h2>Data checks</h2><p class="jd">Posting: <q>Build internal dashboards and monitoring systems for token supply, circulation, liquidity, and governance participation.</q> <q>Partner with external auditors and security teams to validate protocol safety and economic attack resistance.</q></p><p class="lead">How each number is checked: two independent sources compared row by row, balances replayed against the chain, formulas against stored values. Rows marked with an analysis id were run and reported in that analysis; the desk reran the transfer comparison itself.</p>
+  <div class="card"><div class="scroll" style="max-height:none" id="chkT"></div></div>
+  <h3 style="margin:18px 0 8px;font-size:15px">Against Blockworks and other public sources</h3>
+  <div class="card"><div class="scroll" style="max-height:none" id="outT"></div></div>
+</section>
+<section id="health"><h2>Data health</h2><p class="jd">Posting: <q>Comfortable working with on-chain analytics and data tools.</q> <q>Experience integrating blockchain infrastructure with distributed financial systems at scale.</q></p><p class="lead">What the desk can and cannot see.</p>
+  <div class="grid k2">
+    <div class="card"><h3>Coverage</h3><div id="cov"></div></div>
+    <div class="card"><h3>Largest wallets without a label</h3><div class="sub">Candidates for exchange deposit addresses or market makers</div><div class="scroll" id="unl"></div></div>
+  </div>
+</section>
+<section id="money"><h2>Token and money</h2><p class="jd">Posting: <q>Translate highly technical or economic concepts into clear recommendations for internal stakeholders.</q> <q>Partner with leadership on token utility expansion and long-term economic sustainability.</q></p><p class="lead">How the business pays the token and the token costs the business, per day. Revenue goes out as burns; staking is paid in new VVV, which dilutes holders who do not stake; DIEM is a standing claim on API credit that Venice serves at its own cost. Revenue is founder-stated (24 Nov, unaudited); everything else is measured.</p>
+  <div class="grid k4" id="moneyTiles"></div>
+  <div class="card" style="margin-top:12px"><div id="moneyT"></div></div>
+</section>
+<section id="answers"><h2>Answers from the fleet tickets</h2><p class="jd">Posting: <q>Help leadership make informed decisions around governance proposals, incentive changes, and token strategy.</q> <q>Translate highly technical or economic concepts into clear recommendations for internal stakeholders.</q></p><p class="lead" id="ansLead"></p>
+  <details class="fold"><summary>All analysis answers <span class="small" id="ansCount">click to open; each answer opens on its own</span></summary><div class="card"><div class="scroll" style="max-height:none" id="ansT"></div></div></details>
+</section>
+<section id="role"><h2>The role, line by line</h2><p class="jd">Posting: <q>The ideal person is equally comfortable discussing emissions models and staking mechanics with engineers, analyzing ecosystem health and incentive alignment with leadership, and helping operationalize token programs across the company.</q></p><p class="lead">Every duty in the Token Engineer posting (updated 10 Dec 2026) in its own words, the question it turns into, and what exists today. Exists means a number I can show now. Partly means some numbers but not what the duty asks. Does not exist means nothing.</p>
+  <div class="grid3" id="dayone"></div>
+  <div class="card" style="margin-top:12px"><div class="scroll" style="max-height:none" id="job"></div></div>
+  <div class="card" style="margin-top:12px"><h3>What access costs, by route</h3><div class="sub" id="accessSub"></div><div class="scroll" style="max-height:none" id="access"></div></div>
+  <div class="card" style="margin-top:12px"><h3>Team size</h3><div class="sub">No current figure from Venice itself</div><div id="team"></div></div>
+</section>
+<section id="notes"><h2>Notes for me</h2><p class="jd">Posting: <q>Analyze incentive alignment across users, developers, infrastructure providers, partners, and investors.</q> <q>Support investor, partner, and community conversations related to token design and ecosystem health.</q></p><p class="lead">Questions the desk would put to Venice, from public data. Folded to keep the page short.</p>
+  <button class="tv" id="notesBtn">Show questions</button>
+  <div id="notesBody" class="hide"></div>
+</section>
+</main></div>
+<div id="tip"></div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), NS='http://www.w3.org/2000/svg';
+const el=(t,a={},kids=[])=>{const e=document.createElement(t);for(const k in a){if(k==='text')e.textContent=a[k];else if(k==='cls')e.className=a[k];else e.setAttribute(k,a[k])}for(const c of [].concat(kids))if(c!=null)e.append(c);return e};
+const sv=(t,a={},txt)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;return e};
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const num=(x,d=0)=>x==null||isNaN(x)?'n/a':Number(x).toLocaleString('en-US',{maximumFractionDigits:d,minimumFractionDigits:d});
+const compact=x=>{const a=Math.abs(x);return a>=1e9?num(x/1e9,2)+'bn':a>=1e6?num(x/1e6,a>=1e8?0:1)+'m':a>=1e4?num(x/1e3,0)+'k':a>=1e3?num(x/1e3,1)+'k':num(x,0)};
+const usd=x=>(x<0?'-':'')+'$'+compact(Math.abs(x)), sign=x=>(x>0?'+':x<0?'-':'')+compact(Math.abs(x));
+const short=a=>a?a.slice(0,6)+'…'+a.slice(-4):'';
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],mlab=d=>MON[+d.slice(5,7)-1]+(d.slice(8)==='01'?'':' '+(+d.slice(8)));
+const hhmm=t=>new Date(t*1000).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}), dhm=t=>new Date(t*1000).toLocaleString([],{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'}), TZ=Intl.DateTimeFormat().resolvedOptions().timeZone, lt=t=>new Date(t*1000).toLocaleString([],{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'});
+const tip=$('tip');
+function showTip(ev,rows,title){tip.replaceChildren();if(title)tip.append(el('div',{cls:'small',text:title}));for(const r of rows){const d=el('div');if(r[2]){const k=el('span',{cls:'k'});k.style.background=r[2];d.append(k)}d.append(el('b',{text:r[1]}),document.createTextNode(' '+r[0]));tip.append(d)}tip.style.display='block';const w=tip.offsetWidth,h=tip.offsetHeight;tip.style.left=Math.min(innerWidth-w-8,ev.clientX+14)+'px';tip.style.top=Math.max(8,ev.clientY-h-10)+'px'}
+const hideTip=()=>tip.style.display='none';
+function fold(sum,body,id){const d=el('details',{cls:'row'});d.append(el('summary',{text:sum}),el('div',{text:body,style:'margin-top:4px'}));if(id&&location.hostname!=='127.0.0.1'&&location.hostname!=='localhost')d.append(el('a',{href:'/t/'+id+'.html',text:'Full outcome and evidence',style:'display:inline-block;margin-top:4px'}));return d}
+function table(host,head,rows,numCols=[]){const t=el('table');t.append(el('thead',{},el('tr',{},head.map((h,i)=>el('th',{text:h,cls:numCols.includes(i)?'n':''})))));const b=el('tbody');for(const r of rows)b.append(el('tr',{},r.map((c,i)=>{const td=el('td',{cls:numCols.includes(i)?'n':''});if(c instanceof Node)td.append(c);else td.textContent=c==null?'':c;return td})));t.append(b);host.replaceChildren(t)}
+function addr(a,label){const s=el('span');if(label){s.append(el('span',{text:label}),document.createTextNode(' '))}const l=el('a',{href:'https://basescan.org/address/'+a,target:'_blank',rel:'noopener',cls:'mono',text:short(a)});s.append(l);return s}
+function nice(max){if(max<=0)return 1;const p=Math.pow(10,Math.floor(Math.log10(max))),m=max/p;return (m<=1?1:m<=2?2:m<=3?3:m<=4?4:m<=5?5:m<=6?6:m<=8?8:10)*p}
+function nticks(b){const m=Math.round(b/Math.pow(10,Math.floor(Math.log10(b))));return ({1:5,2:4,3:3,4:4,5:5,6:3,8:4,10:5})[m]||4}
+function bar(x,y,w,h,up,fill){const r=Math.min(4,h,w/2);const d=up?`M${x},${y+h}V${y+r}q0,${-r} ${r},${-r}H${x+w-r}q${r},0 ${r},${r}V${y+h}Z`:`M${x},${y}V${y+h-r}q0,${r} ${r},${r}H${x+w-r}q${r},0 ${r},${-r}V${y}Z`;return sv('path',{d,fill})}
+/* ---- charts ---- */
+function frame(host,H,pad){H=Math.round(H*1.15);host.replaceChildren();const W=Math.max(280,host.clientWidth||520);const s=sv('svg',{viewBox:`0 0 ${W} ${H}`,height:H,role:'img'});host.append(s);return{s,W,H,x0:pad.l,x1:W-pad.r,y0:pad.t,y1:H-pad.b}}
+function yAxis(f,lo,hi,fmt,n=3){for(let i=0;i<=n;i++){const v=lo+(hi-lo)*i/n,y=f.y1-(f.y1-f.y0)*i/n;f.s.append(sv('line',{x1:f.x0,x2:f.x1,y1:y,y2:y,stroke:css(v===0?'--axis':'--grid'),'stroke-width':1}),sv('text',{x:f.x0-6,y:y+4,'text-anchor':'end'},fmt(v)))}}
+function divBars(host,rows,o){ // rows: [{t, pos, neg}] pos up (red), neg down (blue)
+  const f=frame(host,150,{l:44,r:8,t:8,b:20});const m=nice(Math.max(1,...rows.map(r=>Math.max(r.pos,r.neg))));const mid=(f.y0+f.y1)/2,bw=Math.min(18,(f.x1-f.x0)/rows.length-2);
+  for(const v of [m,0,-m]){const y=mid-(v/m)*(mid-f.y0);f.s.append(sv('line',{x1:f.x0,x2:f.x1,y1:y,y2:y,stroke:css(v===0?'--axis':'--grid')}),sv('text',{x:f.x0-6,y:y+4,'text-anchor':'end'},compact(Math.abs(v))))}
+  rows.forEach((r,i)=>{const cx=f.x0+(i+.5)*(f.x1-f.x0)/rows.length;const g=sv('g');
+    const hp=r.pos/m*(mid-f.y0),hn=r.neg/m*(mid-f.y0);
+    if(hp>0.5)g.append(bar(cx-bw/2,mid-hp,bw,hp,true,css('--pos')));
+    if(hn>0.5)g.append(bar(cx-bw/2,mid,bw,hn,false,css('--neg')));
+    const hit=sv('rect',{x:cx-(f.x1-f.x0)/rows.length/2,y:f.y0,width:(f.x1-f.x0)/rows.length,height:f.y1-f.y0,fill:'transparent'});
+    hit.addEventListener('pointermove',e=>showTip(e,[[o.posName,num(r.pos)+' VVV',css('--pos')],[o.negName,num(r.neg)+' VVV',css('--neg')],['net',sign(r.pos-r.neg)+' VVV']],hhmm(r.t)+' to '+hhmm(r.t+3600)+' UTC'));hit.addEventListener('pointerleave',hideTip);g.append(hit);f.s.append(g);
+    if(i%4===0)f.s.append(sv('text',{x:cx,y:f.H-5,'text-anchor':'middle'},hhmm(r.t)))});
+}
+function line(host,pts,o){ // pts:[{x:label,y}], o:{fmt, color, H, area, dots, step, marks:[i], dashedFrom}
+  const f=frame(host,o.H||150,{l:o.l||44,r:o.r||14,t:10,b:20});if(!pts.length)return;const ys=pts.map(p=>p.y),lo=o.zero?0:Math.min(...ys),hi=Math.max(...ys);const span=(hi-lo)||Math.abs(hi)||1;let a,b,n;if(o.zero){a=0;b=nice(hi);n=nticks(b)}else{const st=nice(span/3);a=Math.floor(lo/st)*st;b=Math.ceil(hi/st)*st;if(b===a)b=a+st;n=Math.round((b-a)/st)}
+  const X=i=>pts.length===1?(f.x0+f.x1)/2:f.x0+i*(f.x1-f.x0)/(pts.length-1),Y=v=>f.y1-(v-a)/(b-a)*(f.y1-f.y0);yAxis(f,a,b,o.fmt,n);
+  const seg=(from,to,dash)=>{let d='';for(let i=from;i<=to;i++){if(i===from)d+=`M${X(i)},${Y(pts[i].y)}`;else d+=o.step?`H${X(i)}V${Y(pts[i].y)}`:`L${X(i)},${Y(pts[i].y)}`}const p=sv('path',{d,fill:'none',stroke:css(o.color||'--s1'),'stroke-width':2,'stroke-linejoin':'round','stroke-linecap':'round'});if(dash)p.setAttribute('stroke-dasharray','5 4');f.s.append(p)};
+  const cut=o.dashedFrom??pts.length-1;if(o.area){let d=`M${X(0)},${f.y1}`;pts.forEach((p,i)=>d+=`L${X(i)},${Y(p.y)}`);d+=`L${X(pts.length-1)},${f.y1}Z`;f.s.append(sv('path',{d,fill:css('--wash')}))}
+  seg(0,cut);if(cut<pts.length-1)seg(cut,pts.length-1,true);
+  if(o.dots)pts.forEach((p,i)=>f.s.append(sv('circle',{cx:X(i),cy:Y(p.y),r:3.5,fill:css(o.color||'--s1'),stroke:css('--surface'),'stroke-width':2})));
+  const every=Math.ceil(pts.length/(o.ticks||6));pts.forEach((p,i)=>{if(i%every===0&&(pts.length-1-i>=every/2||i===pts.length-1)||i===pts.length-1&&pts.length<40)f.s.append(sv('text',{x:X(i),y:f.H-5,'text-anchor':i===0?'start':i===pts.length-1?'end':'middle'},p.x))});
+  const last=pts[pts.length-1];if(o.endLabel!==false)f.s.append(sv('text',{x:X(pts.length-1)-2,y:(o.endAbove?Y(Math.max(...pts.slice(-o.endAbove).map(p=>p.y))):Y(last.y))-(o.endAbove?14:8),'text-anchor':'end',class:'strong'},o.endText||o.fmt(last.y)));
+  const ch=sv('line',{y1:f.y0,y2:f.y1,stroke:css('--axis'),visibility:'hidden'});f.s.append(ch);const hit=sv('rect',{x:f.x0,y:f.y0,width:f.x1-f.x0,height:f.y1-f.y0,fill:'transparent'});
+  hit.addEventListener('pointermove',e=>{const r=f.s.getBoundingClientRect(),px=(e.clientX-r.left)/r.width*f.W;let i=Math.round((px-f.x0)/(f.x1-f.x0)*(pts.length-1));i=Math.max(0,Math.min(pts.length-1,i));ch.setAttribute('x1',X(i));ch.setAttribute('x2',X(i));ch.setAttribute('visibility','visible');showTip(e,[[o.name||'',o.fmt(pts[i].y),css(o.color||'--s1')]].concat(pts[i].extra||[]),pts[i].tip||pts[i].x)});
+  hit.addEventListener('pointerleave',()=>{ch.setAttribute('visibility','hidden');hideTip()});f.s.append(hit);
+}
+function stackTotal(host,rows,keys,o){ // stacked bars per row plus the total as a line on top
+  const f=frame(host,o.H||210,{l:48,r:56,t:14,b:20});const m=nice(Math.max(...rows.map(r=>r.total)));yAxis(f,0,m,o.fmt,nticks(m));
+  const slot=(f.x1-f.x0)/rows.length,bw=Math.max(2,Math.min(16,slot-2)),Y=v=>f.y1-v/m*(f.y1-f.y0);let d='';
+  rows.forEach((r,i)=>{let y=f.y1;const cx=f.x0+(i+.5)*slot;keys.forEach((k,j)=>{const h=r[k.key]/m*(f.y1-f.y0);if(h>0.6)f.s.append(sv('rect',{x:cx-bw/2,y:y-h+(j?1:0),width:bw,height:Math.max(0.5,h-(j?1:0)),fill:css(k.color)}));y-=h});
+    d+=(i?'L':'M')+cx+','+Y(r.total);
+    const hit=sv('rect',{x:cx-slot/2,y:f.y0,width:slot,height:f.y1-f.y0,fill:'transparent'});hit.addEventListener('pointermove',e=>showTip(e,[['Total',o.fmt(r.total),css('--ink')]].concat(keys.slice().reverse().map(k=>[k.name,o.fmt(r[k.key])+' ('+num(100*r[k.key]/r.total,0)+'%)',css(k.color)])).concat([['price','$'+num(r.price,2)]]),r.tip));hit.addEventListener('pointerleave',hideTip);f.s.append(hit);
+    if(i%Math.ceil(rows.length/8)===0)f.s.append(sv('text',{x:cx,y:f.H-5,'text-anchor':'middle'},r.x))});
+  f.s.insertBefore(sv('path',{d,fill:'none',stroke:css('--ink'),'stroke-width':2,'stroke-linejoin':'round','pointer-events':'none'}),f.s.querySelector('rect[fill=transparent]'));
+  const last=rows[rows.length-1];f.s.append(sv('text',{x:f.x1+4,y:Y(last.total)+4,'text-anchor':'start',class:'strong'},o.fmt(last.total)));
+}
+function stacked(host,rows,keys,o){ // rows:[{x, k1, k2..}]
+  const f=frame(host,o.H||190,{l:44,r:8,t:8,b:20});const m=nice(Math.max(...rows.map(r=>keys.reduce((s,k)=>s+r[k.key],0))));yAxis(f,0,m,o.fmt,nticks(m));
+  const slot=(f.x1-f.x0)/rows.length,bw=Math.max(2,Math.min(18,slot-2));
+  rows.forEach((r,i)=>{let y=f.y1;const cx=f.x0+(i+.5)*slot;keys.forEach((k,j)=>{const h=r[k.key]/m*(f.y1-f.y0);if(h>0.6){f.s.append(sv('rect',{x:cx-bw/2,y:y-h+(j?1:0),width:bw,height:Math.max(0.5,h-(j?1:0)),fill:css(k.color)}))}y-=h});
+    const hit=sv('rect',{x:cx-slot/2,y:f.y0,width:slot,height:f.y1-f.y0,fill:'transparent'});hit.addEventListener('pointermove',e=>showTip(e,keys.map(k=>[k.name,o.fmt(r[k.key]),css(k.color)]).concat(r.extra||[]),r.tip||r.x));hit.addEventListener('pointerleave',hideTip);f.s.append(hit);
+    if(i%(o.every||Math.ceil(rows.length/8))===0)f.s.append(sv('text',{x:cx,y:f.H-5,'text-anchor':'middle'},r.x))});
+}
+function grouped(host,rows,keys,o){const f=frame(host,o.H||190,{l:44,r:8,t:8,b:20});const m=nice(Math.max(...rows.flatMap(r=>keys.map(k=>r[k.key]))));yAxis(f,0,m,o.fmt,nticks(m));const slot=(f.x1-f.x0)/rows.length,bw=Math.min(14,(slot-6)/keys.length);
+  rows.forEach((r,i)=>{const cx=f.x0+(i+.5)*slot;keys.forEach((k,j)=>{const h=r[k.key]/m*(f.y1-f.y0),x=cx-(keys.length*bw+(keys.length-1)*2)/2+j*(bw+2);f.s.append(sv('path',{d:`M${x},${f.y1}V${f.y1-h+Math.min(3,h)}q0,-${Math.min(3,h)} ${Math.min(3,bw/2)},-${Math.min(3,h)}H${x+bw-Math.min(3,bw/2)}q${Math.min(3,bw/2)},0 ${Math.min(3,bw/2)},${Math.min(3,h)}V${f.y1}Z`,fill:css(k.color)}))});
+    const hit=sv('rect',{x:cx-slot/2,y:f.y0,width:slot,height:f.y1-f.y0,fill:'transparent'});hit.addEventListener('pointermove',e=>showTip(e,keys.map(k=>[k.name,o.fmt(r[k.key]),css(k.color)]).concat(r.extra||[]),r.tip||r.x));hit.addEventListener('pointerleave',hideTip);f.s.append(hit);f.s.append(sv('text',{x:cx,y:f.H-5,'text-anchor':'middle'},r.x))});
+}
+function hbars(host,rows,o){ // rows:[{name,v,tip}]
+  const H=Math.round((rows.length*30+6)/1.15),f=frame(host,H,{l:o.l||170,r:o.r||60,t:2,b:2});const m=Math.max(...rows.map(r=>Math.abs(r.v)),1e-9);const neg=rows.some(r=>r.v<0),zero=neg?(f.x0+f.x1)/2:f.x0,full=neg?(f.x1-f.x0)/2:(f.x1-f.x0);
+  rows.forEach((r,i)=>{const y=6+i*30,w=Math.abs(r.v)/m*full;f.s.append(sv('text',{x:f.x0-8,y:y+12,'text-anchor':'end'},r.name));
+    const x=r.v<0?zero-w:zero;if(w>0.5)f.s.append(sv('rect',{x,y,width:w,height:19,rx:3,fill:css(r.color||(o.diverge?(r.v>0?'--pos':'--neg'):'--s1'))}));
+    f.s.append(sv('text',neg?{x:f.x1+56,y:y+12,'text-anchor':'end',class:'strong'}:{x:zero+w+5,y:y+12,'text-anchor':'start',class:'strong'},r.label||o.fmt(r.v)));
+    const hit=sv('rect',{x:0,y:y-4,width:f.W,height:24,fill:'transparent'});hit.addEventListener('pointermove',e=>showTip(e,[[r.name,o.fmt(r.v)]].concat(r.extra||[])));hit.addEventListener('pointerleave',hideTip);f.s.append(hit)});
+  if(neg)f.s.append(sv('line',{x1:zero,x2:zero,y1:0,y2:H,stroke:css('--axis')}));
+}
+function spark(vals){const W=90,H=22,lo=Math.min(...vals),hi=Math.max(...vals),s=sv('svg',{viewBox:`0 0 ${W} ${H}`,width:W,height:H});s.style.width=W+'px';let d='';vals.forEach((v,i)=>{d+=(i?'L':'M')+(2+i*(W-4)/(vals.length-1))+','+(H-3-(hi>lo?(v-lo)/(hi-lo):.5)*(H-6))});s.append(sv('path',{d,fill:'none',stroke:css('--s1'),'stroke-width':1.5}));return s}
+const TILE_SRC={"Price":[["Coinbase ticker","https://api.exchange.coinbase.com/products/VVV-USD/ticker"],["CoinGecko (24h, 7d)","https://api.coingecko.com/api/v3/coins/venice-token?localization=false&tickers=false&community_data=false&developer_data=false"],["code","code/collector.py.html#poll_perps"]],"Market cap":[["CoinGecko","https://api.coingecko.com/api/v3/coins/venice-token?localization=false&tickers=false&community_data=false&developer_data=false"],["code","code/collector.py.html#poll_slow"]],"Net flow to market, 24 hours":[["VVV transfers on Base","https://basescan.org/token/0xacfe6019ed1a7dc6f7b508c02d1b04ec88cc21bf"],["wallet labels","code/labels.json.html"],["code","code/collector.py.html#ingest"]],"Issued against burned, 24 hours":[["staking rate","https://basescan.org/address/0x321b7ff75154472b18edb199033ff4d116f340ff#readProxyContract"],["burns","https://basescan.org/token/0xacfe6019ed1a7dc6f7b508c02d1b04ec88cc21bf?a=0x0000000000000000000000000000000000000000"],["code","code/collector.py.html#poll_slow"],["burns code","code/collector.py.html#ingest"]],"Staked":[["staking contract","https://basescan.org/address/0x321b7ff75154472b18edb199033ff4d116f340ff#readProxyContract"],["code","code/collector.py.html#poll_slow"]],"Staker yield":[["staking rate","https://basescan.org/address/0x321b7ff75154472b18edb199033ff4d116f340ff#readProxyContract"],["code","code/collector.py.html#poll_slow"],["steps: Venice announcement, not on chain",null]],"Futures open interest":[["Binance","https://fapi.binance.com/fapi/v1/openInterest?symbol=VVVUSDT"],["Bybit","https://api.bybit.com/v5/market/tickers?category=linear&symbol=VVVUSDT"],["OKX","https://www.okx.com/api/v5/public/open-interest?instType=SWAP&instId=VVV-USDT-SWAP"],["Hyperliquid","https://app.hyperliquid.xyz/trade/VVV"],["code","code/collector.py.html#poll_perps"]],"Depth within 2%":[["CoinGecko tickers","https://api.coingecko.com/api/v3/coins/venice-token/tickers?depth=true&order=volume_desc"],["code","code/collector.py.html#poll_slow"]]};
+const chk=id=>{const v=(S.verify||{})[id];return v?({confirmed:'Confirmed',partly:'Partly confirmed',disputed:'Disputed',unproved:'Could not be checked'}[v.v]||v.v):'No independent check yet'};const chkNote=id=>{const v=(S.verify||{})[id];return v?` [Check, ${v.at}, ${v.by}: ${v.note}]`:''};
+
+const CTL=[
+ ['Owner Safe','0x2d8cb8dc596dad0e1e34e2042e7ae6df93b11524','4 of 6 signers',true,'none','Upgrade the staking contract to any code (so mint VVV without limit), set the emission rate, the Venice treasury share and the cooldowns, administer DIEM, own the Oracle',(a,P,W)=>`${compact(L.chain.staked)} VVV staked (${usd0(L.chain.staked*P())}) plus unlimited mint; holds ${compact(W(a))} VVV`],
+ ['Emergency Safe','0xc61d04e9c61dc4a069aed2ab5e9593ff8369aa7f','1 of 1: one EOA (0x2a59205c)',true,'none (emergency path)','On the timelock: execute without the delay, remove the owner Safe as proposer and canceller, set the delay to 0',()=>'Today the pilot only (no market value); the timelock names staking, VVV and DIEM as future targets'],
+ ['Timelock','0xa4cd31d20f2392845767aced2db6bb68c3507db9','proposed by either Safe, executed by anyone',true,'600 s (source comment says 72 h)','Pilot token and proxy since November 2026',()=>'Pilot only'],
+ ['Second Safe','0x4665883f3adb708f301ba75764d39ad0cd2a4d84','3 of 6 (same six signers)',true,'none','Move treasury VVV; sent the 2m VVV market maker loan in Jan 2025',(a,P,W)=>`${compact(W(a))} VVV (${usd0(W(a)*P())})`],
+ ['Burn bot','0xe3157fc487c8d17bc4e7dc09c8186df657f682e7','one EOA',true,'none','Buys VVV with USDC and sends it to the zero address',()=>'Its USDC float between top ups'],
+ ['Oracle relayer','address in RISK-6','one EOA',true,'none','Writes the utilization value the 2025 treasury share rule reads (last update 30 Jun 2026)',()=>'Input to the treasury share'],
+];
+function renderCtl(){const H=$('ctlMap');if(!H||!L||!L.chain)return;const P=()=>(L.perp_now&&L.perp_now.price)||L.market.price,W=a=>(L.chain.wallets||{})[a]||0;window.usd0=v=>'$'+compact(v);
+  const kids=['Key','','Delay','','Can do','','At stake'].map(t=>el('div',{cls:'hd',text:t}));
+  CTL.forEach(([n,a,th,one,delay,can,stake])=>{const link=a.startsWith('0x')?el('a',{href:'https://basescan.org/address/'+a,target:'_blank',rel:'noopener',text:a.slice(0,6)+'\u2026'+a.slice(-4)}):el('span',{text:a});
+    kids.push(el('div',{cls:'bx'+(/^1 of 1|one EOA/.test(th)?' bad':'')},[el('b',{text:n}),el('span',{text:th+' \u00b7 '}),link]),el('div',{cls:'ar',text:'\u2192'}),
+      el('div',{cls:'bx'+(/^none/.test(delay)?' bad':/^600 s/.test(delay)?' warn':' ok')},[el('b',{text:delay})]),el('div',{cls:'ar',text:'\u2192'}),el('div',{cls:'bx'},[el('span',{text:can})]),el('div',{cls:'ar',text:'\u2192'}),
+      el('div',{cls:'bx'},[el('span',{text:stake(a,P,W)})]))});H.replaceChildren(...kids)}
+function tile(label,value,note){const src=TILE_SRC[label];const kids=[el('div',{cls:'label',text:label}),(()=>{const [a,b]=String(value).split(' \u00b7 ');const v=el('div',{cls:'value',text:a});if(b)v.append(el('span',{cls:'usd',text:b}));return v})(),el('div',{cls:'note',text:note||''})];if(src){const d=el('div',{cls:'src'},[el('span',{text:'Source: '})]);src.forEach(([t,h],i)=>{if(i)d.append(' \u00b7 ');d.append(h?el('a',{href:h,target:'_blank',rel:'noopener',text:t}):el('span',{text:t}))});d.append(' \u00b7 ',el('a',{href:'data/live.json',target:'_blank',text:'raw data'}));kids.push(d)}return el('div',{cls:'card tile'},kids)}
+function legend(host,items){host.replaceChildren(...items.map(([n,c])=>{const s=el('span');const i=el('i');i.style.background=css(c);s.append(i,document.createTextNode(n));return s}))}
+document.addEventListener('click',e=>{const b=e.target.closest('button.tv');if(b){const t=$(b.dataset.t);t.classList.toggle('hide');b.textContent=t.classList.contains('hide')?'Table':'Hide table'}});
+/* ---- render ---- */
+let L=null,S=null;
+function hours(){const F=L.fields,ix=Object.fromEntries(F.map((f,i)=>[f,i+1]));const now=L.updated,start=(now-now%3600)-23*3600;const hs=[];for(let i=0;i<24;i++)hs.push(Object.assign({t:start+i*3600},Object.fromEntries(F.map(f=>[f,0]))));
+  for(const b of L.buckets){const i=Math.floor((b[0]-start)/3600);if(i>=0&&i<24)for(const f of F)hs[i][f]+=b[ix[f]]}return hs}
+function renderLive(){if(!L)return;const c=L.chain||{},m=L.market||{},p=L.perp_now||{},price=p.price||m.price;const hs=hours();const tot=k=>hs.reduce((s,h)=>s+h[k],0);
+  const age=Math.round(Date.now()/1000-L.updated);$('stat').textContent=`updated ${age<90?age+'s':Math.round(age/60)+' min'} ago · block ${num(L.head_block)}`;$('dot').style.background=css(age<180?'--good':age<900?'--warn':'--crit');
+  const cexNet=tot('cex_in')-tot('cex_out'),dexNet=tot('dex_in')-tot('dex_out'),press=cexNet+dexNet;const book=L.book?L.book.venues:[];const up=book.reduce((s,v)=>s+v.up,0),dn=book.reduce((s,v)=>s+v.dn,0);
+  const yieldNow=c.rate_per_year/c.staked*100,emDay=c.rate_per_year/365,oi=p.oi||0;
+  try{const REV=200e6/365,bd=(typeof S!=='undefined'&&S&&S.burn_usd_day)||0,emUsd=emDay*price,dm=c.diem||0,netV=emDay-(price?bd/price:0),usd=v=>'$'+compact(v),pc=v=>(v*100).toFixed(1)+'%';
+    $('moneyTiles').replaceChildren(tile('Revenue a day',usd(REV),'$200m a year, founder-stated 24 Nov'),tile('Burned a day',usd(bd),pc(bd/REV)+' of revenue, bot 30-day average'),tile('Emissions a day',usd(emUsd),num(Math.round(emDay))+' new VVV at $'+price.toFixed(2)),tile('DIEM credit a day',usd(dm),pc(dm/REV)+' of revenue at most, at list price'));
+    table($('moneyT'),['Flow','A day','A year','How it links token and money','Source'],[
+      ['Revenue',usd(REV),usd(REV*365),'Subscriptions and API credits, paid in dollars and crypto','founder posts, unaudited'],
+      ['Burns (bot only)',usd(bd),usd(bd*365),'Revenue buys VVV on Aerodrome and burns it: '+pc(bd/REV)+' of revenue. Discretionary burns come on top ($535k on 7 Dec)','chain, burn bot'],
+      ['Emissions to stakers',usd(emUsd),usd(emUsd*365),num(Math.round(emDay))+' new VVV a day; paid by dilution, not by Venice. About 12.6% of it reaches Venice (treasury share plus its own stake)','chain, staking contract'],
+      ['Net new VVV',num(Math.round(netV))+' VVV',num(Math.round(netV*365))+' VVV','Emissions minus bot burns: supply shrinks only when burns pass '+usd(emUsd)+' a day ('+pc(emUsd/REV)+' of revenue)','derived'],
+      ['DIEM credit',usd(dm),usd(dm*365),num(Math.round(dm))+' DIEM, each $1 of API credit a day for as long as it is staked: a cost Venice serves at its own compute price','chain, DIEM contract'],
+    ]);}catch(e){console.error('money',e)}
+  $('tiles').replaceChildren(
+    tile('Price','$'+num(price,2),m.ch24!=null?`${m.ch24>0?'+':''}${num(m.ch24,1)}% in 24 hours, ${m.ch7>0?'+':''}${num(m.ch7,1)}% in 7 days`:''),
+    tile('Market cap',usd(m.mcap),`circulating ${compact(m.circ)} VVV; fully diluted ${usd(m.fdv)}`),
+    tile('Net flow to market, 24 hours',sign(press)+' VVV \u00b7 '+usd(Math.abs(press)*price),`${press<0?'More VVV was bought than sold':'More VVV was sold than bought'} (${usd(Math.abs(press)*price)}). Exchanges ${sign(cexNet)}, DEX pools ${sign(dexNet)}`),
+    tile('Issued against burned, 24 hours',num(emDay)+' / '+num(tot('burned'))+' VVV \u00b7 '+usd(emDay*price)+' / '+usd(tot('burned')*price),`Burns covered ${num(100*tot('burned')/emDay)}% of issuance`),
+    tile('Staked',compact(c.staked)+' VVV \u00b7 '+usd(c.staked*price),`${num(100*c.staked/(c.supply-c.burned),1)}% of supply; 24h: +${compact(tot('staked'))} staked, ${compact(tot('unstake_req'))} asked to leave`),
+    tile('Staker yield',num(yieldNow,1)+'%',`at ${compact(c.rate_per_year)} a year; ${num(1e6/c.staked*100,1)}% once the rate is 1.0m on 5 Mar 2027 (1.8m on 5 Jan, 1.5m on 5 Feb)`),
+    tile('Futures open interest',usd(oi),`${num(100*oi/(m.mcap||1),1)}% of market cap, four venues`),
+    tile('Depth within 2%',usd(up)+' / '+usd(dn),`to push up / down, ${book.length} venues`));
+  try{renderCtl()}catch(e){console.error('ctl',e)}
+  // alerts
+  const al=[];const A=(lvl,txt)=>al.push([lvl,txt]);
+  if(c.rate_per_year)A(Math.abs(c.rate_per_year-2e6)<1?'info':'warn',`Emission rate on chain is ${compact(c.rate_per_year)} VVV a year. Next announced step: 1.8m on 5 Jan 2027.`);
+  const st24=tot('staked')-tot('unstake_req');A(st24<-20000?'warn':'ok',`Staking, 24 hours: ${compact(tot('staked'))} staked against ${compact(tot('unstake_req'))} unstake requests (net ${sign(st24)} VVV).`);
+  A(press>50000?'warn':'ok',`Net flow to market, 24 hours: ${sign(press)} VVV (${usd(press*price)}), against ${usd(dn)} of bids within 2%.`);
+  if(L.morpho&&L.morpho.positions.length){const P=L.morpho.positions,t=P.reduce((s,x)=>s+x.vvv,0),top=P[0];A(top.liq>price*0.75?'warn':'info',`Morpho: ${compact(t)} VVV posted against ${usd(P.reduce((s,x)=>s+x.borrowed,0))} of loans. The largest borrower holds ${num(100*P.filter(x=>x.addr===top.addr).reduce((s,x)=>s+x.vvv,0)/t)}% and is liquidated near $${num(top.liq,2)} (${num(100*(top.liq/price-1))}% from here).`)}
+  if(p.venues){const fs=Object.entries(p.venues).filter(([k,v])=>v.funding!=null).map(([k,v])=>v.funding);const mx=Math.max(...fs);A(mx>0.0005?'warn':'info',`Futures funding is ${num(mx*100,3)}% per 8 hours at most. High positive funding means leveraged buyers are paying to stay long.`)}
+  try{const LS=L.ls&&L.ls.venues;if(LS){const pc1=x=>num(100*x,0)+'%';const H=L.ls_hist||[];const old=H.find(r=>r[0]>=L.ls.t-86400-600);
+    const parts=Object.entries(LS).map(([k,v])=>`${k} ${pc1(v.acct)}`+(v.top!=null?` (top traders' positions ${pc1(v.top)})`:''));
+    const ch=old&&old[1]?`; Binance 24 hours ago ${pc1(old[1])}`:'';
+    $('lsNow').textContent=`Share of accounts net long: ${parts.join(', ')}${ch}. Every long has a matching short, so open interest itself is never one sided; these venue ratios show which side most accounts hold.`;
+    const ms=Object.values(LS).flatMap(v=>[v.acct].concat(v.top!=null?[v.top]:[]));const hi=ms.filter(x=>x>=0.65).length,lo=ms.filter(x=>x<=0.35).length;
+    if(hi>=2)A('warn',`One-sided longs: ${hi} of ${ms.length} venue ratios show 65% or more of accounts net long (${parts.join(', ')}). Crowded longs raise the risk of a long squeeze on a fall.`);
+    else if(lo>=2)A('warn',`One-sided shorts: ${lo} of ${ms.length} venue ratios show 65% or more of accounts net short (${parts.join(', ')}). Crowded shorts raise the risk of a short squeeze on a rise.`);
+    else A('info',`Futures positioning is balanced: share of accounts net long ${parts.join(', ')}.`);}}catch(e){console.error('ls',e)}
+  if(c.diem)A(c.diem>39000?'warn':'info',`DIEM supply is ${num(c.diem)} of the 40,000 target (${num(c.diem/400,1)}%).`);
+  if(tot('venice_out')>0)A('warn',`Venice wallets sent out ${compact(tot('venice_out'))} VVV in 24 hours.`);else A('ok','Venice wallets sent out no VVV in 24 hours.');
+  $('alerts').replaceChildren(...al.map(([l,t])=>el('div',{cls:'alert'},[el('i',{text:l==='warn'?'▲':l==='ok'?'✓':'•'}),el('span',{text:(l==='warn'?'Watch: ':'')+t})])));
+  [...$('alerts').querySelectorAll('.alert i')].forEach((i,k)=>i.style.color=css(al[k][0]==='warn'?'--serious':al[k][0]==='ok'?'--good':'--ink2'));
+  // flow charts
+  const defs=[['Exchanges','Deposits to and withdrawals from labelled exchange wallets','cex_in','cex_out','deposited','withdrawn'],['DEX pools','VVV sold into and bought out of Base pools','dex_in','dex_out','sold','bought'],
+    ['Staking','Unstake requests against new stakes','unstake_req','staked','asked to unstake','staked'],['Rewards and burns','Rewards claimed by stakers against VVV burned','claimed','burned','claimed','burned']];
+  {const w=$('flowWin');if(w&&hs.length)w.textContent=`Window: ${lt(hs[0].t)} to ${lt(L.updated)}, your time zone (${TZ}). One bar per hour.`;}
+  const fc=$('flowcharts');if(!fc.children.length)defs.forEach((d,i)=>fc.append(el('div',{cls:'card'},[el('h3',{text:d[0]}),el('div',{cls:'sub',id:'fs'+i}),el('div',{id:'fc'+i})])));
+  defs.forEach((d,i)=>{$('fs'+i).textContent=`${d[1]}. 24 hours: ${compact(tot(d[2]))} ${d[4]}, ${compact(tot(d[3]))} ${d[5]}, net ${sign(tot(d[2])-tot(d[3]))} VVV`;divBars($('fc'+i),hs.map(h=>({t:h.t,pos:h[d[2]],neg:h[d[3]]})),{posName:d[4],negName:d[5]})});
+  table($('large'),['Time','VVV','Dollars','What','From','To'],L.large.slice(0,40).map(x=>[dhm(x.t),num(x.amt),usd(x.amt*price),x.kind,addr(x.frm,x.frm_label),addr(x.to,x.to_label)]),[1,2]);
+  if(L.exchanges_24h.length)hbars($('exnet'),L.exchanges_24h.map(e=>({name:e.name,v:e.net,extra:[['',usd(e.net*price)]]})),{fmt:v=>sign(v),diverge:true,l:110});
+  // sellers
+  const tags=x=>[x.unstaked>0?`unstaked ${compact(x.unstaked)}`:'',x.claimed>0?`claimed ${compact(x.claimed)}`:'',x.vested>0?`vested ${compact(x.vested)}`:'',x.staked>0?`staked ${compact(x.staked)}`:'',x.bought_dex>500&&x.to_cex>500?'bought on DEX, sent to exchange: looks like arbitrage':'',x.from_cex>500&&x.sold_dex>500?'withdrew from exchange, sold on DEX: looks like arbitrage':''].filter(Boolean).join(', ');
+  const sum=(a,k)=>a.reduce((s,x)=>s+x[k],0);
+  $('sellsub').textContent=`${L.n_sellers} wallets were net sellers. Top 30 sold ${compact(sum(L.sellers,'net'))} VVV net: ${compact(sum(L.sellers,'sold_dex'))} on DEX, ${compact(sum(L.sellers,'to_cex'))} to exchanges.`;
+  $('buysub').textContent=`${L.n_buyers} wallets were net buyers. Top 30 took ${compact(-sum(L.buyers,'net'))} VVV net: ${compact(sum(L.buyers,'bought_dex'))} from DEX, ${compact(sum(L.buyers,'from_cex'))} out of exchanges.`;
+  table($('sell'),['Wallet','Net sold','Dollars','On DEX','To exchange','Also'],L.sellers.map(x=>[addr(x.addr),num(x.net),usd(x.net*price),num(x.sold_dex-x.bought_dex),num(x.to_cex-x.from_cex),tags(x)]),[1,2,3,4]);
+  table($('buy'),['Wallet','Net bought','Dollars','From DEX','From exchange','Also'],L.buyers.map(x=>[addr(x.addr),num(-x.net),usd(-x.net*price),num(x.bought_dex-x.sold_dex),num(x.from_cex-x.to_cex),tags(x)]),[1,2,3,4]);
+  // book
+  table($('book'),['Venue','Type','24h volume','To push up 2%','To push down 2%'],book.slice(0,25).map(v=>[v.name,v.type,usd(v.vol),usd(v.up),usd(v.dn)]),[2,3,4]);
+  // supply segments
+  if(c.supply){const W=c.wallets,safe=W['0x2d8cb8dc596dad0e1e34e2042e7ae6df93b11524']||0,v2=W['0x4665883f3adb708f301ba75764d39ad0cd2a4d84']||0,venice=safe+v2+c.venice_staked,queue=c.staking_contract_vvv-c.staked,ex=c.exchanges_total,others=c.staked-c.venice_staked;
+    const parts=[['Burned',c.burned,'--s1'],['Venice wallets',venice,'--s2'],['Staked by others',others,'--s3'],['Leaving staking (7-day wait)',queue,'--s4'],['Labelled exchanges',ex,'--s5'],['Everything else',c.supply-c.burned-venice-others-queue-ex,'--s6']];
+    $('segsub').textContent=`${compact(c.supply)} VVV minted in total. ${compact(c.supply-c.burned)} exist today. The second Venice wallet (${compact(v2)}) is inferred, not confirmed.`;
+    $('seg').replaceChildren(...parts.map(([n,v,col])=>{const d=el('div',{text:v/c.supply>0.05?compact(v):''});d.style.flex=String(v);d.style.background=css(col);if(col==='--s4')d.style.color='#0b0b0b';d.addEventListener('pointermove',e=>showTip(e,[[n,compact(v)+' VVV'],['of all minted',num(100*v/c.supply,1)+'%']]));d.addEventListener('pointerleave',hideTip);return d}));
+    legend($('segLegend'),parts.map(([n,v,col])=>[`${n} ${compact(v)}`,col]))}
+  // cuts table
+  const rows=[[2e6,'On chain now'],[1.8e6,'5 Jan 2027'],[1.5e6,'5 Feb 2027'],[1e6,'5 Mar 2027']].map(([r,w])=>[w,compact(r),num(r/c.staked*100,1)+'%',usd(r*price),usd(10000*r/c.staked*price),num(100*r/(c.supply-c.burned),2)+'%']);
+  table($('cuts'),['Step','VVV a year','Yield','All stakers, a year','10,000 VVV earns','Inflation'],rows,[1,2,3,4,5]);
+  // perps
+  if(p.venues){$('perps').replaceChildren(...['Binance','Bybit','OKX','Hyperliquid'].filter(k=>p.venues[k]).map(k=>{const v=p.venues[k];return tile(k+' futures',usd(v.oi),`open interest; 24h volume ${usd(v.vol24)}; funding ${num(v.funding*100,3)}% per 8h`)}));
+    const pts=L.perps.map(r=>({x:hhmm(r[0]),y:r[2]/1e6,tip:dhm(r[0])+' UTC',extra:[['Binance',usd(r[3])],['Bybit',usd(r[4])],['OKX',usd(r[5])],['Hyperliquid',usd(r[6])],['price','$'+num(r[1],2)]]}));(()=>{const V=[['Binance','--vbn',3],['Bybit','--vby',4],['OKX','--vok',5],['Hyperliquid','--vhl',6]];const P=L.perps;if(!P.length)return;
+      const span=P[P.length-1][0]-P[0][0],step=Math.max(900,Math.ceil(span/96/900)*900),bins=new Map();P.forEach(r=>bins.set(Math.floor(r[0]/step),r));
+      const rows=[...bins.values()].map(r=>{const o={x:hhmm(r[0]),tip:dhm(r[0])+' UTC',total:V.reduce((s,v)=>s+r[v[2]],0)/1e6,price:r[1]};V.forEach(v=>o[v[0]]=r[v[2]]/1e6);return o});
+      legend($('oiLegend'),V.map(v=>[v[0],v[1]]).concat([['Total','--ink']]));stackTotal($('oi'),rows,V.map(v=>({key:v[0],name:v[0],color:v[1]})),{fmt:v=>'$'+num(v,1)+'m',step})})()}
+  // morpho
+  if(L.morpho){const P=L.morpho.positions,t=P.reduce((s,x)=>s+x.vvv,0);$('ladsub').textContent=`VVV that becomes liquidatable at each fall from $${num(price,2)}, its dollar value at that price, and the loans behind those positions. ${compact(t)} VVV (${usd(t*price)}) is posted in total.`;
+    hbars($('ladder'),[5,10,15,20,25,30,35,40,45,50].map(d=>{const px=price*(1-d/100),v=P.filter(x=>x.liq>=px).reduce((s,x)=>s+x.vvv,0);const debt=P.filter(x=>x.liq>=px).reduce((s,x)=>s+x.borrowed,0);return{name:`-${d}%  ($${num(px,2)})`,v,label:v?`${compact(v)} VVV \u00b7 ${usd(v*px)} \u00b7 loans ${usd(debt)}`:'0 VVV',extra:[['at that price',usd(v*px)],['debt repaid',usd(debt)]]}}),{fmt:v=>compact(v)+' VVV',l:110,r:250});
+    table($('morpho'),['Borrower','VVV posted','Worth','Borrowed','Loan','Loan to value','Liquidated near','Fall needed'],P.slice(0,15).map(x=>[addr(x.addr),num(x.vvv),usd(x.vvv*price),usd(x.borrowed),x.loan,num(100*x.borrowed/(x.vvv*price))+'%','$'+num(x.liq,2),num(100*(x.liq/price-1))+'%']),[1,2,3,5,6,7])}
+  // health
+  const lab=tot('labelled')/Math.max(1,tot('volume'));const cov=[['Last update',new Date(L.updated*1000).toISOString().replace('T',' ').slice(0,19)+' UTC'],['Transactions read, 24 hours',num(tot('n'))],['Net VVV moved, 24 hours',compact(tot('volume'))+' VVV'],['Of which touching a labelled address',num(lab*100)+'%'],['Labels',`${Object.keys(L.labels).length} addresses: exchanges, pools, Venice, Morpho, vesting, ${L.bots} auto-detected routers and bots`],['Not labelled','Coinbase and Bithumb wallets; personal exchange deposit addresses; market makers other than one Wintermute wallet'],['Recent errors',L.errors.length?L.errors.map(e=>hhmm(e[0])+' '+e[1]).join('; '):'none']];
+  table($('cov'),['',''],cov);table($('unl'),['Wallet','Moved, 24h','Net','Transactions'],L.unlabelled.map(u=>[addr(u.addr),num(u.vol),sign(u.net),num(u.n)]),[1,2,3]);
+}
+function renderStatic(){if(!S)return;const k=v=>num(v/1e3,0);
+  const wk=S.weeks.map(w=>({x:w.week.slice(5),tip:'week of '+w.week,perp:w.perp,spot:w.spot,dex:w.dex,extra:[['Coinbase close','$'+num(w.close,2)]]}));
+  line($('priceW'),S.weeks.map(w=>({x:w.week.slice(5),y:w.close,tip:'week of '+w.week})),{fmt:v=>'$'+num(v,0),name:'weekly close',H:130,ticks:9,zero:true});
+  const keys=[{key:'perp',name:'Futures',color:'--s1'},{key:'spot',name:'Exchange spot',color:'--s2'},{key:'dex',name:'Base DEX',color:'--s3'}];legend($('weekLegend'),keys.map(q=>[q.name,q.color]));
+  stacked($('weeks'),wk,keys,{fmt:v=>v==null?'no data':usd(v),every:6});table($('weeksT'),['Week of','Close','Futures $m','Exchange spot $m','Base DEX $m'],S.weeks.map(w=>[w.week,'$'+num(w.close,2),num(w.perp/1e6),num(w.spot/1e6),(w.dex==null?'no data':num(w.dex/1e6))]),[1,2,3,4]);
+  table($('rallies'),['Window','Price','Volume','Futures','Largest venues','Note'],S.rallies.map(r=>[`${r.label} (${r.start.slice(5)} to ${r.end.slice(5)})`,`$${num(r.p0,2)} to $${num(r.p1,2)}`,usd(r.total),r.perp+'%',r.top.map(t=>`${t[0].replace(' perp',' futures')} ${t[1]}%`).join(', '),r.note+(r.korea_premium!=null?`. Upbit premium at most ${r.korea_premium}%`:'')]),[2,3]);
+  const mk=[{key:'issued',name:'Issued',color:'--s1'},{key:'burned',name:'Burned',color:'--s2'}];legend($('monthLegend'),mk.map(q=>[q.name,q.color]));
+  grouped($('month'),S.monthly.map(m=>({x:m.month.slice(5),tip:m.month,issued:m.issued/1e3,burned:m.burned/1e3,extra:[['burned in dollars',usd(m.burned_usd)],['burned / issued',num(100*m.burned/m.issued)+'%']]})),mk,{fmt:v=>num(v,0)+'k'});
+  table($('monthT'),['Month','Issued','Burned','Burned / issued','Burned in dollars','Rate at month end'],S.monthly.map(m=>[m.month+(m.partial?' (to 14th)':''),num(m.issued),num(m.burned),num(100*m.burned/m.issued)+'%',usd(m.burned_usd),compact(m.rate_end)]),[1,2,3,4,5]);
+  const wd=[['exchanges','Labelled exchange wallets'],['vesting','Vesting contract (Sablier)'],['morpho','Posted on Morpho'],['safe','Venice treasury Safe']];const wal=$('wal');wal.replaceChildren(...wd.map(([key,name])=>el('div',{},[el('div',{cls:'small',text:name}),el('div',{id:'w_'+key})])));
+  wd.forEach(([key,name])=>line($('w_'+key),S.wallets.map(w=>({x:mlab(w.date),y:w[key]/1e3,tip:w.date})),{fmt:v=>num(v,0)+'k',name,H:120,dots:true,ticks:4,zero:key!=='safe'}));
+  table($('walT'),['Date','Exchanges','Vesting contract','Morpho','Venice Safe','Second Venice wallet','Wintermute wallet'],S.wallets.map(w=>[w.date,num(w.exchanges),num(w.vesting),num(w.morpho),num(w.safe),num(w.venice2),num(w.wintermute)]),[1,2,3,4,5,6]);
+  line($('staked'),S.points.map(p=>({x:mlab(p.date),y:p.staked/1e6,tip:p.date,extra:[['rate',compact(p.rate)+' a year'],['price','$'+num(p.price,2)]]})),{fmt:v=>num(v,1)+'m',name:'staked',dots:true,ticks:7});
+  const rp=S.points.map(p=>({x:mlab(p.date),y:p.rate/1e6,tip:p.date})).concat(S.schedule.slice(1).map(s=>({x:mlab(s.date),y:s.rate/1e6,tip:s.date+' ('+s.state+')'})));
+  line($('rate'),rp,{fmt:v=>num(v,1)+'m',name:'rate',step:true,zero:true,dashedFrom:S.points.length-1,ticks:6,endAbove:5,endText:(()=>{const e=S.schedule[S.schedule.length-1];return num(e.rate/1e6,1)+'m from '+new Date(e.date+'T00:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'})})()});
+  table($('stakers'),['#','Wallet','Jan','Now','Path','Note'],S.stakers.map(s=>[s.rank||'',addr(s.addr),k(s.jan),k(s.now),spark(s.series),s.tag]),[2,3]);
+  const s26=S.supply_2026;hbars($('supply26'),[{name:'Vesting contract released',v:s26.vesting_released/1e6},{name:'Emissions to stakers',v:s26.issued/1e6},{name:'Burned',v:-s26.burned/1e6},{name:'Net added to staking',v:-s26.staked_change/1e6},{name:'Net moved onto exchanges',v:s26.to_exchanges/1e6}],{fmt:v=>sign(v*1e6),diverge:true,l:170});
+  table($('rewards'),['','VVV','Restaked','To a contract, mostly DEX pools','To another wallet','Kept','Note'],S.rewards_week.rows.map(r=>[r.what,num(r.vvv),r.restaked+'%',r.dex+'%',r.wallet+'%',r.kept+'%',r.note]),[1,2,3,4,5]);
+  const icon={exists:'✓',partial:'◐',none:'○'},word={exists:'Exists',partial:'Partly',none:'Does not exist'};
+  const stat=s=>{const e=el('span',{cls:'st '+s});e.append(el('i',{text:icon[s]}),document.createTextNode(word[s]));return e};
+  const cnt={};S.job.forEach(j=>cnt[j[4]]=(cnt[j[4]]||0)+1);
+  table($('job'),['Duty in the posting','Question the job has to answer','What exists today','Status','Needed from Venice'],S.job.map(j=>[j[1],j[2],j[3],stat(j[4]),j[5]]));
+  $('job').prepend(el('div',{cls:'sub',text:`${S.job.length} duties: ${cnt.exists||0} exist, ${cnt.partial||0} partly, ${cnt.none||0} do not exist.`}));
+  table($('team'),['Source','What it says'],S.team.rows);
+  if(S.tickets){const T=S.tickets,c={done:0,partial:0,draft:0};T.rows.forEach(r=>c[r.status]++);
+    $('ansLead').textContent=`${T.rows.length} desk analyses: ${c.done} done, ${c.partial} partial, ${c.draft} drafts. Each answer is the first lines of the analysis; click an id for the full report with its data sources.`;
+    const lab={done:'Done',partial:'Partial',draft:'Draft'};
+    table($('ansT'),['Area','Analysis','Status','Checked','Question, click for the answer'],T.rows.map(r=>[r.area,r.id,lab[r.status],chk(r.id),fold(r.title||r.id,r.answer+chkNote(r.id),r.id)]));const ac=$('ansCount');if(ac)ac.textContent=T.rows.length+' answers; click to open, then click a question for its answer';}
+  if(S.checks){const lab={pass:'Pass',fail:'Fail',pending:'Pending',partial:'Partial'};table($('chkT'),['Check','Status','Result','Source'],S.checks.map(c=>[c.name,lab[c.status]||c.status,c.result,c.source]));}
+  if(S.outside){table($('outT'),['Item','Outside source','Ours','Result','Note'],S.outside);}
+  if(S.private){const B=$('notesBody');B.replaceChildren(el('p',{cls:'sub',text:'Most questions for Venice now sit on the fix list item they would settle, under "Question for Venice" (SEC-1, MKT-1, SUP-1, TRN-1, TRN-2, DOC-2), each scored on its worst plausible answer. This one fits no item.'}),...S.private.map(n=>el('div',{cls:'pnote'},[el('h4',{text:n.t+' ('+n.s+')'}),el('p',{text:n.facts}),el('p',{text:'How I would raise it: '+n.ask})])));
+    $('notesBtn').onclick=()=>{const h=B.classList.toggle('hide');$('notesBtn').textContent=h?'Show notes':'Hide notes'};}
+  if(S.work){S.work.coverage.forEach(c=>{const x=$('cov-'+c.id);if(x)x.textContent=`${c.done}/${c.booked} done, ${c.running} running`;});
+    const R=S.work.rows,lab={done:'Done',running:'Running',waiting:'Waiting'};const rowOf=i=>{const r=R[i];return r?[i,(lab[r.status]||r.status)+(r.status==='done'?' \u00b7 '+chk(i):''),r.status==='done'?fold(r.title||i,(r.answer||'')+chkNote(i),i):(r.title||'')]:[i,'not booked',''];};
+    table($('audT'),['Analysis','Status','Question, click for the answer'],['SECURITY-1','SECURITY-2','SECURITY-3','SECURITY-4','SECURITY-5','SECURITY-6','SECURITY-7','SECURITY-8','RISK-5','RISK-6','RISK-7','RISK-8','RISK-10','RISK-14','RISK-16'].map(rowOf));
+    table($('secT'),['Analysis','Status','Question, click for the answer'],['ECON-1','ECON-2','ECON-3','ECON-4','ECON-5','RISK-4','RISK-9','RISK-13','RISK-15','RISK-2','RISK-1','RISK-3','RISK-11','MODEL-4','MODEL-12'].map(rowOf));}
+  if(S.contracts){table($('conT'),['Contract','Address','What it does','Who controls it','Upgradeable','Public audit'],S.contracts);}
+  if(S.calendar){const C=S.calendar,ck=[{key:'emitted',name:'Emissions to stakers',color:'--s1'},{key:'vesting',name:'Vesting streams',color:'--s2'},{key:'burned',name:'Burned (assumed)',color:'--s3'}];legend($('calLegend'),ck.map(q=>[q.name,q.color]));
+    const PX=(L&&L.perp_now&&L.perp_now.price)||(L&&L.market&&L.market.price)||C.price,vd=v=>num(v)+' ('+usd(v*PX)+')';const vv=v=>num(v)+' VVV ('+usd(v*PX)+')';
+    $('calSub').textContent='Thousand VVV; dollar amounts in brackets are at today\'s price, $'+num(PX,2)+'. '+C.burn.note;$('calAsof').textContent='As of '+C.asof;
+    grouped($('calChart'),C.months.map(m=>({x:MON[+m.month.slice(5)-1],tip:m.month,emitted:m.emitted/1e3,vesting:m.vesting/1e3,burned:m.burned/1e3,extra:[['emissions',vv(m.emitted)],['vesting',vv(m.vesting)],['burned',vv(m.burned)],['net new supply',vv(m.net)]]})),ck,{fmt:v=>num(v,0)+'k',H:220});
+    table($('calT'),['Month','Emissions, VVV','Vesting, VVV','Burned (assumed), VVV','Net new, VVV'],C.months.map(m=>[m.month,vd(m.emitted),vd(m.vesting),vd(m.burned),vd(m.net)]),[1,2,3,4]);
+    {const dk=r=>{const m=String(r[0]).match(/\d{4}-\d{2}(-\d{2})?/g);return m?m.sort().pop():''};
+    table($('calEvents'),['Date','What','Detail'],C.events.map((r,i)=>[r,i]).sort((x,y)=>{const a=dk(x[0]),b=dk(y[0]);return a&&b?(a<b?1:a>b?-1:x[1]-y[1]):a?-1:b?1:x[1]-y[1]}).map(x=>x[0]));}
+    const T=C.totals;$('strSub').textContent=`${T.streams} streams ever, ${T.from_safe} from the Venice Safe, ${T.canceled} canceled. ${num(T.deposited)} VVV deposited, ${num(T.withdrawn)} withdrawn. ${T.jan_n} end on 27 Jan 2027 with ${vv(T.jan_left)} left; ${vv(T.later_left)} is in the others.`;
+    {const px=(L&&L.perp_now&&L.perp_now.price)||(L&&L.market&&L.market.price)||C.price;const d0=r=>new Date(r+'T00:00:00Z');const mo=r=>Math.round((d0(r[2])-d0(r[1]))/2629746000);
+    const vu=(v,cls)=>num(v)+' VVV ('+usd(v*px)+')';
+    table($('streams'),['Recipient','Vests linearly','Total','Withdrawn','Still to vest','Vested, not withdrawn','Vests a day'],C.streams.map(r=>[addr(r[0]),`${r[1]} to ${r[2]} (${mo(r)} months)`,vu(r[3]),num(r[4]),r[6]!=null?vu(r[6]):'',r[7]!=null?vu(Math.max(0,r[7])):'',r[8]!=null?vu(r[8]):'']),[2,3,4,5,6]);
+    const live=C.streams.filter(r=>r[8]!=null&&d0(r[2])>Date.now()),day=live.reduce((s,r)=>s+r[8],0),todo=live.reduce((s,r)=>s+r[6],0);
+    if(live.length)$('strSub').textContent+=` The ${live.length} largest live streams vest ${num(day)} VVV a day (${usd(day*px)} at $${num(px,2)}), with ${num(todo)} VVV (${usd(todo*px)}) still to vest. Dollar values use the live price.`;}}
+  if(S.findings){const F=S.findings;table($('burnHow'),['',''],F.burns);table($('borrower'),['Step','Dollars','What the chain shows'],F.borrower.rows,[1]);$('borSub').textContent=F.borrower.note;table($('stability'),['Measure','VVV','Compared with'],F.stability.rows,[1]);$('stabSub').textContent=F.stability.note}
+  if(S.day_one){const D=$('dayone');D.innerHTML='';[['Know on day one','From this desk, 16 Dec','know'],['Do in the first days','In this order','do'],['Checked from public data','What public data answers, and where','ask']].forEach(([h,sub,k])=>{const c=el('div',{cls:'card'});c.append(el('h3',{text:h}),el('div',{cls:'sub',text:sub}));const ol=document.createElement('ol');ol.className='plain';S.day_one[k].forEach(x=>ol.append(el('li',{text:x})));c.append(ol);D.append(c)})}
+  if(S.access){$('accessSub').textContent=S.access.sub;table($('access'),['Route','You put in','Cost or return a year','Catch'],S.access.rows)}
+}
+
+/* ---- freshness stamp on every card (shows when each datapoint was refreshed, so a broken query is visible) ---- */
+const ut=t=>new Date(t*1000).toLocaleString('en-GB',{timeZone:'UTC',day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit',hour12:false})+' UTC';
+const LIVE_SRC={tiles:'market',alerts:null,perps:'perp_now',oi:'perp_now',ladder:'morpho',morpho:'morpho',flowcharts:'chain',large:'chain',exnet:'chain',sell:'chain',buy:'chain',book:'book',ctlMap:'chain',cov:null,unl:'chain'};
+function stampAll(){document.querySelectorAll('main .card').forEach(card=>{if(card.closest('#issues'))return;
+  const ids=[...card.querySelectorAll('[id]')].map(x=>x.id).filter(i=>!/sub|Sub|Legend|legend|^fs\d/.test(i));
+  const TILE_SRC={'Price':'market','Market cap':'market','Futures open interest':'perp_now','Depth within 2%':'book'};
+  const tt=card.parentElement&&card.parentElement.id==='tiles'?(card.firstElementChild||{}).textContent||'':null;
+  const liveId=tt!==null?'tiles':ids.find(i=>i in LIVE_SRC)||(card.closest('#flows')||card.closest('#sellers')?'large':null);
+  const hosts=ids.map(i=>document.getElementById(i)).filter(Boolean);
+  const empty=hosts.length&&hosts.every(h=>!h.children.length&&!h.textContent.trim());
+  let st=card.querySelector(':scope > .stamp');if(!st){st=el('div',{cls:'stamp'});card.append(st)}
+  let txt,cls='stamp';
+  if(liveId&&L){const k=tt!==null?(TILE_SRC[tt.trim()]||'chain'):LIVE_SRC[liveId];const t=(k&&L[k]&&L[k].t)||L.updated;const age=Date.now()/1000-t;
+    txt=`Updated ${ut(t)} (${age<5400?Math.round(age/60)+' min':(age/3600).toFixed(1)+' h'} ago)`;
+    if(age>10800){cls+=' bad';txt+='. Stale: the collector has not refreshed this source'}else if(age>2700)cls+=' warn';
+    if(L.errors&&L.errors.length)txt+=`. Collector errors: ${L.errors.slice(0,2).map(String).join('; ').slice(0,160)}`;}
+  else if(S){txt=`Updated ${ut(S.built)}`}
+  else txt='Waiting for data';
+  if(empty){cls+=' bad';txt='No data shown: the query or script behind this card returned nothing. '+txt}
+  st.className=cls;st.textContent=txt;})}
+{const _rl=renderLive,_rs=renderStatic;renderLive=function(){_rl();try{stampAll()}catch(e){}};renderStatic=function(){_rs();try{stampAll()}catch(e){}};}
+async function load(){try{const r=await fetch('data/live.json?'+Date.now());L=await r.json();renderLive()}catch(e){$('stat').textContent='live data not reachable';$('dot').style.background=css('--crit')}}
+async function loadStatic(){try{const r=await fetch('data/static.json?'+Date.now());S=await r.json();renderStatic()}catch(e){}}
+loadStatic().then(load);setInterval(load,30000);setInterval(loadStatic,600000);
+let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{renderStatic();renderLive()},200)});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{renderStatic();renderLive()});
+</script>
+<script>
+(function(){const L=[...document.querySelectorAll('#rail a')],A={};document.querySelectorAll('#rail .about').forEach(d=>A[d.dataset.a]=d);
+let cur=null;function set(id){if(id===cur)return;cur=id;L.forEach(a=>a.classList.toggle('on',a.dataset.s===id));Object.entries(A).forEach(([k,d])=>d.classList.toggle('hide',k!==id));const R=document.getElementById('rail'),on=L.find(x=>x.dataset.s===id);if(R&&on){const ra=R.getBoundingClientRect(),oa=on.getBoundingClientRect(),y=R.scrollTop+(oa.top-ra.top)-R.clientHeight*0.3;R.scrollTo({top:Math.max(0,y),behavior:'smooth'});}}
+function pick(){const secs=[...document.querySelectorAll('main section')];let id=secs[0].id;for(const x of secs){if(x.getBoundingClientRect().top<140)id=x.id;}
+if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)id=secs[secs.length-1].id;set(id);}
+addEventListener('scroll',pick,{passive:true});addEventListener('resize',pick);pick();})();
+</script><script>
+(function(){ // 2026-12-16 owner: "make the sections more clear in the middle": a band per posting heading and a numbered label per section, read from the rail
+  const rail=document.getElementById('rail'); if(!rail) return; let g=null,gi=0,n=0;
+  [...rail.children].forEach(el=>{
+    if(el.classList.contains('grp')){gi++;n=0;g={name:el.querySelector('.gname').firstChild.textContent.trim(),line:(el.querySelector('.gline')||{}).textContent||'',first:true};return;}
+    const id=el.dataset&&el.dataset.s; if(!id) return; const sec=document.getElementById(id); if(!sec) return; n++;
+    const h=sec.querySelector('h2'); const k=document.createElement('div'); k.className='kicker';
+    k.textContent=g?(g.name+' \u00b7 '+gi+'.'+n):'Overview'; if(h) sec.insertBefore(k,h);
+    if(g&&g.first){g.first=false;const b=document.createElement('div');b.className='gband';b.innerHTML='<b></b><span></span>';
+      b.querySelector('b').textContent=gi+'. '+g.name;b.querySelector('span').textContent='Posting: '+g.line;sec.parentNode.insertBefore(b,sec);}
+  });
+})();
+</script>
+</body>
+</html>

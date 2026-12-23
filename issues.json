@@ -1,0 +1,1266 @@
+{
+  "asof": "2026-12-18 14:04 UTC",
+  "how": "Role areas use the posting's own words: Contracts, Security (protocol safety and economic attack resistance), Design, Operations and Strategy; 11 items also spell out economic attack parameters (what it costs, what it pays). Priority, 1 to 10 = engineering priority by value at stake, operational ease of remediation, and irreversibility. Horizon: Now = ship this week with existing contracts; 30 days = near-term sprint; Watch = monitor or decide. Every row names the desk analyses that hold the evidence (block, fork run or fetched file). Dollar figures use the VVV price at the time of the analysis each comes from (mostly about $24 on 16 Dec 2026), so they are not all at one price; the staking figures use $26.25, the VVV price at Base block 71,601,134 (17 Dec): the 33.7m VVV held by staking (32.4m staked plus rewards and pending withdrawals) is about $885m.",
+  "duties": {
+    "D1": "Design incentives, emissions, staking",
+    "D2": "Utility and sustainability",
+    "D3": "Incentive alignment",
+    "D4": "Health metrics",
+    "D5": "Implement contracts",
+    "D6": "Contract architecture review",
+    "D7": "Audits and attack resistance",
+    "D8": "Integrations",
+    "D9": "Treasury and reporting",
+    "D10": "Dashboards and monitoring",
+    "D11": "Grants and pilots",
+    "D12": "Simulations",
+    "D13": "Market behaviour",
+    "D14": "Leadership decisions",
+    "D15": "Compliance and operations",
+    "D16": "Clear recommendations",
+    "D17": "Investors and community"
+  },
+  "issues": [
+    {
+      "score": 9,
+      "urgency": "Now",
+      "title": "Venice can change the staking contract instantly, without warning stakers",
+      "what": "The staking contract (0x321b…40ff on Base) holds 33.7 million VVV (about $885 million at $26.25 on 17 Dec): 32.4 million staked plus unpaid rewards and pending withdrawals. Venice can replace its code at any time: four of the six keys that sign for Venice's main treasury wallet (Safe 0x2d8c…1524) approve, and the new code is live in the same moment. People who want to withdraw their staked VVV must wait 7 days. So if a bad upgrade were ever pushed, by mistake or by someone who stole signing keys, stakers would have no time to get out. Today stakers always lose that race: the change takes effect at once and leaving takes 7 days. With a 10 day waiting period, a staker who starts leaving within about two days of the first queued change gets out first, provided they still hold any DIEM they minted against their stake and take the steps in the right order. Stakers who sold that DIEM, or who already have a withdrawal pending, need longer; 8.6 million of the 32.4 million staked VVV was locked for DIEM at Base block 71,601,134. The staking contract also controls minting: it is the VVV token's owner and can create new VVV with no cap (a mint simulated from it succeeds; from anyone else it reverts, Base block 71,614,986). New code could mint any amount, and even without an upgrade the same Safe can raise the emission rate, which the code does not cap and which sets how much new VVV staking mints. New code could also pull VVV from the 12,197 wallets that gave staking unlimited permission (Base block 71,601,134; SEC-3), though 8.71 million of the 9.38 million VVV they hold is Venice's own Safe 0x4665. If that happened, stakers and those wallets could lose their full amounts at once, and every other holder would be diluted by any new VVV minted. What an attacker could turn into cash is far less, limited by how much the market can absorb before the price collapses.",
+      "fix": "Its parts: SEC-2 and SEC-6, done in the same two Safe transactions; OPR-2, the timing of the announced emission cuts, whose three cuts are queued in the second of them under its path A; and OPR-1, public alerts, to be ready by then. First make the waiting-period contract (a timelock) that Venice already deployed safe to use (SEC-2): today its wait is 10 minutes, and an emergency Safe that needs one signature can skip it. Then put the staking contract and the admin role of DIEM behind it with a 10 day wait, so every upgrade, emission change and unstaking wait change is public for 10 days before it can happen. DIEM must move too: today its admin can lengthen the DIEM unstaking wait at once and trap much of the 8.6m VVV locked for DIEM, since unlocking it needs DIEM and 30,471 of the 37,422 DIEM was staked in DIEM at Base block 71,601,134. The timelock was deployed from the same address that deployed DIEM (0xDB78…153A). It takes two transactions from Venice's main Safe, the second at least 10 minutes after the first. The first queues the SEC-2 change. The second starts by carrying out that change and then hands staking and DIEM to the timelock, so it fails as a whole unless the SEC-2 change takes effect in it. Done the other way round, one key would control staking. Afterwards only the same 4 of 6 Safe can cancel a queued change, so against stolen keys the protection is that stakers have time to leave, not that Venice can stop it. Venice should also publish an alert for every change queued on the timelock and a short exit guide: stakers who locked VVV for DIEM must first get their DIEM back and burn it, then unstake their VVV, or leaving can take longer than 10 days. The cost to Venice: every staking fix, even an urgent bug fix, waits 10 days, and the staking contract has no pause to stop harm in the meantime; if staking moves behind the timelock before 5 January 2027, that day's emission cut must be queued by 26 December 2026 00:00 UTC to be ready at 00:00 UTC that day (OPR-2 path A; under path B the Safe makes the cut directly); and Venice must never raise the 7 day VVV or 1 day DIEM unstaking waits.",
+      "money": "Up to $885m of VVV at market price (the 33.7m VVV held by staking at $26.25 on 17 Dec: 32.4m staked plus rewards and pending withdrawals), plus 9.38m VVV in the 12,197 wallets with an unlimited approval to staking (8.71m of it Venice's own Safe 0x4665, about 0.67m or $17.7m users'), plus dilution of every holder from unlimited new VVV, if a bad upgrade were pushed by mistake or with stolen keys. Far less could be turned into cash.",
+      "effort": "About 1 day after SEC-2's half day (1.5 to 2 days for SEC-1 and SEC-2 together, including the rehearsal on a copy of the chain, as in brief 1), plus collecting 4 of 6 signatures twice. Past signing rounds on this Safe took a median of about 1.4 hours from first to last signature, and about 2 days or longer for the slowest tenth.",
+      "refs": "SECURITY-14, AUDIT-1, SIM-3, VERIFY-18, FV-2, ECOSYSTEM-15, VERIFY-37",
+      "area": "Security",
+      "biz": "High",
+      "trust": "High",
+      "duties": [
+        "D5",
+        "D6",
+        "D7"
+      ],
+      "status": "open",
+      "plain": "Four of Venice's six signers can replace the staking contract's code in one step, and the contract holds 33.7m VVV ($885m at $26.25 on 17 Dec). Leaving staking takes 7 days, so if a bad upgrade were ever pushed, by mistake or with stolen keys, stakers could not get out in time.",
+      "tldr": [
+        "4 of Venice's 6 signers (Safe 0x2d8c…1524) can replace the staking contract's code in one transaction, with no notice.",
+        "If a bad upgrade were pushed, stakers could not get out first: leaving takes 7 days and the upgrade takes effect at once. Staking holds 33.7m VVV ($885m at $26.25 on 17 Dec), and the same upgrade could also mint unlimited new VVV.",
+        "Fix: a 10 day public delay for staking and DIEM through the timelock Venice already deployed, but only after its one-key emergency bypass is removed and its 10 minute wait is raised to 10 days (SEC-2). Done the other way round, one key would control staking."
+      ],
+      "deps": "Owner Safe 0x2d8c (4 of 6 keys; the same six keys also sign seven other Venice Safes on Base, which need 2 or 3 of them); Safe{Wallet} app and transaction service; signers' hardware wallets; Base",
+      "id": "SEC-1",
+      "agent": "WHERE: Base. Staking proxy 0x321b7ff75154472b18edb199033ff4d116f340ff (UUPS, one-step OwnableUpgradeable, owner() = Safe 0x2d8cb8dc596dad0e1e34e2042e7ae6df93b11524). Timelock 0xa4cd31d20f2392845767aced2db6bb68c3507db9. DIEM 0xf4d97f2da56e8c3098f3a8d538db630a2606a024 (DEFAULT_ADMIN_ROLE held by the same Safe).\nBEFORE: re-read every timelock role, owner and delay at a fresh block and list every operation scheduled after block 71,537,000; stop and report if anything is new (AUDIT-1 F-02: such ops survive SEC-2).\nCHANGE: Safe tx 2 is one MultiSendCallOnly, sent at least 600 s after Safe tx 1 (SEC-2), in this order: (1) the exact SEC-2 timelock.executeBatch call, so the whole transaction reverts unless SEC-2 runs inside it (AUDIT-1 F-03); (2) staking.transferOwnership(timelock) (selector f2fde38b; one step, a wrong address is final); (3) DIEM grantRole(DEFAULT_ADMIN_ROLE, timelock); (4) DIEM renounceRole(DEFAULT_ADMIN_ROLE, owner Safe); (5) the three emission cut schedule calls from brief 1 (OPR-2). If someone else already executed SEC-2, Safe tx 2 reverts: confirm getMinDelay() = 864000 and 0xc61d holds no role, then send it without call (1). Calldata: https://vvv-token-desk.vercel.app/fix/calldata.txt (rebuild and compare byte for byte).\nVERIFY: on an anvil fork of the latest Base block, running the transactions through the real Safe and MultiSendCallOnly contracts rather than impersonating the Safe: Safe tx 2 sent before 600 s reverts as a whole; staking.owner() == timelock; DIEM admin is the timelock and not the Safe; upgradeToAndCall and DIEM setCooldownDuration from the Safe both revert; the same upgrade scheduled through the timelock executes only after 864000 s.\nHUMAN ONLY: Safe signatures (4 of 6). Never sign before the fork run passes.\nBRIEF: https://vvv-token-desk.vercel.app/fixes.html#b1",
+      "roles": [
+        "Security",
+        "Contracts"
+      ],
+      "attack": "Payoff on paper: the 33.7m VVV held by staking, unlimited newly minted VVV, and the 9.38m VVV in the 12,197 wallets with an unlimited approval (Base block 71,601,134; 8.71m of it Venice's own Safe 0x4665). What could actually be sold is far less. Cost: 4 of 6 signatures on one upgrade (stolen keys or one misleading transaction). Today nothing slows it down: stakers need 7 days to leave and the change takes effect at once.",
+      "money_pts": [
+        "Up to $885m at market price: the 33.7m VVV held by staking (32.4m staked plus rewards and pending withdrawals, at $26.25 on 17 Dec)",
+        "plus 9.38m VVV in wallets with an unlimited approval to staking, 8.71m of it Venice's own Safe 0x4665 (users' share about 0.67m VVV, $17.7m)",
+        "plus dilution of every holder from unlimited new VVV",
+        "only if a bad upgrade or emission rate change were pushed by mistake or with stolen keys; far less could be turned into cash"
+      ],
+      "question": "Internal engineering alignment: should staking upgrades, emission rate changes, the treasury share setters and the DIEM admin role move behind a public delay longer than the 7 day unstaking wait (this item proposes 10 days, which also meets Aave's published rule against delays under one hour, ECOSYSTEM-15), and on what target date? Priority 9 reflects the 33.7m VVV ($885m at $26.25, Base block 71,601,134, 17 Dec 2026) and uncapped mint capability held by the staking contract; enabling the 10 day delay on chain, after the timelock's one key bypass is removed (SEC-2), closes this item."
+    },
+    {
+      "score": 7,
+      "urgency": "Now",
+      "title": "If staking were moved behind Venice's timelock as it is set up today, one key could change staking instantly",
+      "what": "Venice deployed a timelock on 22 July 2026 (its EmergencyTimelockController, 0xa4cd…7db9 on Base, created at block 48,973,119): a contract that makes changes wait in public before they happen. Its own code comment says it is meant for the staking, VVV and DIEM contracts with a 72 hour wait. Today the wait is set to 10 minutes, and one key (0x2a59205c…, through Safe 0xc61d…aa7f, which needs only that one signature) can skip the wait entirely and control the timelock. None of the staking, VVV or DIEM contracts has been put behind it yet, so this is not a live risk today. The only contracts we found it controlling are Venice's pilot copies, for which we found no market price: it owns a staking contract named Staked Pesos Token (0xf08a…a5c0), which in turn owns the Pesos token (0x765d…3ae3), and it is the admin of a DIEM-like token named PesosPerDay (0x8544…4489). The instant path is deliberate in its code (emergencyExecute, for an \"Emergency Safe\"); the problem is that this Safe needs only one signature. If Venice moved staking behind it as it is, that one key alone could do what now takes four signers, instantly. Trust Security's public list shows its review of this timelock as in progress, dated 3 July 2026, with no published report; the code says its role setup already follows one Trust recommendation (TRST-R-1).",
+      "fix": "Step one of SEC-1's fix, done in the same signing rounds. First remove that single key's roles on the timelock and set the wait to 10 days. One owner Safe transaction queues that change; a second owner Safe transaction, sent at least 10 minutes later, runs it as its first step and only then moves staking and DIEM behind the timelock, so the move cannot happen without the change (tested on a copy of the chain at Base block 71,370,000, with the Safe signing step imitated rather than run). Done the other way round, one key controls staking. During those 10 minutes the single key can still cancel the change, or act at once, for example by giving a role to another address, and the change would not remove that role. So just before sending the second transaction, check the timelock's public log: if it shows anything since the first transaction other than the queued change, stop and do not move staking. Cost to Venice: it gives up instant emergency changes, which it has used twice before on the pilot, and once staking is behind the timelock a fix to the staking contract, which has no pause switch, would also wait 10 days. If Venice needs same-day emergency power, add a narrow pause-only role in the next staking version, never the power to upgrade.",
+      "money": "The same $885m of VVV held by staking (33.7m VVV at $26.25, Base block 71,601,134, 17 Dec 2026), controlled by one key, if staking were moved behind the timelock before this is fixed",
+      "effort": "0.5 day of engineer time for this step alone (removing the key and setting the wait); 1.5 to 2 days for all of brief 1, including the staking and DIEM move and the rehearsal on a copy of the chain, plus the time to collect 4 of 6 signatures twice",
+      "refs": "AUDIT-1 (F-01 High, F-03 High, F-02, F-04 Medium), SECURITY-4, SECURITY-14, FV-2",
+      "area": "Security",
+      "biz": "High",
+      "trust": "High",
+      "duties": [
+        "D5",
+        "D6",
+        "D7"
+      ],
+      "status": "open",
+      "plain": "Not live today: staking, VVV and DIEM are not behind Venice's timelock (a contract that forces a public waiting period before changes); staking is still run directly by the 4 of 6 Safe. But as the timelock is set up today, its wait is 10 minutes, not the 72 hours its code describes, and its emergency Safe, which needs only one signature, can skip the wait. Moving staking behind it before fixing that would hand one key control of staking.",
+      "tldr": [
+        "Not live today: staking, VVV and DIEM are not behind Venice's timelock (0xa4cd…7db9); staking is still owned by the 4 of 6 Safe 0x2d8c.",
+        "As set up today, the timelock waits 10 minutes (its code describes 72 hours), and its emergency Safe 0xc61d…aa7f, which needs one signature, can run any call at once; the instant path is deliberate in the code, the single signature is the problem.",
+        "So the order matters: remove all of that Safe's timelock roles and set a 10 day wait first, then move staking; the other way round would hand one key control of the $885m of VVV held by staking (at $26.25, 17 Dec 2026)."
+      ],
+      "deps": "One key 0x2a59205c… behind the 1 of 1 emergency Safe 0xc61d; owner Safe signers",
+      "id": "SEC-2",
+      "agent": "WHERE: Base. Timelock 0xa4cd31d20f2392845767aced2db6bb68c3507db9 (getMinDelay() = 600; DEFAULT_ADMIN held only by the timelock itself; EXECUTOR open to anyone via address(0)). Owner Safe 0x2d8c...1524 (4 of 6) holds PROPOSER and CANCELLER, so it can queue. Emergency Safe 0xc61d04e9c61dc4a069aed2ab5e9593ff8369aa7f (1 of 1) holds EMERGENCY_EXECUTOR 0xbc6581cf..., PROPOSER 0xb09aa5ae..., CANCELLER 0xfd643c72....\nCHANGE: Owner Safe tx 1 (A1): timelock.scheduleBatch([revokeRole x3 for 0xc61d (d547741f), updateDelay(864000) (64d62353)], delay 600). Owner Safe tx 2 (brief 1: one MultiSendCallOnly, at least 600 s later) starts with the exact A1 executeBatch, so it reverts as a whole unless A1 runs inside it (AUDIT-1 F-03); then it moves staking and DIEM behind the timelock. EXECUTOR is open, so anyone may execute A1 once ready; if someone does so first, Safe tx 2 reverts and must be signed again without that first call.\nCHECK BEFORE TX 2: the timelock has emitted nothing since tx 1 except A1's CallScheduled and CallSalt events (no RoleGranted, other CallScheduled, Cancelled or EmergencyCallExecuted). If it has, stop: the single key acted in the window (AUDIT-1 F-02, F-04).\nVERIFY: fork: hasRole(role, 0xc61d...) == false for all three; getMinDelay() == 864000; emergencyExecute from 0xc61d reverts; on chain after tx 2, no RoleGranted to any address other than the owner Safe and the timelock itself since tx 1.\nHUMAN ONLY: Safe signatures.\nBRIEF: https://vvv-token-desk.vercel.app/fixes.html#b1",
+      "roles": [
+        "Security",
+        "Contracts"
+      ],
+      "attack": "Cost: one key, through a 1 of 1 Safe, can execute any timelock action with no delay. Payoff today: control of the pilot behind the timelock; if staking moved behind it unchanged, control of staking too.",
+      "money_pts": [
+        "The same $885m of VVV held by staking (33.7m VVV at $26.25, 17 Dec 2026)",
+        "controlled by one key, if staking were moved behind the timelock before this is fixed",
+        "today, through the timelock, the key reaches only pilot contracts, for which we found no market price"
+      ],
+      "part_of": "SEC-1"
+    },
+    {
+      "score": 4,
+      "urgency": "30 days",
+      "title": "The staking website asks users for permission over all their VVV, not just what they stake",
+      "what": "When you stake on venice.ai, your wallet first gives the staking contract permission to move your VVV. The site asks for unlimited permission, covering every VVV you hold now or receive later, instead of just the amount you are staking. At Base block 71,601,134 (17 Dec 2026), 12,197 wallets holding 9.38 million VVV had an unlimited permission open to the staking contract (12,194 at block 71,384,600 earlier that day). This counts every unlimited permission, whichever app set it, so some of them may not have come from the site. 8.71 million of that VVV is in Venice's own second treasury wallet (Safe 0x4665…4d84), whose six signers are the same six who can upgrade staking, and 3 of them can already move that VVV directly. The other 12,196 wallets hold about 673,000 VVV (about $17.7 million at $26.25 on 17 Dec). Because Venice can replace the staking contract's code (SEC-1), a bad upgrade could take VVV straight out of those wallets, not only what is staked.",
+      "fix": "Change venice.ai/token to ask only for the amount being staked, plus a small buffer (at most one hour of rewards) for claim-and-stake, because the contract stakes the rewards as of the block where it runs. As a precaution, have Venice's second Safe 0x4665 cancel its own unlimited permission (one transaction, 3 of its 6 signatures). It protects nothing today, because the same six signers who can upgrade staking already control that Safe, but it would matter if staking's upgrade rights ever moved to other keys (SEC-2). Show connected wallets that still have an unlimited permission a button to cancel it. Permissions already open stay open until each wallet cancels its own, so past stakers who never come back to cancel stay exposed; a public delay on staking upgrades (SEC-1) would give them time to cancel before a bad upgrade takes effect.",
+      "money": "About $18m (at $26.25 on 17 Dec): the about 673,000 VVV in the 12,196 wallets other than Venice's Safe 0x4665 that had an unlimited permission open at Base block 71,601,134, which a bad staking upgrade could pull. Counting that Safe the total is $246m, but its extra $229m already sits with the same signers who could do the upgrade.",
+      "effort": "hours of engineering; the Safe signatures and the site release run on Venice's own schedule",
+      "refs": "SECURITY-15, SECURITY-16",
+      "area": "Security",
+      "biz": "Medium",
+      "trust": "High",
+      "duties": [
+        "D6",
+        "D7",
+        "D8"
+      ],
+      "status": "open",
+      "plain": "At Base block 71,601,134 on 17 Dec, 12,197 wallets had given the staking contract the right to take any VVV they hold, now or later; apart from Venice's own Safe 0x4665, they hold about 0.67m VVV (about $18m at $26.25 on 17 Dec). If Venice's signers, or someone holding their keys, replaced the staking contract with bad code, it could take that VVV. Venice's own Safe also gave this right over 8.71m VVV, but the same signers already control that Safe.",
+      "tldr": [
+        "venice.ai/token asks for unlimited VVV permission instead of the amount being staked.",
+        "At Base block 71,601,134, 12,197 wallets had it open over 9.4m VVV they had not staked: 8.71m is Venice's own Safe 0x4665…4d84, whose signers already control it, and about 0.67m (about $18m at $26.25 on 17 Dec) is in the other wallets.",
+        "A bad upgrade signed by 4 of Venice's 6 signers could pull it, on top of the 33.7m VVV inside staking it can already take. Approving only the amount being staked (plus a small buffer for claim-and-stake) at the site's two approval points (stake and claim-and-stake) stops new unlimited permissions from the site; those already open stay open until each wallet cancels its own."
+      ],
+      "deps": "venice.ai front end (Vercel, Cloudflare); Reown/WalletConnect and wagmi; users' wallets",
+      "id": "SEC-3",
+      "agent": "WHERE: venice.ai/token web app (Venice's private repo): the VVV approve() sent before stake() and claimAndStake() on 0x321b7ff75154472b18edb199033ff4d116f340ff, in useVvvStakingStakeMutation and useVvvStakingClaimAndStakeMutation (the bundle chunk name changes with each release). Safe 0x4665883f3adb708f301ba75764d39ad0cd2a4d84 (3 of 6, same owners as staking owner Safe 0x2D8C) holds an unlimited VVV allowance to staking.\nCHANGE: in stake, approve(staking, amount) for exactly the amount staked. In claim-and-stake, approve pendingRewards plus a buffer of at most one hour of that wallet's accrual, because claimAndStake() stakes pendingRewards as of its own block (StakingV2.sol lines 127 to 130) and an exact pre-read amount reverts. Add a \"remove permission\" button that calls VVV.approve(staking, 0). Safe 0x4665 calls VVV.approve(0x321b..., 0).\nVERIFY: fork with a test wallet: after a stake, VVV.allowance(wallet, staking) == 0; after a claim-and-stake, it is 0 or no more than the stated buffer, and both transactions succeed; on chain after the Safe tx, VVV.allowance(0x4665..., 0x321b...) == 0.\nHUMAN ONLY: deploy, 3 of 6 signatures on Safe 0x4665.\nBRIEF: https://vvv-token-desk.vercel.app/fixes.html#b2",
+      "roles": [
+        "Security",
+        "Contracts"
+      ],
+      "attack": "Payoff: about 0.67m VVV (about $18m at $26.25 on 17 Dec) in the 12,196 other wallets with an open permission, pulled by a bad staking upgrade. The attack needs the same 4 of 6 signatures as SEC-1, and that upgrade can already take the 33.7m VVV inside the staking contract and mint VVV with no cap, so the permissions add only about 2 percent to the VVV it could take from staking. The 8.71m VVV in Venice's own Safe 0x4665 adds nothing new for an attacker, because the same six signers control that Safe and 3 of them can already move its VVV directly.",
+      "money_pts": [
+        "About $18m (at $26.25 on 17 Dec): the VVV in 12,196 wallets other than Venice's, which a bad staking upgrade could pull through their open permission",
+        "Venice's own Safe 0x4665 adds about $229m (at $26.25 on 17 Dec) under the same permission, but 3 of the same 6 signers can already move it directly",
+        "The same upgrade could already take the 33.7m VVV (about $885m at $26.25 on 17 Dec) inside the staking contract (SEC-1)"
+      ]
+    },
+    {
+      "score": 6,
+      "urgency": "Now",
+      "title": "Two signing keys double as everyday wallets, and Safe copies on Ethereum still accept a key removed on Base",
+      "what": "Venice's five main treasury Safes on Base share the same six signing keys and need 2 to 4 of them to sign (two smaller Safes that list some of these keys need just 1). One of those keys, 0x6847…8158, is also used as an everyday wallet. It has sent 188 transactions on Base (count at block 71,621,775); at least 112 of them carried out Safe transactions, and the rest include staking and one swap on CoW Swap (2,207 VVV sold for 2,840.87 USDC on 8 Nov 2025). On Ethereum it has sent 93 transactions; the first, on 10 Jan 2025, bridged 0.002 ETH to Base through LI.FI and Across. It still gives CoW Swap's vault relayer (GPv2VaultRelayer 0xC92E…0110) unlimited permission to move its VVV; it holds no VVV today (read at Base block 71,606,670), so the risk is to any VVV it receives later, moved by one CoW order the key is tricked into signing (the relayer moves tokens only for orders the key signed). The bigger risk is that this key proposed 158 of the 215 executed transactions of the owner Safe, the second Safe and the emergency Safe (73%), so if it were stolen it could present a harmful transaction for the other signers to approve. It is also the only one of the six keys in the 1 of 3 Safe 0x87f3…, which held 2,592.5 USDC at Base block 71,601,134 and which it can empty alone. A second signing key, 0xc9fd…6A6D, is also an everyday wallet: it has sent 193 transactions on Base (count at Base block 71,779,238), including payments and bridges, it has also swapped USDC through CoW Swap, and it gives CoW Swap unlimited permission over its USDC on Base and Ethereum (it holds almost no USDC on Base today). The same Safe addresses (0x2d8c…, 0x4665…, 0x35fb…, 0xb3c8…, 0xb6e0…) also exist on Ethereum, where each needs only 2 signatures and still includes key 0xd46a…1090. On Base, Venice removed that key from four of these Safes on 6 Oct 2026 and from the last one (0xb6e0…) on 9 Dec 2026 (read on chain); it stayed a signer on all five Ethereum copies. The owner Safe address 0x2d8c… also exists on Arbitrum, empty, as 2 of 4 with 0xd46a…, created on 4 May 2026 by an address that is not one of the signer keys. We found no public reason for the removal (Venice's documentation does not mention this key). The Ethereum copies hold almost nothing at rest (0.217 ETH, 0.03 WETH and 1 USDC, about $356 at $1,436 per ETH, at Ethereum block 26,650,356), so the exposure is the money that passes through them. On 11 Dec 2026 the Ethereum copy of the burn Safe 0x35fb… received 200,000 USDC at 16:34 UTC and, at 18:44 UTC, sent it through LI.FI's contract (0x1231DEB6…) and Across to the same Safe address on Base, signed by 2 keys; it did the same with 51,000 USDC on 7 Nov 2025 (Ethereum transactions 0x2f1d6084..., 0xcedac72f..., 0xaec20e9c..., 0x1981cbe6...). While the 200,000 USDC sat there, any two of that Safe's five keys on Ethereum could have moved it, including 0xd46a…, which Venice had removed from the Base Safe in October; the two everyday-wallet keys 0x6847… and 0xc9fd… are both owners of that copy, so those two alone could have moved it (owners read at Ethereum block 26,653,399).",
+      "fix": "Replace signing keys 0x6847… and 0xc9fd…, the two that send the most transactions of their own (0x6847…: 188 on Base and 93 on Ethereum; 0xc9fd…: 193 on Base and 52 on Ethereum), with two fresh keys used only for signing, in every Venice Safe on Base that lists either key (the 8 Safes signed by the same six keys and the two Safes that need 1 signature). If 0x6847… keeps proposing transactions, it does so only as a proposer that cannot sign, and every signer decodes each call before signing. Set the unlimited CoW Swap permissions of the two retiring keys to zero: VVV from 0x6847… on Base, and USDC from 0xc9fd… on Base and on Ethereum. On Ethereum, and for the copy of the owner Safe 0x2d8c… on Arbitrum, change each copy so it has the same signers as the same address on Base (0xd46a… removed) and needs as many signatures as on Base, and at least 3 on the burn Safe 0x35fb…, which needs 2 on Base and on Ethereum today. On any network with the same Safe factory, anyone can create these addresses with their first setup (2 signatures, 0xd46a… included), so send nothing to them on networks other than Base and the corrected copies, and watch for new copies.",
+      "money": "About $770m of VVV (29.3m at $26.25 on 17 Dec) sits in Venice's two main Safes on Base, which need 3 and 4 of the six keys; the two overused keys alone cannot move it. On Ethereum, about $356 at rest (at $1,436 per ETH, 17 Dec 2026) plus any transfer passing through on its way to Base (200,000 USDC for about two hours on 11 Dec 2026), with only 2 keys needed (on the 0x2d8c… and 0x35fb… copies, those same two overused keys alone are enough). On Base, 2,592.5 USDC (block 71,601,134) in Safe 0x87f3…, which key 0x6847… can move alone.",
+      "effort": "About 3 days in all, an estimate (making keys, swapping them on Base, permissions, and the Ethereum and Arbitrum copies); the copies alone are about half a day of signing",
+      "refs": "SECURITY-13, SECURITY-14 A3, SECURITY-16",
+      "area": "Security",
+      "biz": "High",
+      "trust": "High",
+      "duties": [
+        "D7",
+        "D9"
+      ],
+      "status": "open",
+      "plain": "Two of the six treasury signing keys, 0x6847… and 0xc9fd…, also work as everyday wallets and still give CoW Swap unlimited permission over their tokens (0x6847… over its VVV, 0xc9fd… over its USDC); they hold almost none of those tokens today, and CoW can use the permission only through an order the key itself signs. On Ethereum, copies of five treasury Safes need only 2 signatures and still include key 0xd46a…, which Venice removed from those Safes on Base in October and December 2026; an empty copy of the owner Safe on Arbitrum is set up the same way.",
+      "tldr": [
+        "Signing keys 0x6847… and 0xc9fd… also work as everyday wallets and still give CoW Swap unlimited permission over their tokens (0x6847… over its VVV, 0xc9fd… over its USDC). They hold almost none today, but 0x6847… has 24,973 staked VVV (Base block 71,601,134) that it can unstake alone after a 7 day wait, which would bring them under that permission, usable only through a CoW order the key itself signs.",
+        "On Ethereum, copies of five treasury Safes need only 2 signatures and still list key 0xd46a…, which Venice removed from all five on Base (four on 6 Oct, the last on 9 Dec 2026); an empty copy of the owner Safe on Arbitrum is the same.",
+        "The Ethereum copies hold about $356 at rest (at $1,436 per ETH, 17 Dec 2026), but money passes through them on its way to Base: 200,000 USDC on 11 Dec 2026 (there for about two hours) and 51,000 USDC on 7 Nov 2025."
+      ],
+      "deps": "The same 6 keys on Venice's 5 main Base Safes; two smaller Safes need 1 signature (0x7e3b… is 1 of 4 of those keys and holds nothing; 0x87f3… is 1 of 3 with 0x6847 and two other keys and held 2,592.5 USDC at Base block 71,601,134, which 0x6847 alone can move); proposer key 0x6847f9ce (proposed 158 of the 215 executed transactions of the owner Safe 0x2d8c, the second Safe 0x4665 and the emergency Safe 0xc61d, 73%); Safe{Wallet}; copies of the Safes on Ethereum and Arbitrum",
+      "id": "SEC-4",
+      "agent": "WHERE: Base signer keys 0x6847f9ce744ca17bD7f1d68250880Aa269c78158 (VVV allowance to CoW GPv2VaultRelayer 0xC92E8bdf79f0507f65a392b0ab4667716BFE0110) and 0xc9FdC8fac8a3209932DdDF39cbec1693b8F53A6D (USDC allowance to the same relayer on Base and Ethereum). The copies of Safes 0x2d8cb8dc596dad0e1e34e2042e7ae6df93b11524, 0x4665883f3adb708f301ba75764d39ad0cd2a4d84, 0x35fb3b67c57849bf57eb24b061eef0b5e560dc57, 0xb3c89592d84ae6adb6a1aa41515ac14ec822b175 and 0xb6e08047320b4b4d943d7f1363776dddc6f4aa66 on Ethereum, and the copy of 0x2d8c on Arbitrum. Each still lists 0xd46a451000f7e5779cd2554c47b994e737e61090 and needs 2 signatures. All copies run Safe 1.4.1 with no modules and no guard. Today on Ethereum, 0x2d8c and 0x35fb lack 0x6E7f... and 0x1F72...; 0x4665, 0xb3c8 and 0xb6e0 lack 0x6E7f..., 0x1F72... and 0xc9Fd....\nORDER: 1) Humans make two fresh keys used only for signing. 2) On Base, in every Venice Safe that lists 0x6847 or 0xc9fd (the 8 same-six Safes, 0x7e3b3d63 and 0x87f33e34), swapOwner(prevOwner, old key, fresh key). Read getOwners() first to get prevOwner. 3) From 0x6847 on Base: VVV.approve(0xC92E8bdf79f0507f65a392b0ab4667716BFE0110, 0). From 0xc9fd on Base and on Ethereum: USDC.approve(0xC92E8bdf79f0507f65a392b0ab4667716BFE0110, 0). 4) For each copy on Ethereum and Arbitrum, in one Safe transaction: swapOwner(prevOwner, 0xd46a…, a signer of the same address on Base that is not yet an owner of the copy), then addOwnerWithThreshold for each other Base signer still missing, then removeOwner for 0x6847 and 0xc9fd if they are listed. End with the Base threshold, and at least 3 for 0x35fb. Never lower a threshold along the way.\nVERIFY: for each address, getOwners() on the copy is the same set as getOwners() on Base after step 2. getThreshold() equals the Base value, or 3 for 0x35fb. getModulesPaginated is empty. All three approve permissions read 0.\nHUMAN ONLY: key generation and all signatures.\nBRIEF: https://vvv-token-desk.vercel.app/fixes.html#b5",
+      "roles": [
+        "Security",
+        "Contracts"
+      ],
+      "attack": "Cost: any 2 of the 4 or 5 keys on an Ethereum copy; one of them is a key Venice already removed on Base, and on the 0x2d8c… and 0x35fb… copies the two everyday-wallet keys 0x6847… and 0xc9fd… are owners, so those two alone are enough (Ethereum block 26,653,399). Payoff: whatever passes through the Ethereum copies while it sits there (200,000 USDC for about two hours on 11 Dec 2026).",
+      "money_pts": [
+        "About $770m of VVV (29.3m at $26.25 on 17 Dec) in Venice's two main Safes on Base: 3 stolen keys reach 0x4665… (8.7m VVV, about $229m), 4 reach 0x2d8c… (20.6m VVV, about $541m); the two overused keys alone cannot move it",
+        "On Ethereum, about $356 at rest (at $1,436 per ETH, 17 Dec 2026) plus any transfer passing through on its way to Base (200,000 USDC for about two hours on 11 Dec 2026), with only 2 keys needed (on the 0x2d8c… and 0x35fb… copies, those same two overused keys alone are enough)",
+        "2,592.5 USDC (Base block 71,601,134) in the 1 of 3 Safe 0x87f3…, which key 0x6847… can move alone"
+      ]
+    },
+    {
+      "score": 5,
+      "urgency": "Now",
+      "area": "Security",
+      "biz": "Medium",
+      "trust": "High",
+      "duties": [
+        "D7",
+        "D8",
+        "D12"
+      ],
+      "status": "measuring",
+      "title": "Until 26 Dec, if you stake VVV, signing a random-looking string can create a Venice API key that uses your DIEM credit",
+      "plain": "An old way of creating Venice API keys stays on until 26 Dec: a wallet with staked VVV signs a string of random-looking characters, and per Venice's docs that signature creates a key that uses the wallet's daily DIEM credit and any credits or USD on its Venice account. A phishing page could ask for that signature. The docs do not say whether keys made this way stop working after 26 Dec.",
+      "what": "Venice lets a wallet with staked VVV create an API key by signing a message. Since November 2026 that message is readable (\"Venice API key request\", the wallet, the key type). But the older form of the same request (generate_web3_key without a wallet address) still works until 26 Dec 2026 00:00 UTC, per the docs, and checks on 17 Dec (the latest at 23:45 UTC) found Venice's server still hands out these old requests: the wallet signs the raw token, a long string of random-looking characters, which does not say what it does. Per the docs, anyone who gets a VVV staker to sign such a string within the 15 minutes it stays valid can create an INFERENCE key on that staker's Venice account (we did not test this). Per Venice's docs, a key spends in this order: DIEM credit, then earned credits, then bundled credits, then USD. Agents and tools still using the old form, including Venice's own agent skill (veniceai/skills), are due to stop working on 26 Dec, per the docs; the docs do not say whether keys already created the old way stop then too. We did not try to create a key; we found no warning about the signing risk on X, in Venice's changelog or in its docs.",
+      "fix": "First update Venice's own agent skill (veniceai/skills, venice-api-keys), which still teaches the old flow, and warn agent builders. Then bring the cut-off forward so the API refuses unreadable key requests, and move the date in the docs. The docs do not say that keys already made the old way stop working at the cut-off, and a key made without an end date never expires. Venice should find those keys, show in the account how each key was made, tell their owners, and decide whether to turn them off at the cut-off.",
+      "money": "For each staker tricked into signing: their daily Venice credit ($1 a day per staked DIEM, per Venice's DIEM page) plus any credits or USD on their Venice account, until they notice and delete the key in their Venice account; the docs do not say whether keys made this way stop working after 26 Dec. At Base block 71,605,536 (17 Dec 2026 12:44 UTC), the 2,904 wallets that hold both staked VVV (needed to create a key this way) and staked DIEM had 24,444 DIEM staked: up to $24,444 of Venice credit a day at $1 per staked DIEM. All wallets together had 30,079 DIEM staked plus 392 DIEM waiting to unstake; the DIEM contract no longer counts that 392 as staked, and Venice's docs give credit only for staked DIEM. Two Venice guides say the daily amount is proportional to the wallet's share of the staking pool, while the DIEM page says 1 staked DIEM gives $1 a day, so the exact daily amount is not confirmed.",
+      "effort": "hours for the cut-off itself; about 1 to 2 days with the key list change, the skill update and the notices (estimate; Venice's code is private)",
+      "refs": "NOVEL-1, SECURITY-15",
+      "tldr": [
+        "Until 26 Dec 00:00 UTC, Venice's docs say it still creates API keys from a signature on an unreadable token string (generate_web3_key without an address); a check on 17 Dec found its server still hands out these strings.",
+        "A phishing page could get a VVV staker to sign one, then use their DIEM credit and account balance for Venice AI calls; the DIEM tokens stay with the staker.",
+        "We did not try to create a key. Venice announces the 26 Dec cut-off, but we found no warning about the signing risk on X, in its changelog or in its docs."
+      ],
+      "deps": "Venice API key service; users' wallets (blind signing)",
+      "id": "SEC-5",
+      "agent": "WHERE: Venice API key service (private): POST generate_web3_key with a token requested without ?address= (the wallet signs the raw token string); public cut-off 26 Dec 2026 00:00 UTC (docs guides/integrations/generating-api-key-agent). Venice's skill veniceai/skills skills/venice-api-keys/SKILL.md (lines 249 to 264 at commit 8c2c26b) still teaches this flow.\nCHANGE: 1) update that skill and any Venice examples to ?address= plus the readable message; 2) from server logs, count legacy mints and list the clients still using them, then notify them; 3) refuse legacy tokens on POST and move the date in the docs and the Sunset header; 4) find every key minted from a legacy token (from a stored mint method, or from server logs if none was stored), show the creation method in the key list, notify the owning accounts, and decide whether to revoke these keys at the cut-off.\nVERIFY: on staging, a legacy token POST returns 400 \"Tokens without a wallet address are no longer accepted\"; an address-bound mint still works; the key list shows the creation method; a revoked legacy key is refused on its next request.\nHUMAN ONLY: the decision on the date and on revoking old keys, the deploy, the user notice.\nBRIEF: https://vvv-token-desk.vercel.app/fixes.html#b4",
+      "roles": [
+        "Security"
+      ],
+      "attack": "Cost: a phishing page that requests a fresh string and gets a VVV staker to sign it within 15 minutes; the string does not say what it does (until 26 Dec 2026, per Venice's docs; not tested). Payoff: an INFERENCE API key whose Venice AI use is paid from that staker's DIEM credit and account balance; the DIEM tokens themselves stay with the staker.",
+      "money_pts": [
+        "Up to $24,444 of Venice credit a day: 24,444 staked DIEM in the 2,904 wallets that also hold staked VVV and so can be targeted (Base block 71,605,536, 17 Dec 2026; $1 a day per staked DIEM)",
+        "For each staker tricked into signing: their daily DIEM credit plus any credits or USD on their Venice account, until they notice and delete the key",
+        "The docs do not say whether keys made this way stop working after 26 Dec",
+        "All wallets together: 30,079 DIEM staked plus 392 DIEM waiting to unstake (Base block 71,605,536)",
+        "Two Venice guides tie the daily amount to the wallet's share of the staking pool, while the DIEM page says $1 per staked DIEM, so the exact daily amount is not confirmed"
+      ]
+    },
+    {
+      "score": 3,
+      "urgency": "Watch",
+      "area": "Operations",
+      "biz": "Low",
+      "trust": "Medium",
+      "duties": [
+        "D7",
+        "D10",
+        "D17"
+      ],
+      "title": "Holders are not told when Venice queues an admin change; this matters only once the SEC-1 timelock is in place",
+      "what": "Venice publishes no alert when it queues an upgrade, changes who signs for its wallets, changes a permission or changes a setting; the transactions are public on chain, but someone has to watch for them. Today that makes no difference to stakers, because changes take effect at once and leaving takes 7 days (SEC-1). It starts to matter once staking sits behind a 10 day timelock: in the desk's 2,000 simulated runs, which assume stakers still hold any DIEM they minted, stakers who start leaving within two days of the first queued change all get out first, while 95.85% get out if they react only to the upgrade itself, a figure that assumes random attack timing; an attacker who first queues a longer unstaking wait and queues the upgrade only once it applies traps nearly all of them (SECURITY-14). The desk has written and backtested alert rules for four of Venice's Safes, covering owner, threshold, guard and module changes (OPS-1).",
+      "fix": "One step of SEC-1's fix, ready by the same signing rounds: a public feed for every queued timelock call, Safe owner or threshold change, role change and setting change, so stakers can act inside the waiting period.",
+      "money": "No direct loss. Once the timelock is in place, if a bad upgrade were queued, missing alerts would leave about 4% of staked VVV (about $35m at $26.25 on 17 Dec) unable to get out in time in the desk's simulation, which assumes random attack timing; an attacker who queues a longer unstaking wait before the upgrade could trap nearly all stakers who react only to the upgrade (SECURITY-14).",
+      "effort": "2 days",
+      "refs": "SECURITY-14, OPS-1",
+      "status": "open",
+      "plain": "Today an alert could not help stakers: Venice's admin changes take effect at once (SEC-1). Once a 10 day timelock is in place, a public alert lets stakers start leaving at the first queued change instead of when the upgrade itself shows up; the desk's simulation puts that at about 4% of staked VVV with random attack timing, and nearly all stakers who wait for the upgrade could be trapped if an attacker queues a longer unstaking wait first.",
+      "tldr": [
+        "Today no alert can help stakers: Venice's admin changes take effect at once, so there is no waiting period to act in (SEC-1).",
+        "With a 10 day timelock, all stakers who start leaving within two days of the first queued change get out first in the desk's 2,000 simulated runs, which assume they still hold any DIEM they minted; if they react only to the upgrade itself, 95.85% get out with random attack timing, but nearly none if an attacker queues a longer unstaking wait first and the upgrade once it applies (SECURITY-14).",
+        "So in the desk's simulation, with random attack timing, alerts add about 4% of staked VVV, about $35m at $26.25 on 17 Dec, on top of the timelock, and far more against an attacker who queues a longer unstaking wait first; the SEC-1 fix already lists them as a step."
+      ],
+      "deps": "SEC-1 (the timelock) first; then Venice's own monitoring or a public block explorer",
+      "id": "OPR-1",
+      "agent": "WHERE: a public watcher over Base events: timelock 0xa4cd31d20f2392845767aced2db6bb68c3507db9 (CallScheduled, CallExecuted, Cancelled, RoleGranted, RoleRevoked); the 8 treasury Safes (AddedOwner, RemovedOwner, ChangedThreshold, ExecutionSuccess); staking 0x321b7ff75154472b18edb199033ff4d116f340ff (Upgraded, OwnershipTransferred, emission and cooldown setters); DIEM 0xf4d97f2da56e8c3098f3a8d538db630a2606a024 (RoleGranted, RoleRevoked).\nCHANGE: post each event within 5 minutes to a public feed (web page plus RSS or webhook), with a plain-English line and the transaction link.\nVERIFY: replay 2026 history: every known admin event produces exactly one post (the desk's replay fired 29 times, all on real events, OPS-1).\nHUMAN ONLY: choosing the channels.\nBRIEF: none",
+      "roles": [
+        "Operations",
+        "Security"
+      ],
+      "money_pts": [
+        "No direct loss today",
+        "Once the SEC-1 timelock is in place: about 4% of staked VVV, about $35m at $26.25 on 17 Dec, in the desk's simulation with random attack timing, and up to nearly all stakers who react only to the upgrade if an attacker queues a longer unstaking wait first (SECURITY-14)"
+      ],
+      "part_of": "SEC-1"
+    },
+    {
+      "score": 6,
+      "urgency": "30 days",
+      "title": "One borrower's loans would let liquidators sell about $7.2m of VVV if the price fell about 43%",
+      "what": "On Morpho, people post VVV as collateral to borrow dollars. One borrower (0xc99882e7…) has posted 590,814 VVV in two Morpho VVV/USDC markets and borrowed $6.7 million. If the VVV price fell from $26.25 (the Morpho market's own price feed at Base block 71,601,134, 17 Dec 12:30 UTC) by 43% to $14.92 (larger market) or by 39% to $16.03 (smaller market), liquidators could repay the loans and take about 482,500 VVV (about $7.2 million at those prices) from the two positions, likely selling it over the following hours (SIM-2, a model of the larger loan at Base block 71,221,040: in 18,000 seeded runs the fastest full seizure took about 106 minutes, median 207), which would push the price down further and could set off more sales (Morpho positions read 17 Dec 2026). A smaller 30% fall would already force the sale of other borrowers' collateral backing about $320,000 of loans (in three Morpho VVV markets). Our price model also makes one-day falls of 24% or more two to three times rarer than they have been since March 2025, and gives no chance to a one-day fall above 30%, so it understates the risk.",
+      "fix": "Do not lend or give treasury VVV to heavily borrowed wallets, watch this loan with an alert, and consider a standing order from the treasury to buy VVV at the forced-sale prices, so a crash could become a buyback at low prices instead of a spiral (a choice to buy while the price may still be falling, not a sure gain).",
+      "money": "About $7.2m (482,500 VVV) seized by liquidators and likely sold over hours after a 43% fall (about $0.56m already after 39%), pushing the price lower for every holder; at a 30% fall, about $320,000 of other borrowers' loans liquidated",
+      "effort": "1 day",
+      "refs": "ECON-11, RISK-4, SIM-2, SIM-4, OPS-1, VERIFY-2, VERIFY-29, VERIFY-35, NOVEL-4",
+      "area": "Market risk",
+      "biz": "High",
+      "trust": "Medium",
+      "duties": [
+        "D12",
+        "D13",
+        "D9"
+      ],
+      "status": "open",
+      "plain": "One borrower has posted 590,814 VVV as collateral on Morpho to borrow $6.7m. If VVV fell 43% from $26.25 (17 Dec), liquidators could take about 482,500 VVV of that collateral and sell it, pushing the price down further; a 39% fall already lets them take about 35,200 VVV from the smaller loan. Our price model also makes one-day falls of 24% or more two to three times rarer than they have been since March 2025.",
+      "tldr": [
+        "Borrower 0xc99882e7… has 590,814 VVV posted against $6.7m of USDC loans on Morpho.",
+        "A 43% fall from $26.25 (to $14.92) lets liquidators take about 482,500 VVV (about $7.2m at the liquidation prices) from its two positions; a 39% fall (to $16.03) reaches only the smaller one, about 35,200 VVV.",
+        "Its first 104,125 VVV came from Venice's owner Safe on 4 Feb 2026."
+      ],
+      "deps": "Morpho markets; one borrower 0xc99882e7…; price feeds (Chainlink VVV/USD for this loan; API3 for the VVV/WETH market); Aerodrome pool depth",
+      "id": "MKT-1",
+      "agent": "WHERE: Morpho on Base, VVV/USDC market; borrower 0xc99882e7... (590,814 VVV collateral, liquidation near $14.92); treasury Safes 0x2d8c... and 0x4665....\nCHANGE: treasury rule: no VVV to wallets with a loan above a set loan-to-value; a price alert 15% above the liquidation price; optional standing CoW Swap limit buys from a treasury Safe between $14.92 and $16.03.\nVERIFY: backtest the alert on the 29 Nov 2026 near-liquidation (the desk's 1.3 line fired when the loan opened on 20 Nov, in 3 episodes up to the 29 Nov low and in 8 episodes in all up to 11 Dec, OPS-1).\nHUMAN ONLY: treasury decisions and signatures.\nBRIEF: none",
+      "roles": [
+        "Security",
+        "Operations"
+      ],
+      "attack": "Attack to measure: how much selling it would take to push VVV from $26.25 to $16.03 or $14.92 and let liquidators take about 482,500 VVV ($7.2m), and whether buying back after the cascade would repay it. Not measured yet.",
+      "money_pts": [
+        "About $7.2m (482,500 VVV) seized by liquidators after a 43% fall, likely sold over hours, pushing the price lower for every holder",
+        "about $0.56m already after a 39% fall",
+        "at a 30% fall, about $320,000 of other borrowers' loans liquidated"
+      ],
+      "question": "Internal treasury and risk alignment: what policy should govern treasury transfers to heavily borrowed wallets and optional standing treasury buy bids near the $14.92 to $16.03 liquidation zone? Priority 6 reflects the on-chain forced-sale exposure alone (about 482,500 VVV, about $7.2m after a 43% fall from $26.25, MKT-1), independent of who controls wallet 0xc99882e7; repaying $1.567m in all, 88% of it this borrower's, lifts every Morpho VVV position to health 2.0 (VERIFY-29, Base block 71,265,758, 16 Dec 2026)."
+    },
+    {
+      "score": 5,
+      "urgency": "Now",
+      "title": "Venice's 4 of 6 Safe can mint any amount of DIEM, burn anyone's DIEM or lock new withdrawals, with no delay",
+      "what": "DIEM (0xf4d9…a024 on Base) cannot be upgraded, but who holds its roles can be changed. Minting and burning need the MINTER_BURNER_ROLE, which today only the staking contract holds. Venice's main treasury Safe (0x2d8c…1524, 4 of 6) holds DEFAULT_ADMIN_ROLE, which administers that role. So in one transaction the Safe can grant itself the mint and burn role (a grant simulated from the Safe succeeds), and the role holder can then mint any amount of DIEM (a mint of 1 billion DIEM simulated from it succeeds) or burn DIEM from any address. No contract upgrade and no waiting period are needed (simulated at Base block 71,601,134 and again on the latest block on 17 Dec). The Safe can also create DIEM without touching DIEM's roles: as owner of the staking contract, it can rewrite the DIEM mint rate (setDiemMintCurve, no bounds) or upgrade staking at once (SEC-1). The same Safe can also change the withdrawal wait (setCooldownDuration, today 1 day) at once. Set to zero, the same DIEM could be unstaked and staked again from a second account within minutes (shown on a copy of the chain); whether Venice would then give credit for it twice in one day depends on how Venice's servers count staked DIEM, which was not tested. Set very high, every new withdrawal request would stay locked for that long (or fail outright at the largest values); requests already made keep their end date, because it is fixed when the request is made (Diem.sol, initiateUnstake), unless the holder adds to the pending request, which moves the whole pending amount to the new end date (Diem.sol:77-78). What minting more DIEM would mean: each staked DIEM is worth $1 of Venice API credit a day, so minted DIEM, once staked, would claim $1 of API credit per DIEM per day, which Venice would have to serve at its own cost or refuse on its servers; selling it would push the price down for every holder. 37,422 DIEM existed at Base block 71,601,134 on 17 Dec (30,471 of them held in DIEM staking, including some waiting to be withdrawn), worth about $78m at $2,079 each (CoinGecko, 17 Dec 13:40 UTC). Up to 17 Dec the Safe has never granted itself the mint and burn role or changed DIEM's withdrawal wait, though as owner of staking it has rewritten the DIEM mint rate before (most recently at Base block 51,307,352) and upgraded staking in August 2025.",
+      "fix": "Part of SEC-1's fix, in its second Safe transaction: after the timelock's delay is 10 days and the single key's roles on it are removed (SEC-2), move DIEM's admin role (DEFAULT_ADMIN_ROLE) behind it in the same Safe transaction that moves staking behind it (SEC-1): grant the role to the timelock first, then remove it from the Safe. Both moves are needed: the staking contract holds DIEM's mint and burn role, and today the Safe, as owner of staking, can rewrite the DIEM mint rate or upgrade staking at once. After both moves, any new DIEM role, change to the withdrawal wait, change to the mint rate or staking upgrade is announced on chain 10 days before it can take effect. Someone must watch the timelock for scheduled calls to DIEM or staking and alert holders the same day, or the 10 days protect only holders who watch the chain themselves (OPR-1). This gives holders notice, not a ban: minting any amount of DIEM is still possible after the 10 days. Cost to Venice: any change to the withdrawal wait, and any new DIEM minter such as a replacement staking contract, will wait 10 days; the move can be undone the same way after 10 days. Later, and only with an audit: a new DIEM token that only the staking contract can mint, with a fixed maximum supply and a withdrawal wait limited to a set range, plus fixed bounds on the DIEM mint rate in the next staking version. DIEM cannot be upgraded, so this means every holder moves to a new token, including the 30,471 staked DIEM and the Venice credit system that reads them.",
+      "money": "All DIEM, about $78m (37,422 DIEM at $2,079 each, CoinGecko 17 Dec), which could be diluted by minting any amount or burned from holders; plus $1 of API credit a day for each minted DIEM that is staked, at Venice's cost unless its servers refuse it",
+      "effort": "0.25 day to add the two DIEM calls to the timelock Safe transaction (part of brief 1, 1.5 to 2 days in all, including a rehearsal on a copy of the chain). A new DIEM token and holder migration is a separate, larger project and is not estimated here.",
+      "refs": "RISK-7, SECURITY-15, SECURITY-14 A4",
+      "area": "Security",
+      "biz": "Medium",
+      "trust": "Medium",
+      "duties": [
+        "D1",
+        "D6",
+        "D7"
+      ],
+      "status": "open",
+      "plain": "One transaction from Venice's 4 of 6 Safe can give it the power to mint any amount of DIEM or burn anyone's DIEM, and it can lock new DIEM withdrawal requests at once. None of this has happened: up to 17 Dec only the staking contract has held the mint and burn role, and the withdrawal wait has never been changed from 1 day.",
+      "tldr": [
+        "Venice's 4 of 6 Safe administers DIEM's mint and burn role and can grant it to itself in one transaction, with no delay; it has never done so.",
+        "Then it can mint any amount of DIEM (each staked DIEM claims $1 of API credit a day) or burn anyone's DIEM; all 37,422 DIEM are worth about $78m at $2,079 each (17 Dec).",
+        "Fix: move DIEM's admin role behind the 10 day timelock in the same transaction as the staking fix (SEC-1, after SEC-2); a hard cap needs a new DIEM token, because DIEM cannot be upgraded."
+      ],
+      "deps": "Owner Safe (DIEM DEFAULT_ADMIN)",
+      "id": "SEC-6",
+      "agent": "WHERE: Base. DIEM 0xf4d97f2da56e8c3098f3a8d538db630a2606a024 (not upgradeable, plain OZ AccessControl, not enumerable). DEFAULT_ADMIN_ROLE (0x00) held by Safe 0x2d8cb8dc596dad0e1e34e2042e7ae6df93b11524; MINTER_BURNER_ROLE 0xcfd53186d792f1ec9d0679afc2dc3ffc86fc31fe1e0f342b838eb6c3eade62b3 held by staking 0x321b7ff75154472b18edb199033ff4d116f340ff; setCooldownDuration is onlyRole(DEFAULT_ADMIN_ROLE), no bounds (Diem.sol:54-57). Staking owner (Safe) can call setDiemMintCurve (0x0caf48d3, StakingV2.sol:76-86, no bounds) or upgrade staking, so DIEM is only closed together with SEC-1.\nCHANGE: in Safe tx 2 (after the A1 executeBatch and the staking transferOwnership): DIEM.grantRole(0x00, timelock 0xa4cd31d20f2392845767aced2db6bb68c3507db9) (2f2ff15d), then DIEM.renounceRole(0x00, Safe) (36568abe). Grant before renounce; the reverse leaves DIEM with no admin. Later, separate and audited: new DIEM token mintable only by staking, fixed max supply, bounded cooldown; bounds on setDiemMintCurve in the next staking version; holder migration incl. staked DIEM and Venice credit backend.\nVERIFY: on a fork: hasRole(0x00, Safe) == false and hasRole(0x00, timelock) == true; from the Safe, DIEM.grantRole(MINTER_BURNER_ROLE, Safe) and DIEM.setCooldownDuration(0) both revert (0xe2517d3f); staking owner() == timelock and setDiemMintCurve from the Safe reverts. Before signing, read every RoleGranted and RoleRevoked event on DIEM since deployment (Base block 34,328,491) with an indexer or a node without log limits, and confirm only the timelock will hold DEFAULT_ADMIN_ROLE and only staking holds MINTER_BURNER_ROLE.\nMONITOR: alert on every timelock CallScheduled whose target is DIEM or staking (OPR-1).\nHUMAN ONLY: Safe signatures.\nBRIEF: https://vvv-token-desk.vercel.app/fixes.html#b1",
+      "roles": [
+        "Security",
+        "Contracts",
+        "Design"
+      ],
+      "attack": "Cost: 4 of 6 signatures, no delay. Payoff: any amount of DIEM, each minted DIEM that is staked claiming $1 of API credit a day unless Venice's servers refuse it, or DIEM sold into the market. Another use of the same signatures: set DIEM's withdrawal wait to zero so DIEM can move to a second account and be staked again within minutes (shown on a copy of the chain); whether that lets it earn credit twice in one day depends on how Venice counts staked DIEM off chain, which was not tested.",
+      "money_pts": [
+        "All DIEM, about $78m (37,422 DIEM at $2,079 each, CoinGecko 17 Dec), which could be diluted by minting any amount or burned from holders",
+        "plus $1 of API credit a day for each minted DIEM that is staked, at Venice's cost unless its servers refuse it"
+      ],
+      "part_of": "SEC-1"
+    },
+    {
+      "score": 6,
+      "urgency": "30 days",
+      "area": "Token economics",
+      "biz": "High",
+      "trust": "High",
+      "duties": [
+        "D2",
+        "D3",
+        "D14",
+        "D17"
+      ],
+      "title": "Venice does not publish what share of revenue funds the VVV buy-and-burn",
+      "what": "Each staked DIEM gives its holder $1 of Venice usage per day. Today 30,471 DIEM are staked, so token holders can use at most about $30,000 of Venice per day, or $11.1 million a year. Venice's founder said on 24 Nov 2026 that revenue had crossed a $200 million yearly rate, so even if every staker used all of their allowance, token-paid usage would be only about 5.6% of the business, and Venice is paid no cash for that usage; its take is 20% of the staking rewards on the VVV locked to mint DIEM (read on chain). What connects VVV to the whole business is that Venice uses part of its revenue to buy VVV and destroy it (the buy-and-burn).",
+      "fix": "Publish each month how much of revenue went to buying and burning VVV, so the link holders care about can be checked. Give DIEM a reason to exist that a credit card cannot match, for example private payment, or building on the agent API keys Venice already lets a wallet with staked VVV create and cap in DIEM. We are measuring this in more detail now.",
+      "money": "No direct loss; the claim that VVV is tied to Venice's revenue, which holders and exchanges rely on",
+      "effort": "1 day to report",
+      "refs": "ECON-12, BURN-12",
+      "status": "measuring",
+      "plain": "Staked DIEM can pay for at most $11.1m of inference a year, about 5.6% of the $200m yearly revenue rate Venice's founder stated on 24 Nov 2026, and that inference costs the holder nothing per use. What ties VVV to the whole business is the buy-and-burn paid from revenue.",
+      "tldr": [
+        "Staked DIEM can pay for at most $11.1m of Venice a year, about 5.6% of the $200m yearly revenue rate Venice's founder stated.",
+        "What ties VVV to the whole business is the revenue-funded buy-and-burn, for which Venice states fixed amounts per purchase but not the total share of revenue."
+      ],
+      "deps": "AI providers behind DIEM (OpenAI, Anthropic, xAI, Fireworks, DeepInfra and others, per venice.ai/subprocessors); burn bot and Aerodrome",
+      "id": "TOK-1",
+      "agent": "WHERE: public data: burn Safe 0x35fb3b67c57849bf57eb24b061eef0b5e560dc57 (USDC in), burn bot 0xe3157fc487c8d17bc4e7dc09c8186df657f682e7 (swaps), VVV sent to the zero address 0x0000000000000000000000000000000000000000 (34,027,821 VVV held there at block 71,601,134).\nCHANGE: a monthly report: share of revenue burned, VVV burned, dollars spent, execution loss; a stated reason to hold DIEM that a card cannot match (private payment, agent payments in DIEM).\nVERIFY: anyone can recompute each monthly figure from chain data within 0.1%.\nHUMAN ONLY: the revenue figure and product decisions.\nBRIEF: none",
+      "roles": [
+        "Strategy",
+        "Design"
+      ],
+      "money_pts": [
+        "No direct loss",
+        "the claim that VVV is tied to Venice's revenue, which holders and exchanges rely on"
+      ],
+      "kind": "note"
+    },
+    {
+      "score": 3,
+      "urgency": "Now",
+      "area": "Operations",
+      "biz": "Medium",
+      "trust": "High",
+      "duties": [
+        "D14",
+        "D15",
+        "D9"
+      ],
+      "status": "open",
+      "title": "If Venice puts staking behind its timelock with a 10 day delay before 5 Jan, the announced 5 Jan cut must be queued by 26 Dec",
+      "plain": "Part of SEC-1's fix: it only matters if Venice takes that fix before 5 January, and then the three cuts can be queued in the same Safe transaction. Today nothing forces a date: the owner wallet can still cut the rate directly on 5 January, as it did for every past cut.",
+      "what": "Facts, read on chain at Base block 71,605,818 (17 Dec 2026): the staking contract is owned directly by Venice's 4 of 6 owner Safe; the owner-only setEmissionRate call succeeds when simulated from that Safe and is refused for anyone else; Venice's timelock contract still has a 10 minute delay, staking is not behind it, and nothing has been queued on it from block 71,537,000 to 71,606,670 (0 events). All eight past rate cuts were direct Safe transactions, each landing between 14:07 and 19:41 UTC (0.6 to 0.8 days after 00:00 UTC on the day it took effect). Venice announced on X on 9 Dec 2026 three cuts: 1.8m VVV a year on 5 Jan, 1.5m on 5 Feb, 1.0m on 5 Mar. Is a timelock planned? Not publicly: we found no Venice statement, post or doc announcing one, though X could not be searched. The only signs of intent are the timelock contract deployed on 22 July 2026 from the same address that deployed DIEM (its code comment says it is for the staking, VVV and DIEM contracts with a 72 hour delay), two calls scheduled through it on a pilot contract (one executed, one cancelled) and two emergency calls that skipped the delay (blocks 53,969,705 and 55,821,370), the owner Safe moving the pilot to the timelock (making the timelock admin of the pilot PesosPerDay token and then giving up its own admin role, Safe nonces 162 and 165, Base blocks 53,523,749 and 53,988,345, 5 and 6 Nov 2026; handing it the pilot staking contract, Safe nonce 166, Base block 55,814,862, 10 Nov 2026), and Trust Security listing its review as in progress since July 2026. So the deadline is conditional: it exists only if Venice follows our top recommendation and moves staking behind a 10 day delay before 5 January. In that case, and once the emergency role that skips the delay is removed, every rate change must be queued 10 days ahead, and our audit checked on a copy of the chain that the 5 January cut can then be queued only until 26 December 2026 00:00 UTC if it is to be ready at 00:00 UTC on 5 January; queued later on 26 December, it can be ready on 5 January no earlier than the same time of day.",
+      "fix": "Decide this week which path to take, and give it an owner on the operations calendar next to the other 26 December date (the end of blind-signed API key requests, which is firm). Path A: move staking behind the timelock before 26 December with the three cuts queued in the same transaction (the payloads we prepared, in SECURITY-14 data/calldata.txt, include the three cut schedules, to be sent in the same Safe transaction), so each cut can be executed by anyone from 00:00 UTC on its date. Path B: make the 5 January cut directly as before, then move staking behind the timelock and queue the February and March cuts at least 10 days ahead. Either way, publish the times.",
+      "money": "No direct loss; whether an announced supply cut lands on the announced day",
+      "effort": "a decision this week; hours of work inside the timelock change",
+      "refs": "AUDIT-1, SECURITY-14, SUPPLY-1",
+      "tldr": [
+        "Only if Venice moves staking behind a 10 day timelock before 5 Jan: the announced 5 Jan cut must then be queued by 26 Dec 00:00 UTC to be ready at 00:00 UTC on 5 Jan, and before 26 Dec ends to be ready on 5 Jan at all.",
+        "We found no timelock announcement in Venice's docs (X could not be searched for one), and today the owner Safe can still cut the rate directly on the day."
+      ],
+      "deps": "Owner Safe signers' availability before 26 Dec; timelock 0xa4cd",
+      "id": "OPR-2",
+      "agent": "WHERE: staking 0x321b7ff75154472b18edb199033ff4d116f340ff, setEmissionRate(uint256) (selector a1bdb15e). Rates: 57077625570776255 (1.8m a year, 5 Jan 2027), 47564687975646879 (1.5m, 5 Feb), 31709791983764586 (1.0m, 5 Mar).\nCHANGE: Path A: queue the three calls through the timelock inside Safe tx 2, each schedule's delay = target time minus the execution second of Safe tx 2 (at least 864000, so Safe tx 2 must land before 2026-12-26T00:00:00Z); each cut then becomes executable, by anyone, from 00:00 UTC on its date. Path B: Safe calls setEmissionRate directly on 5 Jan, then moves to the timelock and queues Feb and Mar at least 10 days ahead.\nVERIFY: fork: each operation becomes ready exactly at its date; the rate read after execution equals the value.\nHUMAN ONLY: choosing the path, signatures.\nBRIEF: https://vvv-token-desk.vercel.app/fixes.html#b1",
+      "roles": [
+        "Design",
+        "Contracts",
+        "Strategy"
+      ],
+      "money_pts": [
+        "No direct loss",
+        "whether an announced supply cut lands on the announced day"
+      ],
+      "part_of": "SEC-1"
+    },
+    {
+      "score": 5,
+      "urgency": "30 days",
+      "title": "Before July 2027, secure $1m in bids on Coinbase and another $1m on Base",
+      "what": "When Venice raised money in July 2026, investors got 1.5 million VVV and the right to buy 5 million more at about $13.30 each over eight years. The grant and any exercised tokens are locked for one year and then released evenly over three years. The grant starts vesting from around July 2027 at about 1,370 VVV a day. If investors exercise all warrants up front, the total rises to about 5,936 VVV a day. Venice's founder said that if investors leave some warrants unexercised, “that share of the 6.5m VVV remains on Venice's balance sheet”. At Base block 71,601,134, Venice's Safes hold about 31m free VVV. The balances alone cannot tell us which wallet will pay investors. VVV traded around $26 on 17 Dec 2026. We use $26.25 for comparison. Investors decide whether to exercise, hold, stake or sell.",
+      "fix": "Publish the vesting dates and alert on the first claim. Before July, request separate quotes to maintain $1m in bids within 2% of mid on Coinbase and $1m on Base. Address Coinbase’s $628k shortfall first. Require backup liquidity on Base and deadlines for refilling both venues.",
+      "money": "If investors exercise all warrants up front, $156k worth of VVV vests each day ($4.67m per 30 days) at $26.25 per VVV. Modeled burns cover $44k a day ($1.31m per 30 days). If investors sell the entire release, other buyers need to absorb $112k a day ($3.36m per 30 days).",
+      "effort": "1 day",
+      "refs": "ECON-13, SUPPLY-8, MODEL-12, SUPPLY-2, SUPPLY-3, VERIFY-35",
+      "area": "Supply",
+      "biz": "High",
+      "trust": "Medium",
+      "duties": [
+        "D9",
+        "D12",
+        "D17"
+      ],
+      "status": "open",
+      "plain": "The grant starts vesting around July 2027. After full exercise, selling 28% of the daily release would match modeled burns.",
+      "tldr": [
+        "The Series A grant covers 1.5m VVV and investors have the right to buy 5m more. The grant alone releases $36k a day ($1.08m per 30 days) at $26.25 per VVV.",
+        "With full exercise, 2.17m VVV vest per year. That is more than twice the new VVV that staking rewards will create each year from March 2027 under the announced schedule. Selling just 28% of the release would match modeled burns."
+      ],
+      "deps": "the payout route Venice chooses (we found no Sablier stream for this package on Base, indexer query of 17 Dec 2026); exchanges and Aerodrome liquidity",
+      "id": "SUP-1",
+      "agent": "Publish the grant schedule and exercised amount separately. Reconcile claims to the announced allocation. Collect separate Coinbase and Base quotes, test uptime and refill time, and check that collateral is independent across venues. Recalculate weekly once vesting starts.",
+      "roles": [
+        "Contracts",
+        "Operations"
+      ],
+      "money_pts": [
+        "Up to 6.5m VVV (about $171m at $26.25, Base block 71,601,134, 17 Dec 2026) vest over three years if all warrants are exercised up front.",
+        "The model uses the average burn value from Oct 19 through Dec 13, 2026 as a 30-day budget. It assumes purchases for burns offset sales dollar for dollar.",
+        "A separate price simulation uses the full release. In that scenario, if investors sell 60% of it, the price ends 2027 about 12% lower than without it."
+      ],
+      "kind": "note",
+      "question": "Internal release-calendar alignment: when the 12 vesting streams in Sablier 0x4cb16d41 end on 27 Jan 2027, publishing a treasury schedule for the 30,985,481 VVV held across the eight Safes sharing Venice's six keys (VERIFY-35, Base block 71,175,157, 16 Dec 2026) and paying the 6.5m VVV investor package (about $171m at $26.25, Base block 71,601,134, 17 Dec 2026) as a public stream from about July 2027 gives the market clear visibility."
+    },
+    {
+      "score": 5,
+      "urgency": "30 days",
+      "title": "The token pages could be tampered with to steal from stakers",
+      "what": "A web page can tell the browser which outside code it is allowed to run. venice.ai's token pages and VVV and DIEM landing pages (/token, /token/burns, /lp/vvv, /lp/diem) do not set that rule (no script-src in their Content-Security-Policy header), and the 75 code files of /token carry no fingerprints (integrity hashes). If code from one of the suppliers built into or loaded by these pages were hacked (Reown/WalletConnect, Clerk, PostHog, Sentry, Intercom), or Venice's own cdn.venice.ai that serves the /lp pages, injected code could swap the address users approve when they stake, and the wallet would show a normal-looking request. The domain, registered through Cloudflare, also lacks a registry lock against hijacking. The VVV and DIEM landing pages (/lp/vvv, /lp/diem) also load a Google Tag Manager container (GTM-KFP6HX49, through amped.venice.ai): whoever can publish to that container can add any code to those pages; venice.ai's home page and /pricing load it too, and /token does not (read 17 Dec 2026 23:38 UTC). This keeps happening: Ledger's Connect Kit library (14 Dec 2023), the chalk/debug npm hijack that rewrote wallet addresses in browsers (Sep 2025), AppsFlyer's web SDK serving an address swapper (Mar 2026), the Axios npm hijack (31 Mar 2026, GitHub advisory GHSA-fw8c-xr5c-95f9, which took over the machines that installed it rather than swapping addresses in pages), and Optimizely's tag platform injecting an address swapper into the sites of 178 organisations, ledger.com among them (16 Nov 2026). Venice's own DIEM calculator (diem-calculator.venice.ai) already sends the strict rule.",
+      "fix": "Add the same strict rule the DIEM calculator page has to the token pages, take Tag Manager off /lp/vvv and /lp/diem (or limit what it may load), add file fingerprints, and turn on a registry lock for the domain. The script rule blocks code from hosts it does not list, fingerprints block changed copies of listed files, and taking Tag Manager off removes tags published through it. None of these stops hacked code built into Venice's own files (Reown/WalletConnect, Sentry, PostHog) or served live from a host the rule allows (Intercom, Clerk): for those, pin and review dependency updates before each build and keep the Intercom widget off /token.",
+      "money": "The VVV of every user who approves or stakes on venice.ai while the page is compromised",
+      "effort": "1 to 2 days",
+      "refs": "SECURITY-15, PRIVACY-2",
+      "area": "Security",
+      "biz": "Medium",
+      "trust": "High",
+      "duties": [
+        "D7",
+        "D8"
+      ],
+      "status": "open",
+      "plain": "venice.ai's token pages do not restrict which scripts may run, so a script from another host, such as a hacked tag account or CDN file, could swap the address users approve. Venice's DIEM calculator page already has this protection.",
+      "tldr": [
+        "venice.ai's token pages do not limit which outside code may run, and /lp/vvv and /lp/diem load a Google Tag Manager container that can add any code.",
+        "A hacked supplier or tag account could swap the address users copy or approve: this hit ledger.com and 177 other organisations' sites through Optimizely on 16 Nov 2026.",
+        "Venice's own diem-calculator.venice.ai already has the protection."
+      ],
+      "deps": "Google Tag Manager container GTM-KFP6HX49 and whoever can publish to it; Reown/WalletConnect; Clerk; Sentry; PostHog; Intercom; Vercel; Cloudflare (edge and registrar); npm packages in the build",
+      "id": "SEC-7",
+      "agent": "WHERE: venice.ai response headers for /token, /token/burns, /lp/vvv, /lp/diem (served through Cloudflare and Vercel). Tag Manager container GTM-KFP6HX49 loaded through amped.venice.ai on /lp/vvv and /lp/diem. Domain registrar: Cloudflare.\nCHANGE: Content-Security-Policy-Report-Only with a script-src and connect-src allow list, one week of reports, then enforce; remove Tag Manager from the two landing pages or restrict its tags and publishers; integrity hashes on scripts; registry lock on venice.ai; for supplier code built into Venice's own bundle or served live from an allowed host (Intercom, Clerk), which the policy does not stop, pin dependencies, review lockfile changes and keep the Intercom widget off /token.\nVERIFY: curl -I shows script-src on each page; the staking flow passes end to end with the policy enforced; a script from another host is blocked.\nHUMAN ONLY: deploy, registrar request.\nBRIEF: https://vvv-token-desk.vercel.app/fixes.html#b7",
+      "roles": [
+        "Security"
+      ],
+      "attack": "Cost: compromise one supplier whose code is built into or loaded by the token pages, or Venice's cdn.venice.ai. Payoff: the VVV of every user who approves or stakes while the page is altered; the wallet shows a normal-looking request.",
+      "money_pts": [
+        "The VVV of every user who approves or stakes on venice.ai while the page is compromised"
+      ]
+    },
+    {
+      "score": 4,
+      "urgency": "Watch",
+      "title": "Using DIEM credit ties your public wallet to your Venice account",
+      "what": "To spend DIEM credit, you sign in to venice.ai with the wallet that staked it, so Venice links that wallet to your account. At the same time, anyone can look up on the blockchain how much DIEM each wallet has staked, which is how many dollars it can spend on Venice per day. If that wallet can be traced to a person (for example through an exchange or a named address), their Venice usage budget becomes public. Venice's written privacy promise is about the content of your prompts, not this, but its /about page suggests more: it says 'No accounts required, no downloads, no data collection' (read 17 Dec 2026 23:38 UTC).",
+      "fix": "Offer a way to use DIEM credit that cannot be traced back to the staking wallet, for example one-time anonymous credit tokens (Privacy Pass, the IETF standard (RFC 9576) Cloudflare co-wrote and uses) or a cryptographic proof of stake. At Base block 71,578,880 (17 Dec 2026 11:15 UTC), at least 35.6% of DIEM credit sat in wallets that public data alone links to an exchange or fiat on-ramp (within three funding hops) or to a Basename or ENS name; counting unlabelled hot wallets, Safes and vaults as well gives 49.7%. Bridged funding and outbound deposits were not traced (PRIVACY-1).",
+      "money": "Users' privacy: anyone can see a traceable wallet's daily Venice budget; and Venice's privacy brand",
+      "effort": "weeks",
+      "refs": "PRIVACY-1, SECURITY-15",
+      "area": "Privacy",
+      "biz": "Low",
+      "trust": "High",
+      "duties": [
+        "D1",
+        "D6",
+        "D16"
+      ],
+      "status": "open",
+      "plain": "To use DIEM credit you sign in with the staking wallet, and anyone can see how much DIEM that wallet stakes, which is how much it can spend on Venice each day.",
+      "tldr": [
+        "Spending DIEM credit means signing in to venice.ai with the staking wallet, which links it to the account.",
+        "Each wallet's staked DIEM, so its daily Venice budget, is public on chain."
+      ],
+      "deps": "Base (public ledger); Sentry and Reown (receive the wallet address); Venice account system (Clerk)",
+      "id": "PRV-1",
+      "agent": "WHERE: DIEM credit redemption in Venice's backend (private).\nCHANGE: issue blinded one-time credit tokens against a proof of staked DIEM (Privacy Pass, RFC 9576 and RFC 9578) and accept them on API calls with no wallet link.\nVERIFY: requests paid with tokens carry no wallet address in server logs; a token spent twice is rejected.\nHUMAN ONLY: product decision, deploy.\nBRIEF: none",
+      "roles": [
+        "Design",
+        "Strategy"
+      ],
+      "money_pts": [
+        "Users' privacy: anyone can see a traceable wallet's daily Venice budget",
+        "Venice's privacy brand"
+      ]
+    },
+    {
+      "score": 2,
+      "urgency": "30 days",
+      "area": "Privacy",
+      "biz": "Medium",
+      "trust": "High",
+      "duties": [
+        "D16",
+        "D17"
+      ],
+      "title": "The app could show more clearly which models pass your prompt to the model company",
+      "what": "Venice's public model list (471 models, read 17 Dec 2026 15:39 UTC) marks each model 'private' or 'anonymized'. Private means the prompt is not kept after the answer. Anonymized means Venice hides who you are, but the company running the model, such as OpenAI, Anthropic or Google, still receives your prompt and applies its own rules for keeping it. 69 of 142 text models, 44 of 55 image models and 164 of 187 video models are anonymized. Only 10 text models run in sealed hardware with end-to-end encryption. Venice's docs explain this; the marketing as 'private AI' can read as if all of it is private.",
+      "fix": "Keep private models the default (the models API marks a private model as the app default, read 17 Dec 2026 23:39 UTC), show clearly in the app when a model is anonymized (we did not check the app's model picker), publish each model company's data-keeping terms, and reword the home page line 'Venice ensures your conversations remain yours alone' and the /about line 'no data collection'.",
+      "money": "Users' prompts, sent to OpenAI, Anthropic, Google, Alibaba and others for 69 of 142 text models; and the 'private AI' brand",
+      "effort": "days",
+      "refs": "BRAND-1",
+      "status": "open",
+      "plain": "Venice calls these models 'anonymized': it hides who you are, but OpenAI, Anthropic, Google, Alibaba and others still receive the prompt under their own rules. 73 of 142 text models are zero retention.",
+      "tldr": [
+        "69 of 142 text models are 'anonymized': the model company (mostly OpenAI, Anthropic and Google) still receives the prompt.",
+        "Only 10 text models run in sealed hardware with end-to-end encryption."
+      ],
+      "deps": "Third-party model companies (the anonymized tier)",
+      "id": "PRV-2",
+      "agent": "WHERE: Venice's model list (each model is labelled private or anonymized in Venice's public docs) and the app's model picker.\nCHANGE: keep private models the default; a visible label on anonymized models; publish each model company's data-keeping terms.\nVERIFY: the app's default model stays private (the models API marked it private on 17 Dec 2026); every anonymized model shows the label.\nHUMAN ONLY: product decision, deploy.\nBRIEF: none",
+      "roles": [
+        "Strategy"
+      ],
+      "money_pts": [
+        "Users' prompts, sent to OpenAI, Anthropic, Google, Alibaba and others for 69 of 142 text models",
+        "the 'private AI' brand"
+      ],
+      "tier": "hygiene"
+    },
+    {
+      "score": 4,
+      "urgency": "30 days",
+      "area": "Security",
+      "biz": "Medium",
+      "trust": "High",
+      "duties": [
+        "D7",
+        "D8"
+      ],
+      "status": "open",
+      "title": "Wormhole, not Venice, controls the bridge that holds VVV for Solana, and it has no transfer limit",
+      "what": "VVV reaches Solana through a Wormhole bridge contract on Base (0x8a17c37a…862b) that locks 21,059 VVV (about $551k at $26.17 (Coinbase, 17 Dec 2026 about 13:00 UTC)) against 21,057.76 VVV minted on Solana (mint VVV4UdRy…g8c). The bridge's owner and pauser is a Wormhole governance contract (0x838a95B6…40F1) that accepts only messages signed by at least 13 of Wormhole's 19 guardians, so Venice cannot pause, cap or upgrade the bridge manager itself. Its daily limits are set to the maximum in both directions. One verifier is required. Its pauser role sits with a plain wallet (0x56BfbAA9…e89b) that deployed the bridge contracts, but this verifier contract has no pause function, so the role cannot stop transfers; only Wormhole governance can pause the bridge. If Wormhole's message check failed (it lost $320m that way in Feb 2022), an attacker could empty the Base lockbox and mint unlimited fake VVV on Solana to sell there. Read on chain 17 Dec. Map: https://vvv-token-desk.vercel.app/map.html",
+      "fix": "Ask Wormhole to set a daily cap on the VVV bridge in both directions (sized from Wormhole's own VVV flows: largest month 49,087 VVV in Oct 2026 and largest day 32,963 VVV on 6 Oct 2026, both directions added together (largest single direction: 31,084 VVV to Solana in Oct, 22,956 VVV on 6 Oct); the Solana side holds 21k), find out who controls the deployer wallet 0x56BfbAA9…e89b (its pauser role cannot stop transfers), and, once SEC-2's fix is done, ask for ownership or at least pause rights to move to Venice's timelock (today its wait is 600 seconds and a one-signature Safe can skip it, Base block 71,802,273). A cap slows a forged transfer message, not an attacker who can also pass Wormhole governance messages (13 of the 19 guardian keys, or a flaw in Wormhole's signature check on Base).",
+      "money": "Up to $551k of VVV locked on Base directly, plus whatever unlimited fake Solana VVV could fetch from Solana pools and holders",
+      "effort": "Half a day to ask; Wormhole executes",
+      "refs": "ECOSYSTEM-3, VERIFY-36",
+      "plain": "Venice's Solana bridge is run by Wormhole's guardians, with no daily cap. A Wormhole failure could drain $551k and mint fake VVV on Solana.",
+      "tldr": [
+        "The Wormhole bridge on Base (0x8a17c37a…862b) holds 21,059 VVV (about $551k) and is owned by Wormhole governance, not Venice.",
+        "Its daily limits are set to the maximum both ways, so a forged message is not slowed down.",
+        "Fix: ask Wormhole for a daily cap and for pause rights to move to Venice."
+      ],
+      "deps": "Wormhole's 19 guardians (13 needed) via Governance 0x838a95B6…; unknown holder of pauser wallet 0x56BfbAA9…; Solana; NEAR Intents for the other bridge",
+      "id": "SEC-8",
+      "agent": "WHERE: Base. Wormhole NTT manager 0x8a17c37ae3bac3fcd9f2f5303f7330fdccf5862b (owner and pauser = Wormhole Governance 0x838a95B6a3E06B6f11C437e22f3C7561a6ec40F1); transceiver 0xb72EF693c81CDf7aeF671ff5EC91ab2dCe72cB3D (pauser 0x56BfbAA9C4f5cCCC95756F22CA1149c6417de89b). Solana mint VVV4UdRywr7SLafPHzqXwRCw7myXkmgCtitXUvj8g8c.\nCHANGE: request from Wormhole: setOutboundLimit(cap) and setInboundLimit(cap, 1) sized from 2026 flows; the pauser holder's identity; pause rights or ownership moved to Venice's timelock after SEC-2's fix.\nVERIFY: getCurrentOutboundCapacity() and getCurrentInboundCapacity(1) equal the agreed cap; pauser() and owner() read as agreed.\nHUMAN ONLY: the request to Wormhole.\nBRIEF: https://vvv-token-desk.vercel.app/fixes.html#b8",
+      "roles": [
+        "Security",
+        "Contracts"
+      ],
+      "attack": "Cost: a bridge message that passes Wormhole's check without being genuine: a flaw in the signature check (the Feb 2022 failure mode, when a bug let the attacker forge a Guardian message on Solana) or signatures from 13 of the 19 guardian keys. Payoff: the 21,059 VVV locked on Base, plus unlimited fake VVV minted on Solana; no rate limit caps it today.",
+      "money_pts": [
+        "Up to $551k of VVV locked on Base directly",
+        "plus whatever unlimited fake Solana VVV could fetch from Solana pools and holders"
+      ]
+    },
+    {
+      "score": 4,
+      "urgency": "30 days",
+      "area": "Privacy",
+      "biz": "Low",
+      "trust": "Medium",
+      "duties": [
+        "D8",
+        "D16"
+      ],
+      "title": "Analytics companies receive account details from venice.ai",
+      "what": "The venice.ai site code sends your Venice user ID, plan, language, time zone and how you upgraded to PostHog, an analytics company. It also loads code from Sentry (error tracking), Intercom (support chat) and WalletConnect. We signed in on 17 Dec 2026 with a new, empty test wallet and logged every request (our own capture; its report is not yet published): after login the site code makes the Venice user ID the PostHog ID and passes a Venice sign in token to Intercom, and the wallet address is sent to rpc.walletconnect.org (Reown's name and avatar lookup), which therefore sees which wallet uses Venice from which IP address. Coinbase's wallet code also sends page performance data to Coinbase (no address seen). PostHog's event data is compressed and we did not decode it. The site code also passes a masked form of your email (anonEmailMask), Pro status, tier, upgrade source and app version to PostHog, and the home and pricing pages load a Google tag manager (GTM-KFP6HX49) that references about a dozen ad vendors (Google Ads, Meta, TikTok, Snap, Reddit and others).",
+      "fix": "Run analytics on Venice's own servers, or stop identifying users on the token and staking pages, and list every outside company that receives data.",
+      "money": "Users' account details (ID, masked email, plan, language, time zone, upgrade source) held by PostHog, ad vendors on the marketing pages, and the privacy brand",
+      "effort": "1 day",
+      "refs": "SECURITY-15, PRIVACY-2 (LOGGEDIN-1 once its page is published)",
+      "status": "measuring",
+      "plain": "The site sends your Venice user ID, a masked form of your email, plan, language and time zone to PostHog, your user ID to Intercom, and your wallet address to Reown (WalletConnect).",
+      "tldr": [
+        "venice.ai sends your Venice user ID, plan, language, time zone and upgrade source to PostHog.",
+        "The site code also starts Intercom with a Venice sign in token, and sends the wallet address from the user's browser (so with the user's IP address) to WalletConnect's company Reown for a name lookup."
+      ],
+      "deps": "PostHog, Sentry, Intercom, Reown, Coinbase onramp, and the ad vendors in Google Tag Manager GTM-KFP6HX49",
+      "id": "PRV-3",
+      "agent": "WHERE: venice.ai scripts: PostHog through t.venice.ai, Sentry setUser, Intercom, Reown (pulse.walletconnect.org analytics and rpc.walletconnect.org name lookup), Google Tag Manager.\nCHANGE: no user id on the token and staking pages; hash the Sentry user id; Reown analytics off; list every outside data processor on venice.ai/subprocessors.\nVERIFY: a network capture of /token sends no account id or wallet address to any third party.\nHUMAN ONLY: deploy.\nBRIEF: none",
+      "roles": [
+        "Strategy"
+      ],
+      "money_pts": [
+        "Users' account details (ID, masked email, plan, language, time zone, upgrade source) held by PostHog and ad vendors on the marketing pages",
+        "the privacy brand"
+      ],
+      "tier": "hygiene"
+    },
+    {
+      "score": 3,
+      "urgency": "30 days",
+      "title": "EU documents about VVV are out of date, and a marketing line is risky",
+      "what": "In the EU, tokens traded on exchanges need an official information document (a white paper). All five on file for VVV and DIEM were written by exchanges (Kraken, Bitstamp) or the data company Crypto Risk Metrics, not by Venice, each saying it alone is responsible, and the newest still says 3 million new VVV a year while the contract now creates 2 million (Bitstamp's paper says 5 million and Kraken's 14 million; every figure is above the 2 million on chain). Venice's own page says 'More Revenue → More Buy & Burns → Less Supply → Deflationary VVV'. The SEC's March 2026 interpretation (Release 33-11412) singles out issuer promises that explain how the issuer's efforts will produce profits, and Coinbase's listing review looks at issuer claims that holders will see a rise in price or return on investment; whether this line crosses either is for a lawyer.",
+      "fix": "Ask the authors to update the documents after the 5 January 2027 cut runs, with the whole announced schedule (1.8m VVV a year from 5 Jan, 1.5m from 5 Feb, 1.0m from 5 Mar 2027), and have a lawyer review the revenue and burn wording.",
+      "money": "a possible request to update a paper or a pause on one EU venue, and legal exposure from the revenue and burn wording",
+      "effort": "1 day plus counsel",
+      "refs": "ECOSYSTEM-20, ECOSYSTEM-9",
+      "area": "Compliance",
+      "biz": "Medium",
+      "trust": "Medium",
+      "duties": [
+        "D15",
+        "D17"
+      ],
+      "status": "open",
+      "plain": "The EU filings for VVV were written by exchanges and a data company, not Venice, and the newest still says 3m VVV a year of new supply while the chain pays 2m. The 'more revenue, more burns, deflationary' line ties the token to company revenue; whether that crosses SEC or exchange rules is for a lawyer.",
+      "tldr": [
+        "All five EU white papers for VVV and DIEM were written by Kraken, Bitstamp or Crypto Risk Metrics, not Venice; the newest still says 3m new VVV a year (now 2m).",
+        "Venice's line 'More Revenue → More Buy & Burns → Less Supply → Deflationary VVV' ties the token to company revenue."
+      ],
+      "deps": "Exchanges and Crypto Risk Metrics (they write the EU white papers)",
+      "id": "CMP-1",
+      "agent": "WHERE: the EU (ESMA) register entries for the VVV and DIEM white papers, written by exchanges and Crypto Risk Metrics; the newest VVV paper (2026-08-13) says 3,000,000 VVV a year, the chain pays 2,000,000.\nCHANGE: ask each author to update after the 5 Jan 2027 cut runs, with the whole announced schedule (1.8m, 1.5m and 1.0m VVV a year from 5 Jan, 5 Feb and 5 Mar 2027); legal review of the revenue and burn wording.\nVERIFY: the register shows updated papers with the current rate.\nHUMAN ONLY: all of it (contact and legal review).\nBRIEF: none",
+      "roles": [
+        "Strategy"
+      ],
+      "money_pts": [
+        "a possible request to update a paper or a pause on one EU venue",
+        "legal exposure from the revenue and burn wording"
+      ],
+      "tier": "hygiene"
+    },
+    {
+      "score": 4,
+      "urgency": "30 days",
+      "area": "Transparency",
+      "biz": "Low",
+      "trust": "High",
+      "duties": [
+        "D7",
+        "D17"
+      ],
+      "title": "Audit-commit parity: publish commits matching deployed VVV, StakingV2, DIEM and timelock bytecode",
+      "what": "Trust Security audited Venice's contracts and published two reports; all serious findings are marked fixed, though for one high finding (TRST-H-2, Jan 2025) Trust Security wrote the fix could not be confirmed because it is off chain. The reports name the commits they reviewed, but neither repository they point to (github.com/shafu0x/venice for January 2025, github.com/veniceai/token for April 2025) can be opened from outside (both answered 404 on 17 Dec 2026), so no one outside can confirm the contracts running today are the audited versions, although their source is public and verified on Sourcify. The live StakingV2 code was deployed on 17 Aug 2025 (Base block 34,328,491), after the April 2025 audit, went live in the staking contract on 20 Aug 2025, and includes three setters (setVeniceEmissionsPercentage, setVeniceEmissionsPercentageWhenLocked, setDiemMintCurve) that the April 2025 report does not discuss; what the 30 Apr 2026 review, which has no report, covers is not known. The staking contract's code has changed only once since launch, on 20 Aug 2025: VERIFY-30 found exactly 2 Upgraded events in its history (Base block 25,430,182, when the launch code was set, and Base block 34,455,271), and the code was unchanged at Base block 71,282,660 (16 Dec 2026). So if that review covered a new staking version, that version was not live by then. The timelock contract has no published audit report; Trust Security lists its review as in progress.",
+      "fix": "Publish the audited code versions and show they match what is deployed; finish and publish the timelock review (our own audit of it, with 13 findings, can be a starting point).",
+      "money": "No direct loss found; publishing commit-to-bytecode verification for the staking contract holding 33.7m VVV ($885m at $26.25, Base block 71,601,134, 17 Dec 2026) and the timelock lets external auditors and lending curators verify deployed code directly",
+      "effort": "2 days",
+      "refs": "SECURITY-11, AUDIT-1, VERIFY-30, VERIFY-5, VERIFY-8, VERIFY-14",
+      "status": "open",
+      "plain": "Trust Security's audit reports are public and name the audited commits, but those commits are in two repositories that cannot be opened from outside (github.com/shafu0x/venice and github.com/veniceai/token), so no one outside can confirm the live contracts match. The timelock contract has no published audit report; Trust Security lists its review, dated 3 July 2026, as still in progress.",
+      "tldr": [
+        "Trust Security's two 2025 audit reports are public and name the audited commits, but the two repositories that hold them cannot be opened from outside, so no one outside can match them to the live contracts (whose source is public on Sourcify).",
+        "The timelock has no published audit (review dated 3 Jul 2026, still in progress); a third entry, 'Staking Upgrade', marked done on 30 Apr 2026, has no report (its category, 'Staking, Vault', differs from the 30 Apr 2025 row's 'Staking', so it is a separate entry with no report)."
+      ],
+      "deps": "Trust Security (auditor) and the two repositories the audit reports name (both 404 from outside on 17 Dec); live source is already verified on Sourcify",
+      "id": "TRN-1",
+      "agent": "WHERE: deployed code: staking implementation (EIP-1967 slot of 0x321b7ff75154472b18edb199033ff4d116f340ff), VVV 0xacfe6019ed1a7dc6f7b508c02d1b04ec88cc21bf, DIEM 0xf4d97f2da56e8c3098f3a8d538db630a2606a024; audit reports (Trust Security).\nCHANGE: publish each audit report with the commit it covers, and link each deployed contract's Sourcify exact match to that commit.\nVERIFY: bytecode compiled from the audited commit equals the deployed bytecode (Sourcify exact match).\nHUMAN ONLY: publishing the reports.\nBRIEF: none",
+      "roles": [
+        "Security",
+        "Contracts"
+      ],
+      "money_pts": [
+        "No direct loss found",
+        "the staking contract holding 33.7m VVV ($885m at $26.25, Base block 71,601,134, 17 Dec 2026) runs code with three setters the April 2025 report does not discuss",
+        "the 30 Apr 2026 review and the timelock review have no published report, and the staking code has not changed since 20 Aug 2025 (VERIFY-30, to Base block 71,282,660, 16 Dec 2026)"
+      ],
+      "question": "Internal verification item: linking the commits Trust Security reviewed in April 2025 (a296db8b, fix review 3cd3d665) to the StakingV2 and DIEM code deployed on 17 Aug 2025 (staking code unchanged since 20 Aug 2025, VERIFY-30, to Base block 71,282,660, 16 Dec 2026), clarifying the scope of the 30 Apr 2026 'Staking Upgrade' review, and publishing the timelock review lets outside integrators verify the contract holding 33.7m VVV ($885m at $26.25, Base block 71,601,134, 17 Dec 2026) end to end (SECURITY-1, VERIFY-14)."
+    },
+    {
+      "score": 4,
+      "urgency": "30 days",
+      "area": "Grants",
+      "biz": "Medium",
+      "trust": "Medium",
+      "duties": [
+        "D11",
+        "D3"
+      ],
+      "title": "How past Venice payouts were kept: data for designing the $2.5m incentive fund payout",
+      "what": "Venice announced a $2.5 million fund (Voyage 1) for selected teams building on the Venice API, paid in inference credits, VVV and cash, without saying how. In past Venice payouts, people who received under 200,000 VVV from one Venice wallet still had about 70% of it staked or held after 90 days (by value; 43% of the recipients by count, so larger payouts were kept more often than smaller ones). People who got the launch airdrop all at once kept only 24.9%.",
+      "fix": "Pay the VVV part gradually (for example over 12 months with a 3 month cliff, cancelable if the work stops) and tie it to real usage. If the whole $2.5m were paid in VVV, that would leave about 6,240 VVV moved out of recipients' wallets in the 90 days after the 3 month cliff (nothing is released before it), against about 25,000 if paid at once and kept like past payouts under 200,000 VVV, or about 67,400 if kept like the launch airdrop (moved, not all sold).",
+      "money": "If all $2.5m were paid in VVV at once: about 61,200 more VVV (about $1.6m at $26.25, Base block 71,601,134, 17 Dec) moved out of recipients' wallets within 90 days of receiving it: about 67,400 instead of 6,240 (the stream's 6,240 moves in the 90 days after its 3 month cliff)",
+      "effort": "1 day",
+      "refs": "HOLDERS-17, HOLDERS-14",
+      "status": "open",
+      "plain": "Past small Venice payouts (under 200,000 VVV to each recipient from one Venice wallet) were 70% staked or held after 90 days by value; the launch airdrop, 24.9%.",
+      "tldr": [
+        "How the $2.5m incentive fund will pay out its VVV is not announced.",
+        "Past Venice payouts under 200,000 VVV per recipient were 69.6% still staked or held after 90 days by value; the launch airdrop, 24.9%."
+      ],
+      "deps": "Recipients; Sablier or another streaming contract",
+      "id": "GRT-1",
+      "agent": "WHERE: the $2.5m incentive fund payouts from a treasury Safe.\nCHANGE: pay the VVV part as a 12 month stream with a 3 month cliff, cancelable if the work stops (for example a Sablier lockup).\nVERIFY: stream parameters read on chain match the grant terms.\nHUMAN ONLY: grant decisions and signatures.\nBRIEF: none",
+      "roles": [
+        "Design",
+        "Contracts"
+      ],
+      "money_pts": [
+        "If all $2.5m were paid in VVV at once: about 61,200 more VVV (about $1.6m at $26.25, Base block 71,601,134, 17 Dec) moved out of recipients' wallets",
+        "about 67,400 within 90 days of receiving it, instead of 6,240",
+        "the stream's 6,240 moves in the 90 days after its 3 month cliff"
+      ],
+      "kind": "note"
+    },
+    {
+      "score": 4,
+      "urgency": "Now",
+      "area": "Security",
+      "biz": "High",
+      "trust": "High",
+      "duties": [
+        "D7"
+      ],
+      "status": "open",
+      "title": "Check every signer's hardware wallet against this year's Ledger flaws",
+      "what": "Several Ledger flaws were made public in 2026: Ledger published bulletins 022 to 025, and a Bitcoin Taproot issue was reported in December. December's (a bias in the random numbers used for Bitcoin Taproot and 7 other Schnorr apps, fixed 11 Dec in new Ledger OS versions) does not touch Ethereum signing, so it does not affect Venice's Safes. August's does: Ledger's Ethereum app versions from August 2025 up to 1.22.1 could show one transaction and sign another if the computer or website was hacked (credited to Ledger's own review in bulletin LSB 023; OneKey later reproduced it publicly), and Ledger's bulletins LSB 024 and 025 add two more display flaws fixed in 1.22.3; 1.22.5 (14 Oct 2026) then fixed swaps that could be signed as a different kind of transfer (Ledger's app-ethereum releases). That gives the same outcome as Bybit (about $1.5bn, 21 Feb 2025) by a different route: at Bybit, a hacked Safe website showed a harmless transaction, and the signers approved the attacker's transaction on devices that did not show what it did. The same 6 owner keys are the only owners of 8 Safes on Base: Venice's 5 main Safes (4, 3, 3, 3 and 2 signatures) and three more at 2 (0x021d, 0xcd7e, 0x4058). Four more Safes use a subset of those keys (0x7e3b needs 1 signature of 4; 0x3dc7, 0x2670 and 0xf7ca need 2), and 0x87f3 needs 1 of 3 signatures (one of the six keys plus two outside keys), and a seventh key alone runs the 1 of 1 emergency Safe that controls the timelock. We cannot see from the chain which devices they use.",
+      "fix": "Each signer confirms on the device screen: Ethereum app 1.22.5 or later (1.24.0 is current, 19 Nov 2026) and the current Ledger OS (Nano X 2.8.2, Nano S Plus 1.7.2, Stax 1.11.2, Flex 1.7.2 or later). Check each Safe transaction hash on a second device or tool before signing.",
+      "money": "Anything the Safes can do, including the 33.7m VVV held by staking, if an old app meets a hacked computer",
+      "effort": "1 hour per signer",
+      "refs": "SUPPLY-5, SECURITY-16",
+      "plain": "Old Ledger Ethereum apps could show one transaction and sign another. Venice should confirm all 7 signing keys (the 6 Safe owner keys and the emergency key) run Ethereum app 1.22.5 or later (1.24.0 is current).",
+      "tldr": [
+        "December's Ledger Taproot flaw does not affect Ethereum signing, so not Venice's Safes.",
+        "August's does: Ledger's Ethereum app versions built from August 2025 up to 1.22.1 could sign a different transaction than they showed, if the computer or a web page connected to the device was hacked.",
+        "Fix: every signer confirms Ethereum app 1.22.5 or later (1.24.0 current) and current firmware, and checks each Safe hash on a second device."
+      ],
+      "deps": "Ledger (device apps and firmware); Safe{Wallet} app; each signer's computer",
+      "id": "SEC-9",
+      "agent": "WHERE: the hardware wallet behind each of the 7 keys: the 6 Safe owner keys and 0x2a59205c...cddb behind the 1 of 1 emergency Safe 0xc61d04e9.\nCHANGE: on the device screen confirm Ethereum app 1.22.5 or later (1.24.0 current) and Ledger OS at least Nano X 2.8.2, Nano S Plus 1.7.2, Stax 1.11.2 or Flex 1.7.2; compare each safeTxHash on a second device or tool before signing.\nVERIFY: a dated record per signer of model, app version and OS version.\nHUMAN ONLY: everything.\nBRIEF: https://vvv-token-desk.vercel.app/fixes.html#b9",
+      "roles": [
+        "Security"
+      ],
+      "money_pts": [
+        "Anything the Safes can do, including the 33.7m VVV held by staking",
+        "if an old app meets a hacked computer"
+      ]
+    },
+    {
+      "score": 4,
+      "urgency": "30 days",
+      "area": "Security",
+      "biz": "Medium",
+      "trust": "High",
+      "duties": [
+        "D7",
+        "D8"
+      ],
+      "status": "open",
+      "title": "Venice's npm payment library takes users' wallet keys but has one maintainer and no build proof",
+      "what": "Venice publishes venice-x402-client on npm (1,876 downloads a week). Its README tells developers to pass their wallet's private key (WALLET_KEY in the npm README, WALLET_PRIVATE_KEY or WALLET_KEY in the GitHub README) so it can pay Venice per request, and Venice's own docs (guides x402-venice-api and crypto-rpc-agents, read 17 Dec 2026) show the same call with WALLET_KEY. The package has 1 maintainer, no provenance (no public record of which code built it), and loose dependency versions (ethers ^6.11.0, siwe, x402), so a hijacked maintainer account or dependency would reach those keys. That is what happened to the Injective SDK in July 2026: version 1.20.21 was built from direct pushes made under a maintainer account and sent users' recovery phrases and private keys out. It carried a valid provenance record, so provenance alone does not stop a misused maintainer account. Injective has not said how that account was used. veniceai-cli (261 a week) has the same single maintainer account and no provenance, but its npm README and Venice's CLI docs page (guides/integrations/venice-cli, read 17 Dec 2026) ask only for a Venice API key, not a wallet key. Venice's MCP server package already has provenance and 2 maintainers. Read from the npm registry 17 Dec.",
+      "fix": "Turn on npm trusted publishing with provenance for venice-x402-client and veniceai-cli, require a second person to approve every change to the release branch, add a second maintainer with 2FA, publish with exact versions of direct dependencies, ship veniceai-cli with an npm-shrinkwrap.json (npm advises one for command-line tools but not for libraries), and tell users to use a dedicated low-balance wallet.",
+      "money": "The wallets of developers who install a hijacked version (the USDC they keep for paying Venice, or more if they reuse a main wallet)",
+      "effort": "Half a day",
+      "refs": "VERIFY-41 (npm and GitHub READMEs); npm registry and OSV read 17 Dec (VERIFY-48); Venice docs llms-full.txt read 17 Dec 2026",
+      "plain": "Venice's own npm payment library asks for users' private keys but has a single maintainer and no build proof, unlike its MCP server package.",
+      "tldr": [
+        "venice-x402-client (1,876 a week on npm) takes a wallet private key to pay Venice.",
+        "1 maintainer, no provenance, loose dependency versions: a hijack would reach users' keys (Injective SDK, Jul 2026).",
+        "Fix: provenance, a second maintainer, exact versions; Venice's MCP server package already has the first two but also uses loose versions."
+      ],
+      "deps": "The single npm maintainer account; npm registry; dependencies ethers, siwe, x402",
+      "id": "SEC-10",
+      "agent": "WHERE: github.com/veniceai/x402-client (npm venice-x402-client) and github.com/veniceai/venice-cli (npm veniceai-cli). Partial model: @veniceai/mcp-server (provenance and 2 maintainers, but loose versions). Provenance alone did not stop the Injective 1.20.21 hijack, so also require a second reviewer on the release branch.\nCHANGE: publish from GitHub Actions with npm trusted publishing and provenance; a second maintainer with 2FA; exact versions of direct dependencies in both packages and an npm-shrinkwrap.json published with veniceai-cli (a committed lockfile alone does not reach users, and npm advises against shrinkwrap in libraries such as venice-x402-client); README advice to use a dedicated low-balance wallet.\nVERIFY: npm view <package> --json shows dist.attestations for the new release; a clean install from the lockfile reproduces the dependency tree.\nHUMAN ONLY: npm account changes and publishing.\nBRIEF: https://vvv-token-desk.vercel.app/fixes.html#b10",
+      "roles": [
+        "Security",
+        "Contracts"
+      ],
+      "attack": "Cost: take over one npm maintainer account or one loosely pinned dependency. Payoff: the private keys users give venice-x402-client.",
+      "money_pts": [
+        "The wallets of developers who install a hijacked version",
+        "the USDC they keep for paying Venice, or more if they reuse a main wallet"
+      ]
+    },
+    {
+      "score": 2,
+      "urgency": "Watch",
+      "title": "A treasury wallet's signed venice.ai sign-in message is published and has no expiry date",
+      "what": "In April 2026 Venice's second treasury Safe (0x4665…4d84, 3 of 6) signed a venice.ai Sign-In with Ethereum message (issued 20 April, third owner signature 30 April). Safe stores such signed messages on its public Transaction Service, so the full sign-in message and signature are public, and the message has no expiry date. If Venice's server ever accepted the same sign-in twice, someone could open that wallet's venice.ai account, though not move its money. We signed in with our own new test wallet on 17 Dec 2026 (our own capture; its report is not yet published): today's sign-in message has a nonce and an issue time but still no expiry time, and its text calls the sign-in a \"transaction\", which teaches users to sign transactions to log in. We did not test whether Venice's server accepts an old or reused message, because that would be active testing of Venice's servers.",
+      "fix": "Put an expiry date in sign-in messages and make sure each sign-in can be used only once. The wallet can also cancel the old signature by raising its threshold to 4, by removing or replacing one of the three owners who signed it, or by removing its fallback handler (which also ends every other signed-message login). Adding an owner, removing an owner who did not sign, or lowering the threshold leave it valid.",
+      "money": "That Safe's venice.ai account (its credit and API keys; at Base block 71,802,361 on 17 Dec 2026 the Safe had 0 staked DIEM, so at $1 a day per staked DIEM it gets no DIEM credit), not the money in the Safe",
+      "effort": "hours",
+      "refs": "SECURITY-15, VERIFY-48 (fork)",
+      "area": "Privacy",
+      "biz": "Low",
+      "trust": "Medium",
+      "duties": [
+        "D7"
+      ],
+      "status": "open",
+      "plain": "A treasury Safe signed a venice.ai sign-in message in April, and that signed message is public. If Venice's server ever accepted it twice, someone could open that account (but not move funds).",
+      "tldr": [
+        "Treasury Safe 0x4665…4d84's April 2026 venice.ai sign-in message and signature are public on Safe's service, with no expiry.",
+        "The April message has a nonce but no expiry, and calls itself a \"transaction\" (\"Sign this transaction to verify your identity\"). Whether the server rejects an old message is not tested."
+      ],
+      "deps": "Venice sign-in service; the published wallet signature",
+      "id": "PRV-4",
+      "agent": "WHERE: venice.ai wallet sign-in (Sign-In with Ethereum style message) and its server check.\nCHANGE: add expirationTime and a one-time nonce (EIP-4361 fields) and reject any reused or expired message; the treasury wallet can also invalidate the published signature by changing its signer settings.\nVERIFY: on staging, an expired or reused message is rejected and a fresh one works.\nHUMAN ONLY: deploy.\nBRIEF: none",
+      "roles": [
+        "Security"
+      ],
+      "money_pts": [
+        "That Safe's venice.ai account (its credit and API keys; at Base block 71,802,361 on 17 Dec 2026 the Safe had 0 staked DIEM, so at $1 a day per staked DIEM it gets no DIEM credit)",
+        "not the money in the Safe"
+      ]
+    },
+    {
+      "score": 3,
+      "urgency": "30 days",
+      "title": "Test $500 buybacks without the Safe App’s partner fee",
+      "what": "Historical checks through Dec 18, 2026. Venice appears to run a bot (0xe315…82e7, not named by Venice but started four days after Venice announced programmatic burns, about 895,000 swaps (899,701 transactions) since 19 Apr 2026, $3.20m spent (to Base block 71,601,134); 904,218 swaps and $3.24m spent through 18 Dec) that buys VVV with funds Venice says come from revenue and destroys it. It accepts prices up to 25% worse than the market (exact amountOutMin/out = 0.7500 on 8 of 8 spot-checked Base txs; historical sandwich harm was under $1 deduplicated due to $2 to $5 clips on Base), keeps an approval of about 9 billion USDC to Aerodrome's router (0xcF77…4E43), far above its balance of about 53,000 USDC (Base block 71,601,134, 17 Dec) and buys through Aerodrome's VVV/WETH v2 pool, whose fee rose from 0.30% to 0.86% on 14 Dec 2026, instead of the Aerodrome Slipstream pools (about 0.04% plus 0.31% at Base block 71,601,134, 17 Dec; these fees change). On average it paid 0.62% in pool fees to Base block 71,601,134 (0.60% before the 14 Dec fee change, 1.16% since; 148.3 bps gross vs Coinbase 1m close including gas after 14 Dec, vs the December spend rate of 36,244 USDC a day). However, on-chain reads at Base blocks 71,977,129 and 72,090,965 (18 Dec 2026) prove Venice Liquidity Safe 0xb3c89592 holds 97.22% of Basic v2 VVV/WETH unstaked (gauge 1.80%) and claims hop-2 fees back (620.62 WETH and 241,411 VVV claimed through 1 Dec 2026). The USDC/WETH pool charged 0.30% on the first swap. The Dec 18 comparison used a $26.25 reference price. The Dec 22 simulation values extra VVV at each batch’s settlement time.",
+      "fix": "Pilot $500 batches without a partner fee. Set a 1% price tolerance against a fresh quote for each order. Compare actual fills, fees and waiting time with $1,000 batches. Limit approvals to the trade amount and keep at most a day of USDC in the hot wallet.",
+      "money": "Across 30 days, simulated $1,000 batches bought 350.95 more VVV for the same 996,252.76 USDC in the full first-batch case. Annual net value across ten starts was $58,516–$62,040 without a partner fee, assuming full gas savings and excluding new costs. The original six-day replay models $52k–$63k in annual net value without a partner fee or $40k–$51k with the 0.10% Safe App fee, before operating costs. The model assumes all $8.6k of estimated bot gas disappears.",
+      "effort": "1 day",
+      "refs": "ECON-2, VERIFY-21",
+      "area": "Treasury",
+      "biz": "Medium",
+      "trust": "Low",
+      "duties": [
+        "D9"
+      ],
+      "status": "open",
+      "plain": "The bot buys about $4 of VVV at a time through two pools. Venice earns back much of the second fee because it supplies about 97% of VVV/WETH liquidity. Switching routes buys more VVV in the simulation but gives up that income.",
+      "tldr": [
+        "Bot 0xe315…82e7 accepts up to 25% slippage (confirmed on 8 of 8 live Base txs through 18 Dec) and runs $4 swaps on Aerodrome v2, whose fee rose to 0.86% on 14 Dec (148.3 bps gross with gas).",
+        "The best of ten six-day simulations bought 108.22 more VVV for the same $222,112 using $1,000 orders without a partner fee. The model uses the average shortfall against Coinbase minute closes on 26 comparable CoW orders, weighted by spend.",
+        "Scaling the original six days to Nov 22–Dec 21 spending gave $52k–$63k in modeled annual net value without a partner fee or $40k–$51k with a 0.10% fee. Both assume full gas savings and exclude new costs. At the same assumed cost, $500 batches gave nearly the same result with about half the wait."
+      ],
+      "deps": "Burn bot key 0xe3157fc4 (one hot wallet); Aerodrome router and pools",
+      "id": "TRS-1",
+      "agent": "WHERE: burn bot 0xe3157fc487c8d17bc4e7dc09c8186df657f682e7 (swaps USDC to VVV on Aerodrome, then burns).\nCHANGE: pilot $500 batches of the $4 buys, comparing direct CoW orders without a partner fee, the Safe App’s 0.10% rate and a multi-DEX aggregator; price tolerance 1% (wait and retry above it); approval per trade equal to the trade; at most one day of USDC in the wallet.\nVERIFY: replay the last 90 days of burns against historical pool and CoW fill data: report VVV per dollar, gas, lost pool fees and overhead separately. Compare against $1,000 batches.\nMODEL: https://vvv-token-desk.vercel.app/burn-bot.html#100-bill\nHUMAN ONLY: deploying the bot change.\nBRIEF: https://vvv-token-desk.vercel.app/fixes.html#b6",
+      "roles": [
+        "Contracts",
+        "Operations"
+      ],
+      "money_pts": [
+        "In the best original six-day scenario without a partner fee, the same annual budget buys $155,009 more VVV to burn. Venice gives up $100,822 in fees it earns back on these trades through its VVV/WETH liquidity position. That leaves $54,187 in annual value before gas and new costs.",
+        "Removing the old bot’s estimated $8,595 in annual gas brings the model to $62,782 before new expenses outside the fill price. Actual cash savings are unknown. The net value already includes the extra VVV.",
+        "With the Safe App’s 0.10% fee on the full output, that $62,782 becomes $50,672. The existing Safe’s separate 2,442 fills cost $536.06 in partner fees over 30 days."
+      ]
+    },
+    {
+      "score": 3,
+      "urgency": "30 days",
+      "area": "Operations",
+      "biz": "Low",
+      "trust": "Medium",
+      "duties": [
+        "D8",
+        "D17"
+      ],
+      "status": "open",
+      "title": "Venice does not say which Solana VVV is real, and Wormhole's explorer lists the wrong one",
+      "what": "The bridged VVV on Solana is mint VVV4UdRywr7SLafPHzqXwRCw7myXkmgCtitXUvj8g8c (21,057.76 VVV, matching the Base lockbox). Venice's token page, docs and llms.txt do not name any Solana mint. Wormhole's public token list gives VVV's Solana address as FpA64A2qLSUxQj49wPopX1d7uTmUq86C6bk7PdHNV69j, an older Portal wrap holding under 1 VVV, and at least one unrelated token named \"Venice Token\" (VVV, mint Efa36mLo…LRDhT) trades on Solana: on 17 Dec (23:39 UTC, DexScreener) it showed $89,160 of 24 hour volume from only 4 trades against a reported $523m of liquidity, while the pools trading the real mint showed about $94,700. Jupiter marks the real mint as verified and this one as unknown, but a buyer who picks by name elsewhere can pick the wrong one. Read 17 Dec. Map: https://vvv-token-desk.vercel.app/map.html",
+      "fix": "Publish the Solana mint on venice.ai/lp/vvv and in the docs, and ask Wormholescan to correct its entry to VVV4UdRy… and CoinGecko to add it as VVV on Solana (it lists only Base).",
+      "money": "What buyers pay for the wrong token",
+      "effort": "1 hour",
+      "refs": "ECOSYSTEM-3",
+      "plain": "Venice publishes no Solana address for VVV, and Wormhole's explorer points to a near-empty wrapped token instead of the real one.",
+      "tldr": [
+        "The real Solana VVV is VVV4UdRy…g8c (21,057.76 VVV); Venice's pages do not say so.",
+        "Wormhole's token list points to FpA64A2q…V69j, an old wrap holding under 1 VVV.",
+        "Fix: publish the mint, ask Wormholescan to correct its entry and ask CoinGecko to add the Solana mint (it lists none)."
+      ],
+      "deps": "Wormholescan and CoinGecko listings; Solana DEXs",
+      "id": "OPR-3",
+      "agent": "WHERE: venice.ai/lp/vvv, the docs page for VVV, Wormholescan's token list, CoinGecko's platform list.\nCHANGE: publish the Solana mint VVV4UdRywr7SLafPHzqXwRCw7myXkmgCtitXUvj8g8c next to the Base address; ask Wormholescan to correct its entry and CoinGecko to add it.\nVERIFY: the page and docs show the mint; its supply equals the VVV balance of 0x8a17c37ae3bac3fcd9f2f5303f7330fdccf5862b on Base at the same time.\nHUMAN ONLY: listing requests.\nBRIEF: https://vvv-token-desk.vercel.app/fixes.html#b11",
+      "roles": [
+        "Operations",
+        "Strategy"
+      ],
+      "money_pts": [
+        "What buyers pay for the wrong token"
+      ]
+    },
+    {
+      "score": 2,
+      "urgency": "Watch",
+      "title": "Venice's docs give two different rules for DIEM credit",
+      "what": "Venice's VVV and DIEM page (docs.venice.ai, overview/vvv-diem) says each staked DIEM gives $1 of usage a day. Two guides Venice writes for AI agents (guides/integrations/generating-api-key-agent and guides/integrations/crypto-rpc-agents, each in the row 'DIEM from VVV staking', read 17 Dec 2026) still say the daily amount is proportional to your share of the staking pool, the rule before August 2025, and both tell agents to stake more VVV to raise daily spend.",
+      "fix": "Replace that row in both agent guides with the $1 per staked DIEM rule (exact text in fix brief 3), and change their 'stake more VVV' advice to staking more DIEM.",
+      "money": "No money; agents and their builders are told the wrong credit rule and to stake more VVV for more daily spend, which per the DIEM page adds credit only if they also stake more DIEM (staked VVV still earns emissions; unstaking takes 7 days)",
+      "effort": "minutes",
+      "refs": "SECURITY-15, ECOSYSTEM-20 (Bitstamp paper)",
+      "area": "Docs",
+      "biz": "Low",
+      "trust": "Low",
+      "duties": [
+        "D8",
+        "D16"
+      ],
+      "status": "open",
+      "plain": "One page says 1 staked DIEM = $1 a day; two guides written for AI agents still describe the old rule from before August 2025.",
+      "tldr": [
+        "Two agent guides (generating-api-key-agent, crypto-rpc-agents) still say DIEM credit is proportional to your share of staking, the rule before August 2025.",
+        "The VVV and DIEM page correctly says $1 a day per staked DIEM."
+      ],
+      "deps": "Venice docs; exchange white papers that repeat the old rule (Bitstamp VVV paper of 1 Jun 2026)",
+      "id": "DOC-1",
+      "agent": "WHERE: docs.venice.ai, pages guides/integrations/generating-api-key-agent and guides/integrations/crypto-rpc-agents, table row \"DIEM from VVV staking\" on each, and their \"stake more VVV\" advice.\nCHANGE: change the \"stake more VVV\" advice to staking more DIEM, and replace the row on both pages with the $1 a day per staked DIEM rule (exact text in brief 3).\nVERIFY: both rendered pages match overview/vvv-diem.\nHUMAN ONLY: publishing the docs change.\nBRIEF: https://vvv-token-desk.vercel.app/fixes.html#b3",
+      "roles": [
+        "Strategy"
+      ],
+      "money_pts": [
+        "No money",
+        "agents and their builders are told the wrong credit rule and to stake more VVV for more daily spend, which per the DIEM page adds credit only if they also stake more DIEM (staked VVV still earns emissions; unstaking takes 7 days)"
+      ]
+    },
+    {
+      "score": 2,
+      "urgency": "Watch",
+      "title": "A small lending market uses a VVV price that can be a day old",
+      "what": "One small Morpho market, VVV/WETH (market id 0xa84351c9…), lends against VVV (about 21,330 VVV, around $560,000 at $26.25 a VVV (17 Dec 12:30 UTC)) and reads its VVV price from the API3 VVV/USD feed (0x078e5eda…), which updates on a 2.5% move or every 24 hours and has gone up to 23.9 hours without updating; it also reads its ETH price from a second API3 feed (ETH/USD 0xd39e19e0…, PROOF-5). A VVV price that old is still within about 2.5% of the market while the feed works; the risk is that updates stop, because the market reads the price with no age check. The large markets use Chainlink, which updates far more often.",
+      "fix": "Ask the curator of the Kabu WETH vault, which supplies 95.45% of the market's WETH (PROOF-5, Base block 71,601,134), to lower its cap on this market (160 WETH on 16 Dec, VERIFY-3) or leave it, or ask API3 to update the VVV/USD feed more often. A Morpho market's price feed is set when the market is created and cannot be switched, and this market has no curator.",
+      "money": "About $560,000 of collateral (21,330 VVV at $26.25, 17 Dec 12:30 UTC) against about $232,000 lent: borrowers liquidated, or lenders left short, at a stale price",
+      "effort": "for the Kabu WETH vault's curator, or API3",
+      "refs": "SECURITY-15, VERIFY-12",
+      "area": "Market risk",
+      "biz": "Low",
+      "trust": "Low",
+      "duties": [
+        "D7",
+        "D13"
+      ],
+      "status": "open",
+      "plain": "The Morpho VVV/WETH market (about $560k of collateral at $26.25 a VVV on 17 Dec) reads a price feed that has gone up to 23.9 hours without updating.",
+      "tldr": [
+        "Morpho's VVV/WETH market (about $560,000 of collateral at $26.25 a VVV on 17 Dec) reads the API3 VVV/USD feed, which has gone 23.9 hours without updating.",
+        "The large VVV markets use Chainlink, which updates far more often."
+      ],
+      "deps": "The market's price feeds (API3 VVV/USD 0x078e5eda… and API3 ETH/USD 0xd39e19e0…) and their update rules",
+      "id": "MKT-2",
+      "agent": "WHERE: the small VVV lending market's oracle (API3 VVV/USD feed 0x078e5eda..., see SECURITY-15 and VERIFY-12).\nCHANGE: ask the curator of vault Kabu WETH to lower its cap on this market or leave it (the market's feed cannot be changed and the market has no curator), or ask API3 to update the VVV/USD feed at least hourly.\nVERIFY: the oracle's update history shows the new heartbeat, or the cap reads on chain.\nHUMAN ONLY: the request to the curator of vault Kabu WETH (0x4d72fed1, curator key 0x7d02b68d), which supplies 95.45% of the market's WETH; the market itself has no curator.\nBRIEF: none",
+      "roles": [
+        "Security",
+        "Operations"
+      ],
+      "attack": "The feed can lag the market by up to 2.5% (its deviation trigger) or 24 hours when the price is flat, so a borrower can borrow up to about 2.5% more than the 62.5% LLTV allows at the true price (at most about 64% of the collateral's true value, never more than it is worth); the market is small (about 21,330 VVV, $560k at $26.25 on 17 Dec). The larger risk is that updates stop, because the market reads the price with no age check.",
+      "money_pts": [
+        "About $560,000 of collateral (21,330 VVV at $26.25, 17 Dec 12:30 UTC) against about $232,000 lent",
+        "borrowers liquidated, or lenders left short, at a stale price"
+      ]
+    },
+    {
+      "score": 4,
+      "urgency": "30 days",
+      "area": "Transparency",
+      "biz": "Medium",
+      "trust": "Low",
+      "duties": [
+        "D9",
+        "D13",
+        "D17"
+      ],
+      "title": "Treasury liquidity reconciliation: Jan 2025 to Jan 2026 2.0m VVV Safe transfer and return leg",
+      "what": "On 27 Jan 2025 Venice's second Safe (0x4665; today 3 of 6, with the same six keys as the owner Safe) sent 2,000,000 VVV (a 1 VVV test at Base block 25,573,897, then 1,999,999 at block 25,574,494) to wallet 0xdbf5e9c5. A public label set (dawsbot/eth-labels) calls that wallet Wintermute, a market maker; the label is for the address on Ethereum, and the same address is used on Base. On 26 Jan 2026 the wallet labelled Wintermute 4 sent 1,350,000 VVV to an unlabelled go-between (0xaa9f8b6c, Base block 41,332,085). The same Safe then sent the go-between 650,000 VVV (1, then 649,999), and the go-between sent 2,000,000 VVV (5, then 1,999,995) back to the Safe. So the Safe got 2.0m back, but only 1,350,000 came from the market maker side; the other 650,000 was Venice's own VVV, sent out and returned the same day. Across these transfers the Safe sent out 2,650,000 VVV and got 2,000,000 back. In the windows scanned (24 Dec 2024 to 2 Mar 2025 and 27 Dec 2025 to 26 Feb 2026), no USDC moved between the two Venice Safes and either the go-between or any wallet labelled as a market maker, and both Safes held 0 USDC at all 459 reads, one every 100,000 blocks since launch. So no USDC payment for the 2.0m was found; payments in ETH, on other chains or off chain were not checked. The flows fit a one-year token loan returned at its term with 650,000 VVV not returned by the market maker side, but no Venice document names a market maker or an agreement, and Venice's launch post lists a 5m 'liquidity deployment' and no market maker. No renewal transfer was found: MARKET-6 found no other direct transfer from these two Safes to a wallet labelled as a market maker (a renewal through an unlabelled wallet would not show in that search), VERIFY-35, looking for grant or warrant payments, found no transfer of 500,000 VVV or more from 13 Venice Safes after 1 Jun 2026, and Safe 0x4665 still held 8,709,008 VVV at Base block 71,175,157 (SUPPLY-2). All of this is inferred from flows (MARKET-6, MARKET-12); MKT-FIX restated the return from MARKET-6 without a new chain read, and no independent check has run.",
+      "fix": "Say whether a market maker agreement exists or existed: counterparty, size, term, any option terms, and whether it was renewed after Jan 2026. Explain how the 650,000 VVV the market maker side did not return was settled, and why Venice's own Safe sent the same amount through the go-between. If an agreement runs today, name the wallets it uses so holders can see the inventory.",
+      "money": "No direct loss shown; 650,000 VVV ($17.1m at $26.25, Base block 71,601,134, 17 Dec 2026) of the 2.0m returned on 26 Jan 2026 routed from Venice's own Safe through the go-between, while the 2.0m VVV ($52.5m at the same price) sits back in Venice's Safe. Flow reading is inferred and has not been independently verified.",
+      "effort": "1 day to publish",
+      "refs": "MARKET-6, MARKET-12, MKT-FIX, SUPPLY-2, VERIFY-35",
+      "status": "open",
+      "plain": "At launch Venice's second Safe sent 2.0m VVV to a wallet that a public label set calls Wintermute, a market maker. A year later 2.0m came back through a go-between, but only 1.35m of it came from the market maker side; the other 650,000 was Venice's own VVV, sent out the same day. The flows fit a one-year token loan, but no Venice document found names one or says how the 650,000 the market maker side did not return was settled.",
+      "tldr": [
+        "27 Jan 2025: Venice's second Safe sent 2,000,000 VVV to wallet 0xdbf5e9c5, which a public label set calls Wintermute; no USDC payment was found in the windows scanned.",
+        "26 Jan 2026: 1,350,000 VVV from the wallet labelled Wintermute 4 and 650,000 VVV from the same Safe went to one go-between, which sent 2,000,000 VVV back to the Safe. So 650,000 of the 2.0m was not returned by the market maker side.",
+        "Inferred, not confirmed: no Venice document names a market maker or an agreement, no renewal transfer was found, and no independent check has run."
+      ],
+      "deps": "Venice's second Safe 0x4665 (today 3 of 6, same six keys as the owner Safe); wallets labelled Wintermute by dawsbot/eth-labels; unlabelled go-between 0xaa9f8b6c",
+      "id": "TRN-2",
+      "agent": "WHERE: Base. Safe 0x4665883f (Venice second Safe, today 3 of 6); 0xdbf5e9c5 (labelled Wintermute on Ethereum by dawsbot/eth-labels, same address on Base); go-between 0xaa9f8b6c; launch transfers at blocks 25,573,897 and 25,574,494 (tx 0xc12d87a9...); return at blocks 41,332,085 to 41,334,069.\nCHANGE: a public statement of any market maker agreement: counterparty, size, term, option terms, renewals, wallets used, and how the 650,000 VVV not returned by the market maker side was settled.\nVERIFY: the stated size and dates match the Safe transfers at those blocks; any wallets named hold or return the stated amounts.\nHUMAN ONLY: the disclosure decision.\nBRIEF: none",
+      "roles": [
+        "Strategy",
+        "Operations"
+      ],
+      "money_pts": [
+        "About 650,000 VVV ($17.1m at $26.25, Base block 71,601,134, 17 Dec 2026) of the 2.0m sent in Jan 2025 was not returned by the market maker side",
+        "the full 2.0m VVV is $52.5m at the same price; it is back in Venice's Safe, so it is not counted as at risk",
+        "no direct loss shown; the loan reading is inferred from flows"
+      ],
+      "question": "Internal treasury context needed: confirming whether the Jan 2025 to Jan 2026 2.0m VVV transfer to wallet 0xdbf5e9c5 (MARKET-6) was a completed liquidity agreement, how the 650,000 VVV ($17.1m at $26.25, Base block 71,601,134, 17 Dec 2026) leg was settled, and whether any active liquidity facility exists supports clean quarterly treasury reporting.",
+      "kind": "context"
+    },
+    {
+      "score": 3,
+      "urgency": "30 days",
+      "area": "Docs",
+      "biz": "Medium",
+      "trust": "High",
+      "duties": [
+        "D1",
+        "D9",
+        "D17"
+      ],
+      "title": "Documentation parity: align FAQ emissions text with StakingV2's 5.3% locked-stake treasury share",
+      "what": "Venice's FAQ has said 'VVV stakers receive 100 percent of emissions' in archived copies from 1 Sep 2025 to 14 Dec 2026; the line was not in the copy of 8 Aug 2025 (VERIFY-35). On chain, each staking mint sends 20% of the reward earned by VVV locked for DIEM to treasury(), Venice's owner Safe. That is 5.3147% of the 2.0m VVV a year rate, about 106,293 VVV a year (VERIFY-7, Base blocks 71,225,000 and 71,270,000, 16 Dec 2026), or about $2.79m a year at $26.25 (Base block 71,601,134, 17 Dec 2026). To Base block 71,175,157 (16 Dec 2026), the Safe had been minted 333,945 VVV this way since the August 2025 upgrade (VERIFY-35; SUPPLY-1 counts 334,219), and 2,662,853 VVV since launch, 17.3% of all VVV emitted, most of it in the first seven months, when the code paid it 20% to 51% of every mint (SUPPLY-1, VERIFY-7, VERIFY-35). The eight Safes sharing Venice's six keys also hold 2,611,568 sVVV between them (VERIFY-35, same block). SUPPLY-1 estimates that, counting what that stake earns as a staker, Venice receives about 12.6% of today's emissions, about 252,000 VVV or $6.6m a year at the same rate and price; the staking part is an estimate VERIFY-35 did not rebuild. That staking part is what any staker earns and does not contradict the FAQ; the 5.3% minted to the Safe does. Venice announced cuts to 1.8m VVV a year from 5 Jan 2027 and 1.0m from 5 Mar 2027 (SUPPLY-1); at 1.0m and today's 5.3147% share, the minted part would be about 53,000 VVV, $1.4m a year at $26.25. The same Safe can set a further treasury share of up to 100% in one transaction with no delay (SUPPLY-1), which SEC-1 covers; that setter has never been called (VERIFY-7).",
+      "fix": "Change the FAQ to say what the contract does: 20% of the reward on VVV locked for DIEM, about 5.3% of emissions today, goes to Venice's owner Safe. Publish the VVV minted to the Safe each month next to the emission rate. The treasury share setters are covered by SEC-1's delay.",
+      "money": "About 106,293 VVV a year (about $2.79m at $26.25, Base block 71,601,134, 17 Dec 2026) minted to Venice's Safe at the 2.0m a year rate, in force until the announced cut to 1.8m on 5 Jan 2027, while the FAQ says stakers get it all; about 53,000 VVV ($1.4m) a year at the announced 1.0m rate from 5 Mar 2027 and today's share; about 252,000 VVV ($6.6m) a year at today's rate counting what Venice's own stake earns, an estimate",
+      "effort": "1 day",
+      "refs": "SUPPLY-1, HOLDERS-5, MODEL-8, VERIFY-7, VERIFY-35",
+      "status": "open",
+      "plain": "Venice's FAQ says stakers receive 100 percent of new VVV. The staking contract actually mints about 5.3% of it to Venice's own Safe, about 106,293 VVV a year ($2.79m at $26.25 on 17 Dec) at today's rate. The share is small and set by the code, but the FAQ says otherwise.",
+      "tldr": [
+        "Venice's FAQ has said 'VVV stakers receive 100 percent of emissions' in archived copies from 1 Sep 2025 to 14 Dec 2026.",
+        "The contract mints 20% of the reward on stake locked for DIEM to Venice's owner Safe: 5.3147% of emissions, about 106,293 VVV a year at the 2.0m rate (16 Dec 2026).",
+        "To 16 Dec 2026 (Base block 71,175,157), Venice's Safe had been minted 2,662,853 VVV since launch, 17.3% of all VVV emitted, most of it before the August 2025 upgrade."
+      ],
+      "deps": "Venice's FAQ and press pages; staking proxy 0x321b (StakingV2) and its treasury(), the owner Safe 0x2d8c",
+      "id": "DOC-2",
+      "agent": "WHERE: Base. Staking proxy 0x321b7ff75154472b18edb199033ff4d116f340ff (StakingV2: base treasury share 0, share on locked stake 20%); treasury() = owner Safe 0x2d8cb8dc596dad0e1e34e2042e7ae6df93b11524; Venice FAQ page.\nCHANGE: FAQ text that states the treasury share and its formula (20% x locked sVVV / all sVVV); a monthly line with the VVV minted to treasury().\nVERIFY: each monthly figure equals the sum of VVV mints to treasury() in that month, read from Transfer logs.\nHUMAN ONLY: FAQ wording.\nBRIEF: none",
+      "roles": [
+        "Design",
+        "Strategy"
+      ],
+      "money_pts": [
+        "About 106,293 VVV a year to Venice's owner Safe by mint (5.3147% of the 2.0m a year rate, 16 Dec 2026), about $2.79m at $26.25 (Base block 71,601,134, 17 Dec 2026)",
+        "about 53,000 VVV ($1.4m) a year at the announced 1.0m rate from 5 Mar 2027 and today's share",
+        "about 12.6% of emissions, 252,000 VVV or $6.6m a year at today's rate and price, counting what Venice's own 2,611,568 sVVV earns as a staker (SUPPLY-1 estimate)",
+        "no direct loss; a public statement the contract contradicts"
+      ],
+      "question": "Internal docs alignment: updating the FAQ line 'VVV stakers receive 100 percent of emissions' to reflect the contract's 20% share on locked-stake rewards (about 106,293 VVV a year, $2.79m at $26.25, Base block 71,601,134, 17 Dec 2026, at today's 2.0m rate, VERIFY-7) and adding a monthly treasury-mint line keeps public documentation aligned with on-chain execution."
+    }
+  ],
+  "fine": "Checked and fine: the contract code (audited by Trust Security, fuzzed, and reward conservation now proved to within 4 wei a call in Lean 4 and Halmos: FV-1), every supply record since launch reconciles to the wei (RERUN-1), the 26 approvals Venice's own keys hold cannot be pulled by outsiders (SECURITY-16), the Sablier helpers are official, the price feed multisigs are standard, and a JELLY-style Hyperliquid squeeze is low feasibility at 3x leverage (MARKET-14).",
+  "reviewed": [
+    "AUDIT-1",
+    "BRAND-1",
+    "BURN-1",
+    "BURN-10",
+    "BURN-11",
+    "BURN-12",
+    "BURN-2",
+    "BURN-3",
+    "BURN-4",
+    "BURN-5",
+    "BURN-6",
+    "BURN-7",
+    "BURN-9",
+    "DUNE-1",
+    "ECON-1",
+    "ECON-11",
+    "ECON-12",
+    "ECON-13",
+    "ECON-2",
+    "ECON-3",
+    "ECON-4",
+    "ECON-5",
+    "ECON-6",
+    "ECON-7",
+    "ECON-8",
+    "ECON-9",
+    "ECOSYSTEM-1",
+    "ECOSYSTEM-10",
+    "ECOSYSTEM-13",
+    "ECOSYSTEM-14",
+    "ECOSYSTEM-15",
+    "ECOSYSTEM-16",
+    "ECOSYSTEM-17",
+    "ECOSYSTEM-19",
+    "ECOSYSTEM-2",
+    "ECOSYSTEM-20",
+    "ECOSYSTEM-3",
+    "ECOSYSTEM-4",
+    "ECOSYSTEM-5",
+    "ECOSYSTEM-6",
+    "ECOSYSTEM-7",
+    "ECOSYSTEM-8",
+    "ECOSYSTEM-9",
+    "FORECAST-1",
+    "FV-1",
+    "FV-2",
+    "HOLDERS-1",
+    "HOLDERS-10",
+    "HOLDERS-14",
+    "HOLDERS-17",
+    "HOLDERS-2",
+    "HOLDERS-3",
+    "HOLDERS-5",
+    "HOLDERS-6",
+    "HOLDERS-7",
+    "HOLDERS-8",
+    "HOLDERS-9",
+    "MARKET-1",
+    "MARKET-10",
+    "MARKET-11",
+    "MARKET-12",
+    "MARKET-13",
+    "MARKET-14",
+    "MARKET-2",
+    "MARKET-3",
+    "MARKET-4",
+    "MARKET-5",
+    "MARKET-6",
+    "MARKET-7",
+    "MARKET-8",
+    "MARKET-9",
+    "MODEL-1",
+    "MODEL-10",
+    "MODEL-11",
+    "MODEL-12",
+    "MODEL-13",
+    "MODEL-2",
+    "MODEL-3",
+    "MODEL-4",
+    "MODEL-5",
+    "MODEL-6",
+    "MODEL-7",
+    "MODEL-8",
+    "MODEL-9",
+    "NOVEL-1",
+    "OPS-1",
+    "PRIVACY-1",
+    "PRIVACY-2",
+    "PROOF-1",
+    "PROOF-10",
+    "PROOF-11",
+    "PROOF-12",
+    "PROOF-13",
+    "PROOF-14",
+    "PROOF-15",
+    "PROOF-16",
+    "PROOF-17",
+    "PROOF-18",
+    "PROOF-19",
+    "PROOF-2",
+    "PROOF-20",
+    "PROOF-3",
+    "PROOF-4",
+    "PROOF-5",
+    "PROOF-6",
+    "PROOF-7",
+    "PROOF-8",
+    "PROOF-9",
+    "RERUN-1",
+    "RISK-1",
+    "RISK-10",
+    "RISK-11",
+    "RISK-12",
+    "RISK-13",
+    "RISK-14",
+    "RISK-15",
+    "RISK-16",
+    "RISK-2",
+    "RISK-3",
+    "RISK-4",
+    "RISK-5",
+    "RISK-6",
+    "RISK-7",
+    "RISK-8",
+    "RISK-9",
+    "SECURITY-1",
+    "SECURITY-10",
+    "SECURITY-11",
+    "SECURITY-12",
+    "SECURITY-13",
+    "SECURITY-14",
+    "SECURITY-15",
+    "SECURITY-16",
+    "SECURITY-2",
+    "SECURITY-3",
+    "SECURITY-4",
+    "SECURITY-5",
+    "SECURITY-6",
+    "SECURITY-7",
+    "SECURITY-8",
+    "SECURITY-9",
+    "SIM-1",
+    "SIM-2",
+    "SIM-3",
+    "SIM-4",
+    "SUPPLY-1",
+    "SUPPLY-10",
+    "SUPPLY-11",
+    "SUPPLY-2",
+    "SUPPLY-3",
+    "SUPPLY-4",
+    "SUPPLY-5",
+    "SUPPLY-6",
+    "SUPPLY-7",
+    "SUPPLY-8",
+    "VERIFY-1",
+    "VERIFY-10",
+    "VERIFY-11",
+    "VERIFY-12",
+    "VERIFY-13",
+    "VERIFY-14",
+    "VERIFY-15",
+    "VERIFY-16",
+    "VERIFY-17",
+    "VERIFY-18",
+    "VERIFY-19",
+    "VERIFY-2",
+    "VERIFY-20",
+    "VERIFY-21",
+    "VERIFY-22",
+    "VERIFY-23",
+    "VERIFY-25",
+    "VERIFY-26",
+    "VERIFY-29",
+    "VERIFY-3",
+    "VERIFY-30",
+    "VERIFY-31",
+    "VERIFY-32",
+    "VERIFY-33",
+    "VERIFY-34",
+    "VERIFY-35",
+    "VERIFY-36",
+    "VERIFY-37",
+    "VERIFY-38",
+    "VERIFY-39",
+    "VERIFY-4",
+    "VERIFY-40",
+    "VERIFY-41",
+    "VERIFY-42",
+    "VERIFY-43",
+    "VERIFY-44",
+    "VERIFY-45",
+    "VERIFY-46",
+    "VERIFY-47",
+    "VERIFY-48",
+    "VERIFY-49",
+    "VERIFY-5",
+    "VERIFY-50",
+    "VERIFY-51",
+    "VERIFY-6",
+    "VERIFY-7",
+    "VERIFY-8",
+    "VERIFY-9"
+  ],
+  "area_codes": {
+    "Security": "SEC",
+    "Privacy": "PRV",
+    "Operations": "OPR",
+    "Market risk": "MKT",
+    "Token economics": "TOK",
+    "Supply": "SUP",
+    "Compliance": "CMP",
+    "Transparency": "TRN",
+    "Grants": "GRT",
+    "Treasury": "TRS",
+    "Docs": "DOC"
+  },
+  "roles": {
+    "Contracts": "token contract architecture, vesting, streaming and treasury tooling",
+    "Security": "protocol safety and economic attack resistance",
+    "Design": "incentives, emissions, staking and rewards",
+    "Operations": "dashboards for supply, circulation, liquidity and governance; economic simulations",
+    "Strategy": "token utility and long-term sustainability, with Product, Finance and Legal"
+  }
+}

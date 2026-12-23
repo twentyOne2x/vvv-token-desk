@@ -1,0 +1,20 @@
+{
+  "protocol_commit": "07d0431faf9ab924bf3256d4709d95eb47b1ea4b",
+  "rank": 2,
+  "prior_merged_main": "870f856a1261859a61ddd2bb4abaf078201de422",
+  "counts": {
+    "pool_stream_hashes": 45,
+    "pure_hashes": 10,
+    "at_least_100": 9,
+    "measured": 9
+  },
+  "tx": "0xbe2db0e5206c8f5e6b240a53e60061bbc8b5575519c1900b741dfa6dcaa88872",
+  "block": 36187076,
+  "hash": "0x5b28fd3ad7297baa1acb0b51821f38a5780f8610f5e8be978e3ab5d89caa3020",
+  "tx_index": 82,
+  "archive_utc": "2025-09-29T16:31:39Z",
+  "gross_vvv_wei": "2172177261444857240964",
+  "asset": "USDC",
+  "payout_usdc_micro": "4133215395",
+  "comment": "Eligible on receipt only. At logs 591–596 the archive recipient supplied VVV directly, the pool sent 0.992464582998228346 WETH to the router and transferred the fee before its sole Fees, Sync and Swap. The terminal leg at 598 sends 4133.215395 USDC directly to the same recipient, and 599 supplies that pool with all router WETH. These are USDC token proceeds, not fiat, a CEX fill, or a typical route. No subsequent pool state read before lock."
+}

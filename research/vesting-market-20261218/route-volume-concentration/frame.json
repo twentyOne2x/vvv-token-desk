@@ -1,0 +1,80 @@
+{
+  "streams": {
+    "dex": {
+      "positive_addresses": 15,
+      "total_vvv": "504568.6167278266074196044087",
+      "top_one_pct": "73.328",
+      "top_three_pct": "84.872",
+      "without_largest_in_this_route_vvv": "134578.1328738882374496044087",
+      "without_common_dex_plus_broad_cex_largest_vvv": "134578.1328738882374496044087"
+    },
+    "labeled_cex": {
+      "positive_addresses": 2,
+      "total_vvv": "58369.25321606163221",
+      "top_one_pct": "61.725",
+      "top_three_pct": "100.000",
+      "without_largest_in_this_route_vvv": "22340.82587083554570",
+      "without_common_dex_plus_broad_cex_largest_vvv": "58369.25321606163221"
+    },
+    "broad_cex": {
+      "positive_addresses": 5,
+      "total_vvv": "164550.04659411504927",
+      "top_one_pct": "42.328",
+      "top_three_pct": "82.455",
+      "without_largest_in_this_route_vvv": "94898.65586806936017",
+      "without_common_dex_plus_broad_cex_largest_vvv": "164550.04659411504927"
+    }
+  },
+  "upfront": {
+    "dex": {
+      "positive_addresses": 11,
+      "total_vvv": "642783.395093294380918",
+      "top_one_pct": "31.115",
+      "top_three_pct": "65.359",
+      "without_largest_in_this_route_vvv": "442783.395093294400918",
+      "without_common_dex_plus_broad_cex_largest_vvv": "442783.395093294400918"
+    },
+    "labeled_cex": {
+      "positive_addresses": 0,
+      "total_vvv": "0",
+      "top_one_pct": null,
+      "top_three_pct": null,
+      "without_largest_in_this_route_vvv": "0",
+      "without_common_dex_plus_broad_cex_largest_vvv": "0"
+    },
+    "broad_cex": {
+      "positive_addresses": 2,
+      "total_vvv": "50979.413257273090525",
+      "top_one_pct": "50.961",
+      "top_three_pct": "100.000",
+      "without_largest_in_this_route_vvv": "24999.999999999996000",
+      "without_common_dex_plus_broad_cex_largest_vvv": "50979.413257273090525"
+    }
+  },
+  "combined": {
+    "dex": {
+      "positive_addresses": 22,
+      "total_vvv": "1147352.0118211209883376044087",
+      "top_one_pct": "38.573",
+      "top_three_pct": "68.652",
+      "without_largest_in_this_route_vvv": "704788.6673316204343146044087",
+      "without_common_dex_plus_broad_cex_largest_vvv": "704788.6673316204343146044087"
+    },
+    "labeled_cex": {
+      "positive_addresses": 2,
+      "total_vvv": "58369.25321606163221",
+      "top_one_pct": "61.725",
+      "top_three_pct": "100.000",
+      "without_largest_in_this_route_vvv": "22340.82587083554570",
+      "without_common_dex_plus_broad_cex_largest_vvv": "58369.25321606163221"
+    },
+    "broad_cex": {
+      "positive_addresses": 6,
+      "total_vvv": "215529.459851388139795",
+      "top_one_pct": "32.316",
+      "top_three_pct": "63.662",
+      "without_largest_in_this_route_vvv": "145878.069125342450695",
+      "without_common_dex_plus_broad_cex_largest_vvv": "215529.459851388139795"
+    }
+  }
+}
